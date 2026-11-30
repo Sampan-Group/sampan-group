@@ -69,17 +69,17 @@ function LightboxPhoto({ photo }: { photo: GalleryPhoto }) {
 const galleryPhotos: GalleryPhoto[] = [
   {
     id: 1,
-    title: "Illuminated Night Facade & Parking Plaza",
-    label: "A warm welcome, day or night",
+    title: "Aerial Night View of Sampan Highway Inn",
+    label: "Illuminated Highway Retreat",
     category: "exterior",
-    categoryLabel: "Exterior Plaza",
-    image: "/images/our-divisions/sampan-highway-inn/latest/sampan-highway-inn-night-facade.webp",
-    caption: "Direct highway frontage with multi-tiered lighting, Pubali Bank ATM booth & illuminated plaza.",
+    categoryLabel: "Aerial View",
+    image: "/images/our-divisions/sampan-highway-inn/latest/sampan-aerial-night-view.jpg",
+    caption: "Illuminated aerial view of Sampan Highway Inn, parking plaza, and highway frontage at night.",
   },
   {
     id: 2,
     title: "Main Family Dining Hall",
-    label: "Room for the whole family",
+    label: "Family Dining Hall",
     category: "dining",
     categoryLabel: "Dining",
     image: "/images/our-divisions/sampan-highway-inn/latest/sampan-family-dining-hall.webp",
@@ -88,7 +88,7 @@ const galleryPhotos: GalleryPhoto[] = [
   {
     id: 3,
     title: "Executive Restaurant & Ambient Lounges",
-    label: "Settle in. Savour the moment.",
+    label: "Executive VIP Lounge",
     category: "dining",
     categoryLabel: "Dining",
     image: "/images/our-divisions/sampan-highway-inn/Sampan Highway Inn/IMG_20250916_070207.jpg",
@@ -96,26 +96,26 @@ const galleryPhotos: GalleryPhoto[] = [
   },
   {
     id: 4,
-    title: "Sampan Mart 24/7 Courtyard Super Shop",
-    label: "Essentials, around the clock",
-    category: "convenience",
-    categoryLabel: "Convenience",
-    image: "/images/our-divisions/sampan-highway-inn/latest/sampan-mart-24-7-courtyard.webp",
-    caption: "Paved courtyard walk-up shop for road snacks, travel toiletries, fresh bakery & ice cream.",
+    title: "Illuminated Night Facade & Parking Plaza",
+    label: "Sampan Highway Inn",
+    category: "exterior",
+    categoryLabel: "Exterior",
+    image: "/images/our-divisions/sampan-highway-inn/latest/sampan-highway-inn-night-facade.webp",
+    caption: "Direct highway frontage with multi-tiered lighting, Pubali Bank ATM booth & illuminated plaza.",
   },
   {
     id: 5,
     title: "Sampan Juice Bar & Soft Serve Parlor",
-    label: "Fresh flavours & little treats",
+    label: "Sampan Juice Bar",
     category: "dining",
-    categoryLabel: "Dining",
+    categoryLabel: "Refreshments",
     image: "/images/our-divisions/sampan-highway-inn/Sampan Highway Inn/IMG_20250916_065448 (1).jpg",
     caption: "Freshly squeezed seasonal fruits, shakes, and soft-serve ice cream stall.",
   },
   {
     id: 6,
     title: "Luxury Washrooms & LED Vanity Mirrors",
-    label: "Refresh before the road",
+    label: "Washroom Facilities",
     category: "convenience",
     categoryLabel: "Convenience",
     image: "/images/our-divisions/sampan-highway-inn/latest/sampan-luxury-washroom-vanity.webp",
@@ -271,7 +271,7 @@ export default function MomentsGallery() {
               aria-label={`View ${item.title}`}
               aria-haspopup="dialog"
               onClick={() => setLightboxIndex(index)}
-              className={`group relative isolate overflow-hidden bg-neutral-900 text-left text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0069A8] ${filtered.length === 1
+              className={`group relative isolate rounded-2xl overflow-hidden bg-neutral-900 text-left text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0069A8] ${filtered.length === 1
                 ? "sm:col-span-2 lg:col-span-12"
                 : filtered.length === 2
                   ? "lg:col-span-6"
@@ -297,7 +297,6 @@ export default function MomentsGallery() {
               <span className={`absolute inset-x-0 bottom-0 z-20 p-6 ${index === 0 && filtered.length !== 2 ? "sm:p-8" : ""}`}>
                 <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-white/80">{item.categoryLabel}</span>
                 <span className={`block font-semibold leading-tight tracking-tight ${index === 0 && filtered.length !== 2 ? "text-2xl sm:text-3xl lg:text-4xl" : "text-xl sm:text-2xl"}`}>{item.label}</span>
-                {index === 0 && filtered.length !== 2 && <span className="mt-3 hidden max-w-md text-sm leading-relaxed text-white/80 sm:block">Explore the spaces that make a Sampan stop special.</span>}
               </span>
             </button>
           ))}

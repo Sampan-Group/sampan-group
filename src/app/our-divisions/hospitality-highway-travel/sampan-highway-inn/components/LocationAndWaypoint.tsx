@@ -1,6 +1,6 @@
 "use client";
 
-import { FaMapMarkerAlt, FaPhoneAlt, FaDirections, FaClock } from "react-icons/fa";
+import { FaPhoneAlt } from "react-icons/fa";
 import { FiArrowUpRight } from "react-icons/fi";
 
 const mapEmbedUrl =
@@ -10,111 +10,83 @@ const googleMapsDeepLink =
   "https://maps.app.goo.gl/KXSdwQf41PxZLmvf8";
 
 const hubDistances = [
-  { hub: "Dhaka Zero Point / Jatrabari", distance: "103 km", time: "1h 15m" },
-  { hub: "Padma Bridge Toll Plaza (Mawa)", distance: "72 km", time: "50m" },
-  { hub: "Bhanga Junction Expressway", distance: "30 km", time: "25m" },
-  { hub: "Khulna Divisional City Hub", distance: "98 km", time: "1h 15m" },
+  { hub: "Dhaka / Jatrabari", distance: "103 km" },
+  { hub: "Padma Bridge (Mawa)", distance: "72 km" },
+  { hub: "Bhanga Junction", distance: "30 km" },
+  { hub: "Khulna City", distance: "98 km" },
 ];
 
 export default function LocationAndWaypoint() {
   return (
-    <section id="location" className="scroll-mt-24 sm:scroll-mt-28 bg-[#061B2B] text-white py-24 sm:py-32 border-b border-white/10 relative overflow-hidden">
+    <section id="location" className="scroll-mt-24 sm:scroll-mt-28 bg-[#F8FAFC] text-neutral-900 py-20 lg:py-24 border-b border-neutral-200 relative overflow-hidden">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
         
-        {/* Main Grid: Left Details & Right Waypoint Card */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+        {/* Main Grid: Left Details & Right Map Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           {/* Left Column: Find Us Information */}
-          <div className="fade-up lg:col-span-6 flex flex-col justify-between space-y-8">
-            <div className="space-y-6">
-              <div className="flex items-center gap-3">
-                <span className="h-0.5 w-8 bg-[#FCB813]" />
-                <p className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-[#FCB813]">
-                  Find Us
-                </p>
-              </div>
-
-              <h2 className="text-[clamp(2.4rem,5vw,4.2rem)] font-bold tracking-tight text-white leading-[1.05]">
-                <div className="overflow-hidden">
-                  <div className="line-mask">A welcome stop</div>
-                </div>
-                <div className="overflow-hidden mt-1">
-                  <div className="line-mask text-[#FCB813]">along your way.</div>
-                </div>
-              </h2>
-
-              <div className="space-y-1.5 font-mono text-xs sm:text-sm text-neutral-300">
-                <p className="font-bold text-white text-base">Sampan Highway Inn</p>
-                <p className="text-neutral-400">Kashiani (KM 103), Dhaka–Khulna Highway, Bangladesh.</p>
-                <p className="text-neutral-400">GPS: 23.260465° N, 89.765979° E</p>
-              </div>
-
-              {/* Highway Corridor Distances */}
-              <div className="pt-4 border-t border-white/10 space-y-3">
-                <p className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-400">
-                  Corridor Travel Times
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {hubDistances.map((item, idx) => (
-                    <div key={idx} className="p-3 bg-white/[0.03] border border-white/10 font-mono text-xs">
-                      <span className="text-neutral-400 block text-[11px] truncate">{item.hub}</span>
-                      <div className="flex items-center justify-between mt-1 text-white font-bold">
-                        <span>{item.distance}</span>
-                        <span className="text-[#FCB813]">{item.time}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+          <div className="fade-up lg:col-span-6 space-y-6">
+            <div className="flex items-center gap-3">
+              <span className="h-0.5 w-8 bg-[#C3161C]" />
+              <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#005A91]">
+                05 / LOCATION &amp; DIRECTIONS
+              </p>
             </div>
 
-            {/* Direct Action Button */}
-            <div className="pt-6 flex flex-wrap items-center gap-4">
-              <a
-                href={googleMapsDeepLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#FCB813] hover:bg-[#E6A20B] text-neutral-950 font-bold px-8 py-4 text-xs font-mono uppercase tracking-[0.2em] transition-all duration-300 shadow-xl"
-              >
-                <span>Open Google Maps</span>
-                <FiArrowUpRight className="text-base" />
-              </a>
+            <h2 className="text-[clamp(2.25rem,4.5vw,3.8rem)] font-bold tracking-tight text-neutral-950 leading-[1.05]">
+              <div className="overflow-hidden">
+                <div className="line-mask">A welcome stop</div>
+              </div>
+              <div className="overflow-hidden mt-1">
+                <div className="line-mask text-[#005A91]">along your way.</div>
+              </div>
+            </h2>
 
+            <div className="space-y-1 text-base text-neutral-600 leading-relaxed">
+              <p className="font-bold text-neutral-950 text-lg">Sampan Highway Inn</p>
+              <p className="text-neutral-700 font-medium">KM 103, Kashiani</p>
+              <p className="text-neutral-600">Dhaka–Khulna Highway, Bangladesh</p>
+            </div>
+
+            {/* Contact Number underneath address */}
+            <div>
               <a
                 href="tel:+8801929918408"
-                className="inline-flex items-center gap-2 border border-white/20 hover:border-white text-white font-mono text-xs font-bold uppercase tracking-wider px-6 py-4 transition-colors"
+                className="inline-flex items-center gap-2.5 rounded-xl border border-neutral-300 hover:border-[#005A91] bg-white text-neutral-900 hover:text-[#005A91] font-mono text-xs font-bold uppercase tracking-wider px-5 py-3.5 transition-colors shadow-xs"
               >
-                <FaPhoneAlt className="text-[#FCB813] text-xs" />
+                <FaPhoneAlt className="text-[#005A91] text-xs" />
                 <span>+880 1929-918408</span>
               </a>
             </div>
+
+            {/* Distance from Key Locations */}
+            <div className="pt-5 border-t border-neutral-200 space-y-3">
+              <p className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-500">
+                DISTANCE FROM KEY LOCATIONS
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {hubDistances.map((item, idx) => (
+                  <div key={idx} className="rounded-xl p-4 bg-white border border-neutral-200/90 shadow-xs">
+                    <span className="text-neutral-600 block text-xs font-medium">{item.hub}</span>
+                    <span className="mt-1 block text-lg font-bold text-[#005A91] font-mono">
+                      {item.distance}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Right Column: Your Waypoint Card with Map */}
-          <div className="fade-up lg:col-span-6 flex flex-col">
-            <div className="bg-[#0C2A40] border border-white/15 p-8 sm:p-10 flex flex-col flex-1 justify-between space-y-6">
+          {/* Right Column: Google Maps Card */}
+          <div className="fade-up lg:col-span-6">
+            <div className="rounded-2xl bg-white border border-neutral-200/90 shadow-sm p-6 space-y-5">
               
-              <div className="space-y-4">
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-[#FCB813] block">
-                  Your Waypoint
-                </span>
-                
-                <div>
-                  <div className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                    KM 103
-                  </div>
-                  <div className="text-xl sm:text-2xl font-bold text-neutral-300 mt-1">
-                    Dhaka–Khulna
-                  </div>
-                </div>
-
-                <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-light">
-                  Planning a road trip? Save the location before you travel and make your next stop a Sampan stop.
-                </p>
-              </div>
+              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950">
+                Find us on the map
+              </h3>
 
               {/* Embedded Map */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/10 bg-neutral-900">
+              <div className="relative h-[360px] sm:h-[400px] w-full overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100">
                 <iframe
                   title="Sampan Highway Inn Map Location"
                   src={mapEmbedUrl}
@@ -128,18 +100,16 @@ export default function LocationAndWaypoint() {
                 />
               </div>
 
-              {/* View Route Action */}
-              <div className="pt-2">
-                <a
-                  href={googleMapsDeepLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-between border border-white/20 hover:border-[#FCB813] hover:text-[#FCB813] bg-black/40 px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all duration-300"
-                >
-                  <span>View Route on Google Maps</span>
-                  <FiArrowUpRight className="text-base text-[#FCB813]" />
-                </a>
-              </div>
+              {/* Single Get Directions CTA */}
+              <a
+                href={googleMapsDeepLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-between rounded-xl bg-[#FCB813] hover:bg-[#E6A20B] px-6 py-4 font-mono text-xs font-bold uppercase tracking-[0.18em] text-neutral-950 transition-colors shadow-sm"
+              >
+                <span>GET DIRECTIONS</span>
+                <FiArrowUpRight className="text-base" />
+              </a>
 
             </div>
           </div>

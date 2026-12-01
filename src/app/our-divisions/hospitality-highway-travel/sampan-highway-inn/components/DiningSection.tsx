@@ -52,7 +52,7 @@ const subOfferings = [
 
 export default function DiningSection() {
   return (
-    <section id="dining" className="bg-[#061B2B] text-white py-24 sm:py-32 border-b border-white/10 relative overflow-hidden">
+    <section id="dining" className="scroll-mt-24 sm:scroll-mt-28 bg-[#061B2B] text-white py-24 sm:py-32 border-b border-white/10 relative overflow-hidden">
       {/* Ambient background glow */}
       <div className="pointer-events-none absolute -top-40 -right-40 w-96 h-96 bg-[#007DC6]/10 rounded-full blur-[140px]" />
 
@@ -91,7 +91,7 @@ export default function DiningSection() {
                     <FiArrowUpRight className="text-[#FCB813] text-sm" />
                     <span>{feat.title}</span>
                   </div>
-                  <p className="text-xs text-neutral-400 leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-neutral-400 leading-relaxed">
                     {feat.description}
                   </p>
                 </div>
@@ -186,7 +186,7 @@ export default function DiningSection() {
                 </div>
 
                 <div className="p-5 flex flex-col flex-1">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 block mb-1">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 block mb-1">
                     {item.category}
                   </span>
                   <h4 className="text-base font-bold text-white group-hover:text-[#FCB813] transition-colors">

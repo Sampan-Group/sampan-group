@@ -214,7 +214,7 @@ export default function MomentsGallery() {
   };
 
   return (
-    <section ref={galleryRef} id="gallery" className="bg-[#F8FAFC] py-24 sm:py-32 border-b border-neutral-200 text-neutral-900">
+    <section ref={galleryRef} id="gallery" className="scroll-mt-24 sm:scroll-mt-28 bg-[#F8FAFC] py-24 sm:py-32 border-b border-neutral-200 text-neutral-900">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
 
         {/* Section Header */}

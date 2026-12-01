@@ -86,7 +86,7 @@ const nearbySpots: NearbySpot[] = [
 
 export default function NearbyLocationModule() {
   return (
-    <section id="nearby" className="relative overflow-hidden border-b border-[#061B2B]/10 bg-[#EEF5FA] py-24 text-[#061B2B] sm:py-32">
+    <section id="nearby" className="scroll-mt-24 sm:scroll-mt-28 relative overflow-hidden border-b border-[#061B2B]/10 bg-[#EEF5FA] py-24 text-[#061B2B] sm:py-32">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
 
         {/* Section Header */}

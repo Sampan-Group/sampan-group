@@ -22,7 +22,7 @@ const suiteKeyFeatures = [
 
 export default function RestSuitesSection() {
   return (
-    <section id="suites" className="bg-[#F8FAFC] text-neutral-900 py-16 lg:py-24 border-b border-neutral-200">
+    <section id="suites" className="scroll-mt-24 sm:scroll-mt-28 bg-[#F8FAFC] text-neutral-900 py-16 lg:py-24 border-b border-neutral-200">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
 
         {/* Section Header */}

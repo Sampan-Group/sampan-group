@@ -22,7 +22,7 @@ const convenienceCards = [
     tag: "REFUEL",
     title: "Filling Station",
     description: "A convenient refueling stop along your route.",
-    image: "/images/our-divisions/sampan-highway-inn/latest/sampan-filling-station-bus-bay.webp",
+    image: "/images/our-divisions/sampan-filling-station/Hero2.jpeg",
   },
   {
     icon: FaMosque,
@@ -35,9 +35,9 @@ const convenienceCards = [
 
 export default function ConvenienceSection() {
   return (
-    <section id="convenience" className="bg-[#081F32] text-white py-20 lg:py-24 border-b border-white/10 relative overflow-hidden">
+    <section id="convenience" className="scroll-mt-24 sm:scroll-mt-28 bg-[#081F32] text-white py-20 lg:py-24 border-b border-white/10 relative overflow-hidden">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
-        
+
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
           <div className="max-w-2xl">

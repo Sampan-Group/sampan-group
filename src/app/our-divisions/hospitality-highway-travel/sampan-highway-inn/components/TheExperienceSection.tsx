@@ -46,7 +46,7 @@ export default function TheExperienceSection() {
   };
 
   return (
-    <section id="experiences" className="bg-[#F8FAFC] py-14 sm:py-20 border-b border-neutral-200 text-neutral-900">
+    <section id="experiences" className="scroll-mt-24 sm:scroll-mt-28 bg-[#F8FAFC] py-14 sm:py-20 border-b border-neutral-200 text-neutral-900">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
 
         {/* Section Header (Light Theme) */}
@@ -80,14 +80,16 @@ export default function TheExperienceSection() {
               onClick={() => scrollTo(pillar.targetId)}
               className="fade-up group relative rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] md:aspect-[4/5] lg:aspect-[3/4] border border-neutral-200/80 hover:border-neutral-900/40 transition-all duration-500 shadow-lg hover:shadow-2xl cursor-pointer flex flex-col justify-between p-3.5 sm:p-4.5 bg-neutral-900"
             >
-              {/* Full Bleed Image with Zoom */}
+              {/* Full Bleed Image with Scroll Parallax Zoom + Independent Hover Zoom */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <img
-                  src={pillar.image}
-                  alt={pillar.title}
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="w-full h-full object-cover brightness-[1.08] contrast-[1.02] transition-transform duration-700 ease-out group-hover:scale-105"
-                />
+                <div className="parallax-zoom absolute inset-0 w-full h-[112%] -top-[6%]">
+                  <img
+                    src={pillar.image}
+                    alt={pillar.title}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="w-full h-full object-cover brightness-[1.08] contrast-[1.02] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
                 {/* Brighter Gradient: subtle protective shadow for text, transparent and vivid everywhere else */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 via-35% to-transparent group-hover:from-black/75 transition-all duration-500" />
               </div>

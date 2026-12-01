@@ -57,7 +57,7 @@ export default function SampanHighwayInnClient() {
             0
           );
 
-        // Preserve the original line reveal, with a shorter duration and earlier start.
+        // Line-by-line heading reveal (700ms)
         gsap.utils.toArray<HTMLElement>("h2").forEach((heading) => {
           const lines = heading.querySelectorAll<HTMLElement>(".line-mask");
           if (!lines.length) return;
@@ -66,29 +66,32 @@ export default function SampanHighwayInnClient() {
             { yPercent: 100 },
             {
               yPercent: 0,
-              duration: 0.9,
-              ease: "power4.out",
-              stagger: 0.06,
+              duration: 0.7,
+              ease: "power3.out",
+              stagger: 0.08,
               scrollTrigger: {
                 trigger: heading,
-                start: "top 98%",
+                start: "top 92%",
                 once: true,
               },
             }
           );
         });
 
-        // Start just below the viewport; movement never reduces opacity.
+        // Subtle fade-up for supporting paragraphs, cards, and CTAs (500ms)
         gsap.utils.toArray<HTMLElement>(".fade-up:not(.hero-fade-up)").forEach((el) => {
-          gsap.from(
+          gsap.fromTo(
             el,
+            { y: 14, autoAlpha: 0 },
             {
-              y: 10,
-              duration: 0.35,
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.5,
               ease: "power2.out",
+              clearProps: "transform",
               scrollTrigger: {
                 trigger: el,
-                start: "top bottom+=120",
+                start: "top 92%",
                 once: true,
               },
             }
@@ -114,7 +117,27 @@ export default function SampanHighwayInnClient() {
           );
         }
 
-        // 2. Parallax image scrub animation for all content cards
+        // 2. Scroll-driven parallax zoom for Experience cards (1.08 -> 1)
+        gsap.utils.toArray<HTMLElement>(".parallax-zoom").forEach((el) => {
+          const triggerEl = el.closest("article, section") || el.parentElement || el;
+          gsap.fromTo(
+            el,
+            { yPercent: -3, scale: 1.08 },
+            {
+              yPercent: 3,
+              scale: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: triggerEl,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1,
+              },
+            }
+          );
+        });
+
+        // 3. Parallax image scrub animation for all content cards
         gsap.utils.toArray<HTMLElement>(".parallax-img").forEach((el) => {
           const triggerEl = el.closest("article, .group, section") || el.parentElement || el;
           gsap.fromTo(
@@ -140,10 +163,11 @@ export default function SampanHighwayInnClient() {
           yPercent: 0,
           autoAlpha: 1,
         });
-        gsap.set([".parallax-img", ".parallax-hero"], {
+        gsap.set([".parallax-img", ".parallax-hero", ".parallax-zoom"], {
           y: 0,
           yPercent: 0,
           x: 0,
+          scale: 1,
         });
       });
 

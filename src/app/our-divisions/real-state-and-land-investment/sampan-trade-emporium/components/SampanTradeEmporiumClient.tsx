@@ -2,9 +2,11 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import EnquiryForm from "@/components/EnquiryForm";
 import {
   FaBuilding,
@@ -30,6 +32,8 @@ if (typeof window !== "undefined") {
 
 const HERO_IMAGE =
   "/images/our-divisions/sampan-trade-emporium/sampan-trade-emporium-hero.webp";
+const MASTERPLAN_IMAGE =
+  "/images/our-divisions/sampan-trade-emporium/trade-emporium-masterplan.webp";
 const ECOSYSTEM_IMAGE =
   "/images/our-divisions/express-highway-inn/Modern-Sampan-Highway-Commercial-Complex.png";
 const BROCHURE_PDF_URL =
@@ -48,30 +52,29 @@ const commercialOpportunities = [
   {
     icon: FaShoppingBag,
     floors: "Ground – Level 03",
-    title: "Retail & Brand Showrooms",
+    title: "Retail & Showrooms",
     description:
-      "High-visibility storefronts, brand concourses, cafés, and essential banking services designed for daily highway and local footfall.",
+      "Commercial spaces for brands, retailers and everyday services.",
   },
   {
     icon: FaBriefcase,
-    floors: "Levels 05 – 06",
-    title: "Corporate Offices & Banking",
+    floors: "Levels 05–06",
+    title: "Corporate & Banking",
     description:
-      "Dedicated corporate suites, executive lounges, and commercial bank branches supporting regional business and industrial operations.",
+      "Dedicated spaces for offices, banks and professional services.",
   },
   {
     icon: FaHeartbeat,
-    floors: "Levels 07 – 11",
+    floors: "Levels 07–11",
     title: "Healthcare & Diagnostics",
     description:
-      "Planned multi-floor medical center featuring specialist doctor chambers, diagnostic imaging, OPD, and day-care facilities.",
+      "Planned medical, diagnostic and specialist healthcare facilities.",
   },
   {
     icon: FaFilm,
     floors: "Level 04 & Rooftop",
     title: "Entertainment & Lifestyle",
-    description:
-      "Proposed cineplex, food court, fitness gym, kids' play zone, prayer hall, and rooftop leisure amenities.",
+    description: "Planned dining, entertainment and leisure experiences.",
   },
 ];
 
@@ -82,99 +85,124 @@ interface FloorAllocation {
   category: string;
   summary: string;
   highlights: string[];
+  top: string;
+  height: string;
+  left: string;
+  width: string;
 }
 
 const masterplanFloors: FloorAllocation[] = [
   {
     id: "rooftop",
     level: "Rooftop",
-    title: "Rooftop Leisure & Aviation Deck",
+    title: "Rooftop Leisure",
     category: "Proposed Leisure",
-    summary:
-      "Elevated leisure deck planned with a swimming pool, spa, landscaped seating, and proposed aviation-related facilities.",
+    summary: "Swimming pool, spa and leisure amenities.",
     highlights: [
       "Proposed swimming pool & spa deck",
-      "Landscaped rooftop dining & lounge",
+      "Landscaped rooftop leisure & lounge areas",
       "Proposed helipad / aviation-related facility",
     ],
+    top: "2.5%",
+    height: "9.2%",
+    left: "15.8%",
+    width: "73.0%",
   },
   {
     id: "07-11",
-    level: "07 – 11",
-    title: "Healthcare, Medical & Diagnostic Zone",
+    level: "07–11",
+    title: "Healthcare & Diagnostics",
     category: "Proposed Healthcare",
-    summary:
-      "Five upper floors dedicated to regional healthcare, specialist consultations, diagnostics, and emergency support.",
+    summary: "Doctor chambers, diagnostic centre and healthcare facilities.",
     highlights: [
       "Specialist doctor chambers & OPD",
-      "Diagnostic imaging & laboratory center",
+      "Diagnostic imaging & laboratory facilities",
       "Dedicated medical lifts & backup power support",
     ],
+    top: "16.7%",
+    height: "24.5%",
+    left: "15.8%",
+    width: "73.0%",
   },
   {
     id: "05-06",
-    level: "05 – 06",
-    title: "Corporate Offices & Banking",
+    level: "05–06",
+    title: "Corporate & Banking",
     category: "Proposed Corporate",
-    summary:
-      "Two mid-rise floors planned for corporate headquarters, regional offices, executive lounges, and bank branches.",
+    summary: "Corporate offices, bank branches and professional services.",
     highlights: [
-      "Flexible corporate office suites",
-      "Bank branch & financial service spaces",
+      "Corporate office suites & meeting spaces",
+      "Bank branch & financial service floors",
       "Controlled digital access & high-speed connectivity",
     ],
+    top: "41.2%",
+    height: "9.8%",
+    left: "15.8%",
+    width: "73.0%",
   },
   {
     id: "04",
     level: "04",
-    title: "Cineplex, Food Court & Lifestyle",
+    title: "Entertainment & Lifestyle",
     category: "Proposed Entertainment",
-    summary:
-      "Dedicated entertainment and family lifestyle floor connecting dining, cinema, fitness, and prayer amenities.",
+    summary: "Cineplex, food court, gym, spa and kids’ play zone.",
     highlights: [
       "Cineplex & multi-cuisine food court",
-      "Modern gym & spa zone",
-      "Kids' play zone & prayer room with ablution area",
+      "Modern gym, spa & kids' play zone",
+      "Prayer room with ablution area",
     ],
+    top: "51.0%",
+    height: "4.9%",
+    left: "15.8%",
+    width: "73.0%",
   },
   {
     id: "01-03",
-    level: "01 – 03",
-    title: "Retail Concourse & Brand Showrooms",
+    level: "01–03",
+    title: "Retail & Showrooms",
     category: "Proposed Retail",
-    summary:
-      "Three levels of high-visibility retail concourses tailored for national and international brand showrooms.",
+    summary: "Brand showrooms, retail outlets and shopping concourses.",
     highlights: [
-      "Wide pedestrian retail concourses",
-      "Combinable unit configurations",
+      "High-visibility retail concourses",
+      "Combinable showroom unit options",
       "Escalator & passenger lift connectivity",
     ],
+    top: "55.9%",
+    height: "14.8%",
+    left: "15.8%",
+    width: "73.0%",
   },
   {
     id: "ground",
     level: "Ground",
-    title: "Retail, Services & Cafés",
+    title: "Premium Retail & Services",
     category: "Proposed Ground Plaza",
-    summary:
-      "Direct highway-facing entrance lobby with flagship retail stores, cafés, and ATM services.",
+    summary: "Showrooms, banks, ATMs and cafés.",
     highlights: [
-      "Grand commercial entrance lobby",
-      "Flagship brand storefronts & cafés",
-      "24/7 ATM & customer service zone",
+      "Commercial entrance lobby",
+      "Brand retail storefronts & cafés",
+      "ATM & everyday convenience services",
     ],
+    top: "70.7%",
+    height: "8.3%",
+    left: "15.8%",
+    width: "73.0%",
   },
   {
     id: "b1-b2",
-    level: "B1 – B2",
-    title: "Parking & Building Infrastructure",
+    level: "B1 & B2",
+    title: "Parking & Infrastructure",
     category: "Proposed Substructure",
-    summary:
-      "Two basement levels engineered for vehicle parking, wide ramp circulation, security, and essential MEP services.",
+    summary: "Vehicle parking, ramp access and building services.",
     highlights: [
-      "Double-basement parking levels",
-      "Wide entry and exit ramp access",
-      "Fire control, security & MEP service core",
+      "Double-basement vehicle parking",
+      "Wide entry and exit ramp circulation",
+      "Security, fire control & MEP service core",
     ],
+    top: "79.0%",
+    height: "9.8%",
+    left: "15.8%",
+    width: "73.0%",
   },
 ];
 
@@ -182,66 +210,71 @@ const unitCategories = [
   {
     grade: "Bronze",
     type: "Category A",
-    size: "100 sq. ft.",
+    size: "100",
     use: "Compact retail kiosk or food court counter",
     cardClass:
-      "bg-gradient-to-br from-[#FBF4EE] via-[#F6E8DC] to-[#EDD5C0] border-[#CD8B5B]/45 hover:border-[#A86538]",
+      "bg-[#F0E0D3] border-[#CD8B5B]/50 hover:border-[#A86538]",
     barClass: "bg-[#A86538]",
-    badgeClass: "bg-[#A86538]/12 text-[#7A441F] border-[#CD8B5B]/40",
+    badgeClass: "bg-[#A86538]/12 text-[#7A441F] border-[#CD8B5B]/45",
     titleClass: "text-neutral-950",
     sizeClass: "text-[#7A441F]",
-    descClass: "text-neutral-700 border-[#CD8B5B]/25",
+    unitClass: "text-[#854D27]",
+    descClass: "text-neutral-700 border-[#CD8B5B]/30",
   },
   {
     grade: "Silver",
     type: "Category B",
-    size: "200 sq. ft.",
+    size: "200",
     use: "Boutique retail outlet or service desk",
     cardClass:
-      "bg-gradient-to-br from-[#F8FAFC] via-[#EEF2F6] to-[#E2E8F0] border-[#94A3B8]/55 hover:border-[#64748B]",
+      "bg-[#E8EBF0] border-[#94A3B8]/60 hover:border-[#64748B]",
     barClass: "bg-[#64748B]",
-    badgeClass: "bg-[#64748B]/12 text-[#334155] border-[#94A3B8]/40",
+    badgeClass: "bg-[#64748B]/12 text-[#334155] border-[#94A3B8]/45",
     titleClass: "text-neutral-950",
     sizeClass: "text-[#334155]",
-    descClass: "text-neutral-600 border-neutral-300/80",
+    unitClass: "text-[#475569]",
+    descClass: "text-neutral-600 border-neutral-300/90",
   },
   {
     grade: "Gold",
     type: "Category C",
-    size: "300 sq. ft.",
+    size: "300",
     use: "Standard brand shop or café unit",
     cardClass:
-      "bg-gradient-to-br from-[#FEFBF0] via-[#FCF3D4] to-[#F5E2A8] border-[#D4A63A]/55 hover:border-[#B58318]",
+      "bg-[#F8EDCB] border-[#D4A63A]/60 hover:border-[#B58318]",
     barClass: "bg-[#C4911F]",
-    badgeClass: "bg-[#C4911F]/15 text-[#7C5606] border-[#D4A63A]/45",
+    badgeClass: "bg-[#C4911F]/15 text-[#7C5606] border-[#D4A63A]/50",
     titleClass: "text-neutral-950",
     sizeClass: "text-[#7C5606]",
-    descClass: "text-neutral-700 border-[#D4A63A]/30",
+    unitClass: "text-[#8A6108]",
+    descClass: "text-neutral-700 border-[#D4A63A]/35",
   },
   {
     grade: "Diamond",
     type: "Category D",
-    size: "500 sq. ft.",
+    size: "500",
     use: "Mid-size showroom or specialty outlet",
     cardClass:
-      "bg-gradient-to-br from-[#F0F9FF] via-[#E0F2FE] to-[#BAE6FD]/70 border-[#38BDF8]/55 hover:border-[#0284C7]",
+      "bg-[#DCEEF8] border-[#38BDF8]/55 hover:border-[#0284C7]",
     barClass: "bg-[#0284C7]",
     badgeClass: "bg-[#0284C7]/12 text-[#0369A1] border-[#38BDF8]/45",
     titleClass: "text-neutral-950",
     sizeClass: "text-[#0369A1]",
-    descClass: "text-neutral-700 border-[#38BDF8]/30",
+    unitClass: "text-[#0284C7]",
+    descClass: "text-neutral-700 border-[#38BDF8]/35",
   },
   {
     grade: "Platinum",
     type: "Category E",
-    size: "1,000 sq. ft.",
+    size: "1,000",
     use: "Anchor showroom or flagship restaurant space",
     cardClass:
-      "bg-gradient-to-br from-[#13293D] via-[#0E2436] to-[#0A1F2D] border-[#B99A68]/50 hover:border-[#B99A68]",
-    barClass: "bg-gradient-to-r from-[#E2E8F0] via-[#B99A68] to-[#E2E8F0]",
+      "bg-[#142B40] border-[#B99A68]/50 hover:border-[#B99A68]",
+    barClass: "bg-[#B99A68]",
     badgeClass: "bg-white/10 text-[#E2E8F0] border-white/20",
     titleClass: "text-white",
-    sizeClass: "text-[#E2E8F0]",
+    sizeClass: "text-white",
+    unitClass: "text-[#B99A68]",
     descClass: "text-neutral-300 border-white/15",
   },
 ];
@@ -302,24 +335,20 @@ const ecosystemPillars = [
 
 const locationHighlights = [
   {
-    title: "Dhaka–Chattogram Highway Frontage",
-    description:
-      "Positioned directly along Bangladesh's primary economic corridor for continuous commuter and commercial visibility.",
+    title: "Dhaka–Chattogram Highway",
+    description: "Direct frontage along Bangladesh's primary commercial corridor.",
   },
   {
     title: "Near Kanchpur Bridge",
-    description:
-      "Situated at Kanchpur near Kanchpur Bridge, connecting Dhaka with the eastern industrial belt.",
+    description: "Positioned at Kanchpur connecting Dhaka to eastern districts.",
   },
   {
-    title: "Integrated District Footfall",
-    description:
-      "Connected to Express Highway Inn and Sampan Condominium within the ~100 Katha Sampan Business District.",
+    title: "Shared District Site",
+    description: "Connected to Express Highway Inn and Sampan Condominium.",
   },
   {
-    title: "Industrial & Executive Catchment",
-    description:
-      "Serves surrounding manufacturing zones, corporate commuters, and regional residents seeking retail and healthcare.",
+    title: "Regional Catchment",
+    description: "Serves commuters, businesses, and surrounding communities.",
   },
 ];
 
@@ -327,6 +356,7 @@ export default function SampanTradeEmporiumClient() {
   const containerRef = useRef<HTMLElement>(null);
   const [selectedFloorId, setSelectedFloorId] = useState<string>("07-11");
   const [visitSubmitted, setVisitSubmitted] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const selectedFloor =
     masterplanFloors.find((f) => f.id === selectedFloorId) ||
@@ -561,27 +591,20 @@ export default function SampanTradeEmporiumClient() {
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-neutral-950 leading-[1.08]">
                 <div className="overflow-hidden pb-1 -mb-1">
-                  <div className="line-mask">Commercial anchor of</div>
+                  <div className="line-mask">A new destination.</div>
                 </div>
                 <div className="overflow-hidden mt-1 pb-1 -mb-1">
                   <div className="line-mask text-[#006291]">
-                    the 3-in-1 district.
+                    For modern business.
                   </div>
                 </div>
               </h2>
 
               <p className="fade-up text-base text-neutral-600 leading-relaxed">
-                Sampan Trade Emporium is the planned commercial tower within the
-                integrated Sampan Business District at Kanchpur, positioned
-                alongside Express Highway Inn and Sampan Condominium on the
-                Dhaka–Chattogram Highway.
-              </p>
-
-              <p className="fade-up text-base text-neutral-600 leading-relaxed">
-                Designed to bring retail showrooms, lifestyle entertainment,
-                corporate offices, and specialist healthcare together under one
-                vertical structure, the project serves industrial professionals,
-                regional residents, and highway travelers.
+                Sampan Trade Emporium is a planned commercial development within
+                the Sampan Business District at Kanchpur, bringing retail,
+                corporate offices, healthcare and lifestyle facilities together
+                in one destination.
               </p>
             </div>
 
@@ -589,7 +612,7 @@ export default function SampanTradeEmporiumClient() {
             <div className="fade-up lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="rounded-2xl bg-[#F5F7F9] border border-neutral-200 p-6 space-y-1.5">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#006291]">
-                  Land Footprint
+                  Land Area
                 </span>
                 <p className="text-2xl font-bold text-neutral-950">
                   Approx. 20 Katha
@@ -601,19 +624,19 @@ export default function SampanTradeEmporiumClient() {
 
               <div className="rounded-2xl bg-[#F5F7F9] border border-neutral-200 p-6 space-y-1.5">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#006291]">
-                  Proposed Structure
+                  Building Structure
                 </span>
                 <p className="text-2xl font-bold text-neutral-950">
                   B1 + B2 + G + 11
                 </p>
                 <p className="text-sm text-neutral-600">
-                  14 proposed storeys plus rooftop leisure deck
+                  14 proposed floors including two basement levels
                 </p>
               </div>
 
               <div className="rounded-2xl bg-[#F5F7F9] border border-neutral-200 p-6 space-y-1.5">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#006291]">
-                  Strategic Corridor
+                  Project Location
                 </span>
                 <p className="text-2xl font-bold text-neutral-950">Kanchpur</p>
                 <p className="text-sm text-neutral-600">
@@ -623,7 +646,7 @@ export default function SampanTradeEmporiumClient() {
 
               <div className="rounded-2xl bg-[#F5F7F9] border border-neutral-200 p-6 space-y-1.5">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#006291]">
-                  Developer Credential
+                  Developer &amp; REHAB Membership
                 </span>
                 <p className="text-2xl font-bold text-neutral-950">
                   REHAB 1257/2012
@@ -653,11 +676,11 @@ export default function SampanTradeEmporiumClient() {
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-neutral-950 leading-[1.08]">
                 <div className="overflow-hidden pb-1 -mb-1">
-                  <div className="line-mask">Four vertical zones</div>
+                  <div className="line-mask">One destination.</div>
                 </div>
                 <div className="overflow-hidden mt-1 pb-1 -mb-1">
                   <div className="line-mask text-[#006291]">
-                    built for demand.
+                    Multiple opportunities.
                   </div>
                 </div>
               </h2>
@@ -715,103 +738,159 @@ export default function SampanTradeEmporiumClient() {
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.08]">
                 <div className="overflow-hidden pb-1 -mb-1">
-                  <div className="line-mask">Proposed floor-by-floor</div>
+                  <div className="line-mask">Explore</div>
                 </div>
                 <div className="overflow-hidden mt-1 pb-1 -mb-1">
-                  <div className="line-mask text-[#B99A68]">allocation.</div>
+                  <div className="line-mask text-[#B99A68]">every level.</div>
                 </div>
               </h2>
             </div>
             <p className="fade-up max-w-md text-sm sm:text-base text-neutral-300 leading-relaxed font-light">
-              Select any floor group to inspect the proposed zoning for retail,
-              entertainment, corporate offices, healthcare, and rooftop leisure.
+              Hover, click, or tap any floor group on the elevation to inspect
+              the 14 proposed floors (B1 + B2 + G + 11).
             </p>
           </div>
 
-          <div className="fade-up grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Interactive Floor Stack Diagram */}
-            <div className="lg:col-span-6 space-y-2.5">
-              {masterplanFloors.map((floor) => {
-                const isSelected = floor.id === selectedFloor.id;
-                return (
-                  <button
-                    key={floor.id}
-                    type="button"
-                    onClick={() => setSelectedFloorId(floor.id)}
-                    aria-pressed={isSelected}
-                    className={`w-full text-left rounded-xl p-4 sm:px-5 border transition-all duration-200 flex items-center justify-between gap-4 cursor-pointer ${
-                      isSelected
-                        ? "bg-[#006291] border-[#B99A68] text-white shadow-lg"
-                        : "bg-white/[0.04] border-white/10 text-neutral-200 hover:bg-white/[0.08] hover:border-white/25"
-                    }`}
-                  >
-                    <div className="flex items-center gap-4 min-w-0">
-                      <span
-                        className={`w-20 shrink-0 font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-lg text-center ${
-                          isSelected
-                            ? "bg-white/15 text-[#B99A68]"
-                            : "bg-black/30 text-[#B99A68]"
-                        }`}
-                      >
-                        {floor.level}
-                      </span>
-                      <span className="font-semibold text-sm sm:text-base truncate">
-                        {floor.title}
-                      </span>
-                    </div>
-                    <FiArrowRight
-                      className={`shrink-0 text-base transition-transform duration-200 ${
-                        isSelected
-                          ? "text-[#B99A68] translate-x-0.5"
-                          : "text-white/40"
-                      }`}
+          <div className="fade-up grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Interactive Building Elevation (45-50% width) */}
+            <div className="lg:col-span-5 flex flex-col items-center">
+              <div className="w-full max-w-[460px] space-y-3">
+                <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0A1F2D] shadow-2xl">
+                  <div className="relative w-full" style={{ marginBottom: "-10%" }}>
+                    <Image
+                      src={MASTERPLAN_IMAGE}
+                      alt="Sampan Trade Emporium proposed elevation"
+                      width={1024}
+                      height={1536}
+                      sizes="(max-width: 1024px) 100vw, 460px"
+                      className="w-full h-auto block select-none"
                     />
-                  </button>
-                );
-              })}
+                    {masterplanFloors.map((zone) => {
+                      const isActive = selectedFloor.id === zone.id;
+                      return (
+                        <button
+                          key={zone.id}
+                          type="button"
+                          aria-label={`${zone.level}: ${zone.title}`}
+                          aria-pressed={isActive}
+                          onMouseEnter={() => setSelectedFloorId(zone.id)}
+                          onFocus={() => setSelectedFloorId(zone.id)}
+                          onClick={() => setSelectedFloorId(zone.id)}
+                          style={{
+                            top: zone.top,
+                            height: zone.height,
+                            left: zone.left,
+                            width: zone.width,
+                          }}
+                          className={`absolute border-2 rounded-sm transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] ${
+                            isActive
+                              ? "bg-[#38BDF8]/30 border-[#38BDF8] shadow-[0_0_20px_rgba(56,189,248,0.35)]"
+                              : "bg-transparent border-transparent hover:bg-[#38BDF8]/15 hover:border-[#38BDF8]/60"
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0A1F2D] to-transparent"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] font-mono text-neutral-400">
+                  <span>
+                    Conceptual architectural visualization. Subject to final
+                    approved design.
+                  </span>
+                  <span className="text-[#38BDF8] font-bold">
+                    14 Proposed Floors (B1 + B2 + G + 11)
+                  </span>
+                </div>
+              </div>
             </div>
 
-            {/* Adjacent Information Panel */}
-            <div className="lg:col-span-6 rounded-2xl bg-white/[0.05] border border-white/15 p-6 sm:p-8 space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#B99A68]/20 border border-[#B99A68]/40 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#B99A68]">
-                  Level: {selectedFloor.level}
-                </span>
-                <span className="font-mono text-xs uppercase tracking-wider text-neutral-300">
-                  {selectedFloor.category}
-                </span>
-              </div>
-
-              <div className="space-y-3">
-                <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                  {selectedFloor.title}
-                </h3>
-                <p className="text-base text-neutral-300 leading-relaxed font-light">
-                  {selectedFloor.summary}
-                </p>
-              </div>
-
-              <div className="space-y-3 pt-2">
-                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#B99A68]">
-                  Planned Highlights
-                </p>
-                <ul className="space-y-2.5">
-                  {selectedFloor.highlights.map((item, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-3 text-sm sm:text-[15px] text-neutral-200"
+            {/* Adjacent Information Panel (50-55% width) */}
+            <div className="lg:col-span-7 space-y-5">
+              {/* Mobile & Quick-Select Floor Pills */}
+              <div
+                role="group"
+                aria-label="Select floor group"
+                className="flex flex-wrap gap-2"
+              >
+                {masterplanFloors.map((floor) => {
+                  const isActive = selectedFloor.id === floor.id;
+                  return (
+                    <button
+                      key={floor.id}
+                      type="button"
+                      onClick={() => setSelectedFloorId(floor.id)}
+                      aria-pressed={isActive}
+                      className={`rounded-xl px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider border transition-all duration-300 cursor-pointer ${
+                        isActive
+                          ? "bg-[#38BDF8]/20 border-[#38BDF8] text-[#38BDF8]"
+                          : "bg-white/[0.04] border-white/15 text-neutral-300 hover:border-white/35 hover:text-white"
+                      }`}
                     >
-                      <FaCheckCircle className="text-[#B99A68] text-sm mt-1 shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                      {floor.level}
+                    </button>
+                  );
+                })}
               </div>
 
-              <p className="pt-4 border-t border-white/10 text-xs font-mono text-neutral-400">
-                Note: All floor allocations are proposed and subject to final
-                architectural schedule.
-              </p>
+              <div className="rounded-2xl bg-white/[0.05] border border-white/15 p-6 sm:p-8 min-h-[340px] flex flex-col justify-between">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={selectedFloor.id}
+                    initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                    transition={{
+                      duration: reduceMotion ? 0 : 0.28,
+                      ease: "easeOut",
+                    }}
+                    className="space-y-6"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/40 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#38BDF8]">
+                        Level: {selectedFloor.level}
+                      </span>
+                      <span className="font-mono text-xs uppercase tracking-wider text-neutral-300">
+                        {selectedFloor.category}
+                      </span>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        {selectedFloor.title}
+                      </h3>
+                      <p className="text-base text-neutral-300 leading-relaxed font-light">
+                        {selectedFloor.summary}
+                      </p>
+                    </div>
+
+                    <div className="space-y-3 pt-2">
+                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#B99A68]">
+                        Planned Features
+                      </p>
+                      <ul className="space-y-2.5">
+                        {selectedFloor.highlights.map((item, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-3 text-sm sm:text-[15px] text-neutral-200"
+                          >
+                            <FaCheckCircle className="text-[#38BDF8] text-sm mt-1 shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+
+                <p className="pt-5 mt-6 border-t border-white/10 text-xs font-mono text-neutral-400">
+                  All facilities are proposed until confirmed operational.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -849,11 +928,11 @@ export default function SampanTradeEmporiumClient() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
             {unitCategories.map((unit, idx) => (
               <div
                 key={idx}
-                className={`fade-up relative overflow-hidden rounded-2xl border p-6 flex flex-col justify-between space-y-5 transition-colors shadow-xs ${unit.cardClass}`}
+                className={`fade-up relative overflow-hidden rounded-2xl border p-6 flex flex-col justify-between space-y-5 transition-all duration-300 hover:-translate-y-1 shadow-xs ${unit.cardClass}`}
               >
                 <div className={`absolute top-0 left-0 right-0 h-1 ${unit.barClass}`} />
                 <div className="space-y-2.5 pt-1">
@@ -862,12 +941,17 @@ export default function SampanTradeEmporiumClient() {
                   >
                     {unit.type}
                   </span>
-                  <h3 className={`text-xl font-bold ${unit.titleClass}`}>
+                  <h3 className={`text-lg font-bold ${unit.titleClass}`}>
                     {unit.grade}
                   </h3>
-                  <p className={`text-2xl font-bold font-mono pt-1 ${unit.sizeClass}`}>
-                    {unit.size}
-                  </p>
+                  <div className="pt-1 flex items-baseline gap-1.5">
+                    <span className={`text-3xl sm:text-4xl font-bold font-mono tracking-tight ${unit.sizeClass}`}>
+                      {unit.size}
+                    </span>
+                    <span className={`text-xs font-mono font-semibold uppercase ${unit.unitClass}`}>
+                      sq. ft.
+                    </span>
+                  </div>
                 </div>
                 <p
                   className={`text-sm leading-relaxed pt-3 border-t ${unit.descClass}`}
@@ -879,8 +963,9 @@ export default function SampanTradeEmporiumClient() {
           </div>
 
           <p className="fade-up mt-6 text-xs font-mono text-neutral-500">
-            Sizes represent Sampan Trade Emporium retail &amp; food court unit
-            categories. Contact our sales team to confirm current availability.
+            These are Sampan Trade Emporium retail and food court unit sizes
+            (not Condominium apartment sizes). Contact our sales team to confirm
+            current availability.
           </p>
         </div>
       </section>
@@ -910,13 +995,15 @@ export default function SampanTradeEmporiumClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
             {buildingAmenities.map((amenity, idx) => {
               const Icon = amenity.icon;
               return (
                 <div
-                  key={idx}
-                  className="fade-up rounded-2xl bg-white border border-neutral-200 p-6 flex items-start gap-4"
+                  key={amenity.title}
+                  className={`fade-up rounded-2xl bg-white border border-neutral-200 p-6 flex items-start gap-4 ${
+                    idx < 3 ? "md:col-span-2" : "md:col-span-3"
+                  }`}
                 >
                   <div className="w-11 h-11 rounded-xl bg-[#006291]/10 text-[#006291] flex items-center justify-center shrink-0">
                     <Icon className="text-lg" />
@@ -942,13 +1029,39 @@ export default function SampanTradeEmporiumClient() {
         className="scroll-mt-24 sm:scroll-mt-28 bg-white py-20 lg:py-24 border-b border-neutral-200"
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="fade-up lg:col-span-7">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 group">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div className="max-w-2xl">
+              <div className="fade-up flex items-center gap-3 mb-3">
+                <span className="h-0.5 w-8 bg-[#006291]" />
+                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#006291]">
+                  07 / The 3-in-1 Ecosystem
+                </p>
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-neutral-950 leading-[1.08]">
+                <div className="overflow-hidden pb-1 -mb-1">
+                  <div className="line-mask">Three developments.</div>
+                </div>
+                <div className="overflow-hidden mt-1 pb-1 -mb-1">
+                  <div className="line-mask text-[#006291]">
+                    One connected destination.
+                  </div>
+                </div>
+              </h2>
+            </div>
+            <p className="fade-up max-w-md text-base text-neutral-600 leading-relaxed">
+              Spanning approximately 100 Katha at Kanchpur, the Sampan Business
+              District integrates commercial retail, 24/7 highway hospitality,
+              and serviced apartments.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="fade-up lg:col-span-8">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 shadow-sm group">
                 <img
                   src={ECOSYSTEM_IMAGE}
                   alt="The Sampan 3-in-1 Ecosystem Architectural Visualization"
-                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  sizes="(max-width: 1024px) 100vw, 66vw"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <div className="absolute bottom-3 left-3 rounded-lg bg-black/75 backdrop-blur-sm px-3 py-1.5 font-mono text-[11px] text-white">
@@ -957,36 +1070,12 @@ export default function SampanTradeEmporiumClient() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 space-y-6">
-              <div className="space-y-3">
-                <div className="fade-up flex items-center gap-3">
-                  <span className="h-0.5 w-8 bg-[#006291]" />
-                  <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#006291]">
-                    07 / 3-in-1 Ecosystem
-                  </p>
-                </div>
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 leading-tight">
-                  <div className="overflow-hidden pb-1 -mb-1">
-                    <div className="line-mask">Connected to hospitality</div>
-                  </div>
-                  <div className="overflow-hidden mt-1 pb-1 -mb-1">
-                    <div className="line-mask text-[#006291]">
-                      &amp; serviced living.
-                    </div>
-                  </div>
-                </h2>
-                <p className="fade-up text-base text-neutral-600 leading-relaxed">
-                  Spanning approximately 100 Katha at Kanchpur, the Sampan
-                  Business District integrates commercial retail, 24/7 highway
-                  hospitality, and serviced apartments into one destination.
-                </p>
-              </div>
-
-              <div className="fade-up border-t border-neutral-200 divide-y divide-neutral-200">
+            <div className="lg:col-span-4">
+              <div className="fade-up rounded-2xl bg-[#F5F7F9] border border-neutral-200 p-6 divide-y divide-neutral-200">
                 {ecosystemPillars.map((pillar, idx) => (
                   <div
                     key={idx}
-                    className="py-4 flex items-center justify-between gap-4"
+                    className="py-4 first:pt-1 last:pb-1 flex items-center justify-between gap-4"
                   >
                     <div>
                       <h3 className="text-base font-bold text-neutral-950">
@@ -1000,7 +1089,7 @@ export default function SampanTradeEmporiumClient() {
                     {pillar.href && (
                       <Link
                         href={pillar.href}
-                        className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-neutral-300 hover:border-[#006291] px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-900 hover:text-[#006291] transition-colors"
+                        className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-neutral-300 bg-white hover:border-[#006291] px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-900 hover:text-[#006291] transition-colors"
                       >
                         <span>View</span>
                         <FiArrowUpRight className="text-sm" />
@@ -1070,10 +1159,15 @@ export default function SampanTradeEmporiumClient() {
             </div>
 
             <div className="fade-up lg:col-span-6">
-              <div className="rounded-2xl bg-white border border-neutral-200 p-6 space-y-5 shadow-sm">
-                <h3 className="text-xl sm:text-2xl font-bold text-neutral-950">
-                  Find us on the map
-                </h3>
+              <div className="rounded-2xl bg-white border border-neutral-200 p-6 space-y-4 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-xl sm:text-2xl font-bold text-neutral-950">
+                    Find us on the map
+                  </h3>
+                  <span className="text-[11px] font-mono text-neutral-500">
+                    Shared Sampan Business District Site
+                  </span>
+                </div>
                 <div className="relative h-[360px] sm:h-[400px] w-full overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100">
                   <iframe
                     title="Sampan Trade Emporium Location Map"
@@ -1087,6 +1181,10 @@ export default function SampanTradeEmporiumClient() {
                     className="w-full h-full"
                   />
                 </div>
+                <p className="text-xs text-neutral-500 leading-relaxed">
+                  The Express Highway Inn pin identifies the shared Sampan
+                  Business District development site at Kanchpur.
+                </p>
                 <a
                   href={GOOGLE_MAPS_URL}
                   target="_blank"
@@ -1117,25 +1215,25 @@ export default function SampanTradeEmporiumClient() {
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                Download the Sampan Trade Emporium Brochure
+                Explore the project in detail.
               </h2>
               <p className="text-sm sm:text-base text-neutral-300 font-light leading-relaxed">
-                Get the complete 3-in-1 Ecosystem architectural overview,
-                proposed floor allocation, and unit category details in PDF
-                format.
+                Download the complete Sampan Business District 3-in-1 PDF
+                brochure covering Sampan Trade Emporium, Express Highway Inn,
+                and Sampan Condominium.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
               <a
                 href={BROCHURE_PDF_URL}
-                download="Sampan-Trade-Emporium-3-in-1-Brochure.pdf"
+                download="Sampan-Business-District-3-in-1-Brochure.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#B99A68] hover:bg-[#cbb082] text-neutral-950 px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer"
               >
                 <FiDownload className="text-base" />
-                <span>Download Brochure</span>
+                <span>Download Project Brochure</span>
               </a>
 
               <a
@@ -1199,7 +1297,7 @@ export default function SampanTradeEmporiumClient() {
                 </div>
               </div>
 
-              <div className="fade-up lg:col-span-6 rounded-2xl bg-white border border-neutral-200 p-6 sm:p-8 shadow-sm">
+              <div className="lg:col-span-6 rounded-2xl bg-white border border-neutral-200 p-6 sm:p-8 shadow-sm">
                 {visitSubmitted ? (
                   <div className="py-12 text-center space-y-4">
                     <FaCheckCircle className="text-4xl text-[#006291] mx-auto" />
@@ -1220,7 +1318,7 @@ export default function SampanTradeEmporiumClient() {
                   >
                     <div className="border-b border-neutral-200 pb-3">
                       <h3 className="text-base font-bold text-neutral-950 font-sans">
-                        Book a Visit / Request Brochure
+                        Commercial &amp; Site Visit Enquiry
                       </h3>
                     </div>
 
@@ -1241,37 +1339,69 @@ export default function SampanTradeEmporiumClient() {
                       />
                     </div>
 
-                    <div className="space-y-1.5">
-                      <label
-                        htmlFor="te-phone"
-                        className="text-neutral-700 font-bold uppercase tracking-wider text-[11px]"
-                      >
-                        Phone Number *
-                      </label>
-                      <input
-                        id="te-phone"
-                        name="phone"
-                        type="tel"
-                        required
-                        placeholder="+880 1XXX-XXXXXX"
-                        className="w-full rounded-xl bg-[#F5F7F9] border border-neutral-300 focus:border-[#006291] px-4 py-3 text-sm font-sans text-neutral-950 outline-none transition-colors"
-                      />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor="te-phone"
+                          className="text-neutral-700 font-bold uppercase tracking-wider text-[11px]"
+                        >
+                          Phone Number *
+                        </label>
+                        <input
+                          id="te-phone"
+                          name="phone"
+                          type="tel"
+                          required
+                          placeholder="+880 1XXX-XXXXXX"
+                          className="w-full rounded-xl bg-[#F5F7F9] border border-neutral-300 focus:border-[#006291] px-4 py-3 text-sm font-sans text-neutral-950 outline-none transition-colors"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor="te-email"
+                          className="text-neutral-700 font-bold uppercase tracking-wider text-[11px]"
+                        >
+                          Email Address
+                        </label>
+                        <input
+                          id="te-email"
+                          name="email"
+                          type="email"
+                          placeholder="name@company.com"
+                          className="w-full rounded-xl bg-[#F5F7F9] border border-neutral-300 focus:border-[#006291] px-4 py-3 text-sm font-sans text-neutral-950 outline-none transition-colors"
+                        />
+                      </div>
                     </div>
 
                     <div className="space-y-1.5">
                       <label
-                        htmlFor="te-email"
+                        htmlFor="te-interest"
                         className="text-neutral-700 font-bold uppercase tracking-wider text-[11px]"
                       >
-                        Email Address
+                        Interested In
                       </label>
-                      <input
-                        id="te-email"
-                        name="email"
-                        type="email"
-                        placeholder="name@company.com"
+                      <select
+                        id="te-interest"
+                        name="interestedIn"
+                        defaultValue="Retail & Showroom Space"
                         className="w-full rounded-xl bg-[#F5F7F9] border border-neutral-300 focus:border-[#006291] px-4 py-3 text-sm font-sans text-neutral-950 outline-none transition-colors"
-                      />
+                      >
+                        <option value="Retail & Showroom Space">
+                          Retail &amp; Showroom Space
+                        </option>
+                        <option value="Corporate Office Space">
+                          Corporate Office Space
+                        </option>
+                        <option value="Healthcare Space">
+                          Healthcare Space
+                        </option>
+                        <option value="Food Court Space">
+                          Food Court Space
+                        </option>
+                        <option value="Site Visit">Site Visit</option>
+                        <option value="General Enquiry">General Enquiry</option>
+                      </select>
                     </div>
 
                     <div className="space-y-1.5">
@@ -1279,13 +1409,13 @@ export default function SampanTradeEmporiumClient() {
                         htmlFor="te-notes"
                         className="text-neutral-700 font-bold uppercase tracking-wider text-[11px]"
                       >
-                        Preferred Unit or Enquiry Note
+                        Additional Information
                       </label>
                       <textarea
                         id="te-notes"
                         name="notes"
                         rows={3}
-                        placeholder="e.g., Category C (300 sq. ft.) retail inquiry or site visit date"
+                        placeholder="Preferred unit category (e.g., Gold 300 sq. ft.), floor, or visit date"
                         className="w-full rounded-xl bg-[#F5F7F9] border border-neutral-300 focus:border-[#006291] px-4 py-3 text-sm font-sans text-neutral-950 outline-none transition-colors resize-none"
                       />
                     </div>
@@ -1294,7 +1424,7 @@ export default function SampanTradeEmporiumClient() {
                       type="submit"
                       className="w-full rounded-xl bg-[#006291] hover:bg-[#0077B0] text-white font-mono text-xs font-bold uppercase tracking-[0.2em] py-4 transition-colors shadow-sm cursor-pointer"
                     >
-                      Request a Site Visit
+                      SUBMIT ENQUIRY
                     </button>
                   </EnquiryForm>
                 )}

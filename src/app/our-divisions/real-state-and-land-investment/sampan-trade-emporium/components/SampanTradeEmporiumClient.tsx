@@ -1105,23 +1105,21 @@ export default function SampanTradeEmporiumClient() {
                       className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#071622] border border-white/10 group/preview cursor-pointer"
                     >
                       <motion.div
-                        key={`panel-reveal-${selectedFloor.id}-${idx}`}
+                        key={`panel-zoom-${selectedFloor.id}-${idx}`}
                         initial={
                           reduceMotion
                             ? false
                             : {
                                 opacity: 0,
-                                scale: 1.06,
-                                clipPath: "inset(100% 0% 0% 0%)",
+                                scale: 0.88,
                               }
                         }
                         animate={{
                           opacity: 1,
                           scale: 1,
-                          clipPath: "inset(0% 0% 0% 0%)",
                         }}
                         transition={{
-                          duration: reduceMotion ? 0 : 0.7,
+                          duration: reduceMotion ? 0 : 0.65,
                           delay: reduceMotion ? 0 : idx * 0.06,
                           ease: [0.22, 1, 0.36, 1],
                         }}

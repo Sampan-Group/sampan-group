@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import EnquiryForm from "@/components/EnquiryForm";
 import {
   FaBuilding,
@@ -23,6 +24,10 @@ import {
   FaPhoneAlt,
   FaCheckCircle,
   FaFileAlt,
+  FaChevronLeft,
+  FaChevronRight,
+  FaTimes,
+  FaExpand,
 } from "react-icons/fa";
 import { FiArrowRight, FiArrowUpRight, FiDownload } from "react-icons/fi";
 
@@ -33,7 +38,7 @@ if (typeof window !== "undefined") {
 const HERO_IMAGE =
   "/images/our-divisions/sampan-trade-emporium/sampan-trade-emporium-hero.webp";
 const MASTERPLAN_IMAGE =
-  "/images/our-divisions/sampan-trade-emporium/trade-emporium-masterplan.webp";
+  "/images/our-divisions/sampan-trade-emporium/Sampan_Trade_Emporium_Tower_at_Night2.png";
 const ECOSYSTEM_IMAGE =
   "/images/our-divisions/express-highway-inn/Modern-Sampan-Highway-Commercial-Complex.png";
 const BROCHURE_PDF_URL =
@@ -78,6 +83,11 @@ const commercialOpportunities = [
   },
 ];
 
+interface FloorImage {
+  src: string;
+  label: string;
+}
+
 interface FloorAllocation {
   id: string;
   level: string;
@@ -85,6 +95,7 @@ interface FloorAllocation {
   category: string;
   summary: string;
   highlights: string[];
+  images: FloorImage[];
   top: string;
   height: string;
   left: string;
@@ -103,10 +114,20 @@ const masterplanFloors: FloorAllocation[] = [
       "Landscaped rooftop leisure & lounge areas",
       "Proposed helipad / aviation-related facility",
     ],
-    top: "2.5%",
-    height: "9.2%",
-    left: "15.8%",
-    width: "73.0%",
+    images: [
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/sampan-trade-emporium-hero.webp",
+        label: "Rooftop Pool, Deck & Proposed Helipad",
+      },
+      {
+        src: "/images/facilities/express_highway_inn/10.swimming-pool.png",
+        label: "Rooftop Swimming Pool & Lounge Deck",
+      },
+    ],
+    top: "1.8%",
+    height: "10.6%",
+    left: "13.57%",
+    width: "76.86%",
   },
   {
     id: "07-11",
@@ -119,10 +140,28 @@ const masterplanFloors: FloorAllocation[] = [
       "Diagnostic imaging & laboratory facilities",
       "Dedicated medical lifts & backup power support",
     ],
-    top: "16.7%",
-    height: "24.5%",
-    left: "15.8%",
-    width: "73.0%",
+    images: [
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/hospital.webp",
+        label: "Hospital & Healthcare Reception",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/doctor_chambers.webp",
+        label: "Specialist Doctor Chambers",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/diagnostic_center.webp",
+        label: "Diagnostic & Imaging Center",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/trauma_center.webp",
+        label: "Trauma & Emergency Care",
+      },
+    ],
+    top: "18.5%",
+    height: "24.1%",
+    left: "13.57%",
+    width: "76.86%",
   },
   {
     id: "05-06",
@@ -135,10 +174,28 @@ const masterplanFloors: FloorAllocation[] = [
       "Bank branch & financial service floors",
       "Controlled digital access & high-speed connectivity",
     ],
-    top: "41.2%",
-    height: "9.8%",
-    left: "15.8%",
-    width: "73.0%",
+    images: [
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143224.webp",
+        label: "Exclusive Corporate Lounge",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143231.webp",
+        label: "Executive Office Space",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143240.webp",
+        label: "Corporate Office Suites",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143249.webp",
+        label: "Commercial Bank Service",
+      },
+    ],
+    top: "42.6%",
+    height: "9.3%",
+    left: "13.57%",
+    width: "76.86%",
   },
   {
     id: "04",
@@ -151,10 +208,28 @@ const masterplanFloors: FloorAllocation[] = [
       "Modern gym, spa & kids' play zone",
       "Prayer room with ablution area",
     ],
-    top: "51.0%",
-    height: "4.9%",
-    left: "15.8%",
-    width: "73.0%",
+    images: [
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143156.webp",
+        label: "Movie Theater & Cineplex",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143201.webp",
+        label: "Multi-Cuisine Food Court",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143205.webp",
+        label: "Kids' Play Zone",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143211.webp",
+        label: "Modern Fitness Gym",
+      },
+    ],
+    top: "51.9%",
+    height: "4.7%",
+    left: "13.57%",
+    width: "76.86%",
   },
   {
     id: "01-03",
@@ -167,10 +242,28 @@ const masterplanFloors: FloorAllocation[] = [
       "Combinable showroom unit options",
       "Escalator & passenger lift connectivity",
     ],
-    top: "55.9%",
-    height: "14.8%",
-    left: "15.8%",
-    width: "73.0%",
+    images: [
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143135.webp",
+        label: "High-Visibility Showrooms",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143125.webp",
+        label: "International Brand Shops",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143108.webp",
+        label: "Retail Concourse",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143116.webp",
+        label: "Fashion & Leather Boutiques",
+      },
+    ],
+    top: "56.6%",
+    height: "15.3%",
+    left: "13.57%",
+    width: "76.86%",
   },
   {
     id: "ground",
@@ -183,10 +276,28 @@ const masterplanFloors: FloorAllocation[] = [
       "Brand retail storefronts & cafés",
       "ATM & everyday convenience services",
     ],
-    top: "70.7%",
-    height: "8.3%",
-    left: "15.8%",
-    width: "73.0%",
+    images: [
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143010.webp",
+        label: "Flagship Brand Electronics",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143028.webp",
+        label: "Fine Jewellery & Luxury Retail",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143042.webp",
+        label: "Apparel & Lifestyle Stores",
+      },
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143051.webp",
+        label: "Ground Floor Café",
+      },
+    ],
+    top: "71.9%",
+    height: "8.8%",
+    left: "13.57%",
+    width: "76.86%",
   },
   {
     id: "b1-b2",
@@ -199,10 +310,16 @@ const masterplanFloors: FloorAllocation[] = [
       "Wide entry and exit ramp circulation",
       "Security, fire control & MEP service core",
     ],
-    top: "79.0%",
-    height: "9.8%",
-    left: "15.8%",
-    width: "73.0%",
+    images: [
+      {
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/basements.webp",
+        label: "Double-Basement Parking (B1 & B2)",
+      },
+    ],
+    top: "80.7%",
+    height: "10.3%",
+    left: "13.57%",
+    width: "76.86%",
   },
 ];
 
@@ -213,13 +330,13 @@ const unitCategories = [
     size: "100",
     use: "Compact retail kiosk or food court counter",
     cardClass:
-      "bg-[#F0E0D3] border-[#CD8B5B]/50 hover:border-[#A86538]",
-    barClass: "bg-[#A86538]",
-    badgeClass: "bg-[#A86538]/12 text-[#7A441F] border-[#CD8B5B]/45",
+      "bg-[linear-gradient(115deg,#B87956_0%,#E6B99D_34%,#A86845_58%,#EAC2A8_84%,#C48664_100%)] border-[#9A5B3A]/45 hover:border-[#7A441F]",
+    barClass: "bg-[#6E3B1D]",
+    badgeClass: "bg-neutral-950/85 text-[#F3C89B] border-black/20",
     titleClass: "text-neutral-950",
-    sizeClass: "text-[#7A441F]",
-    unitClass: "text-[#854D27]",
-    descClass: "text-neutral-700 border-[#CD8B5B]/30",
+    sizeClass: "text-neutral-950",
+    unitClass: "text-neutral-900/80",
+    descClass: "text-neutral-900/85 border-black/15",
   },
   {
     grade: "Silver",
@@ -227,13 +344,13 @@ const unitCategories = [
     size: "200",
     use: "Boutique retail outlet or service desk",
     cardClass:
-      "bg-[#E8EBF0] border-[#94A3B8]/60 hover:border-[#64748B]",
-    barClass: "bg-[#64748B]",
-    badgeClass: "bg-[#64748B]/12 text-[#334155] border-[#94A3B8]/45",
+      "bg-[linear-gradient(115deg,#B4BBC3_0%,#F1F4F8_34%,#9FA7B0_58%,#F5F7FA_84%,#BEC5CD_100%)] border-[#8B95A1]/55 hover:border-[#475569]",
+    barClass: "bg-[#475569]",
+    badgeClass: "bg-neutral-950/85 text-[#E2E8F0] border-black/20",
     titleClass: "text-neutral-950",
-    sizeClass: "text-[#334155]",
-    unitClass: "text-[#475569]",
-    descClass: "text-neutral-600 border-neutral-300/90",
+    sizeClass: "text-neutral-950",
+    unitClass: "text-neutral-800/80",
+    descClass: "text-neutral-800 border-black/15",
   },
   {
     grade: "Gold",
@@ -241,13 +358,13 @@ const unitCategories = [
     size: "300",
     use: "Standard brand shop or café unit",
     cardClass:
-      "bg-[#F8EDCB] border-[#D4A63A]/60 hover:border-[#B58318]",
-    barClass: "bg-[#C4911F]",
-    badgeClass: "bg-[#C4911F]/15 text-[#7C5606] border-[#D4A63A]/50",
+      "bg-[linear-gradient(115deg,#D4A431_0%,#FCE48A_34%,#C4901F_58%,#FBE07D_84%,#D8A938_100%)] border-[#B58318]/55 hover:border-[#7C5606]",
+    barClass: "bg-[#7C5606]",
+    badgeClass: "bg-neutral-950/85 text-[#FDE68A] border-black/20",
     titleClass: "text-neutral-950",
-    sizeClass: "text-[#7C5606]",
-    unitClass: "text-[#8A6108]",
-    descClass: "text-neutral-700 border-[#D4A63A]/35",
+    sizeClass: "text-neutral-950",
+    unitClass: "text-neutral-900/80",
+    descClass: "text-neutral-900/85 border-black/15",
   },
   {
     grade: "Diamond",
@@ -255,13 +372,13 @@ const unitCategories = [
     size: "500",
     use: "Mid-size showroom or specialty outlet",
     cardClass:
-      "bg-[#DCEEF8] border-[#38BDF8]/55 hover:border-[#0284C7]",
-    barClass: "bg-[#0284C7]",
-    badgeClass: "bg-[#0284C7]/12 text-[#0369A1] border-[#38BDF8]/45",
+      "bg-[linear-gradient(115deg,#84A2BC_0%,#D9E7F2_34%,#7494B0_58%,#DFECF6_84%,#93B0C9_100%)] border-[#5B7C99]/55 hover:border-[#0369A1]",
+    barClass: "bg-[#1E4E75]",
+    badgeClass: "bg-neutral-950/85 text-[#BAE6FD] border-black/20",
     titleClass: "text-neutral-950",
-    sizeClass: "text-[#0369A1]",
-    unitClass: "text-[#0284C7]",
-    descClass: "text-neutral-700 border-[#38BDF8]/35",
+    sizeClass: "text-neutral-950",
+    unitClass: "text-neutral-900/80",
+    descClass: "text-neutral-900/85 border-black/15",
   },
   {
     grade: "Platinum",
@@ -269,13 +386,13 @@ const unitCategories = [
     size: "1,000",
     use: "Anchor showroom or flagship restaurant space",
     cardClass:
-      "bg-[#142B40] border-[#B99A68]/50 hover:border-[#B99A68]",
-    barClass: "bg-[#B99A68]",
-    badgeClass: "bg-white/10 text-[#E2E8F0] border-white/20",
-    titleClass: "text-white",
-    sizeClass: "text-white",
-    unitClass: "text-[#B99A68]",
-    descClass: "text-neutral-300 border-white/15",
+      "bg-[linear-gradient(115deg,#99908A_0%,#ECE8E5_34%,#867E79_58%,#E7E2DF_84%,#A8A09A_100%)] border-[#6E6762]/55 hover:border-neutral-900",
+    barClass: "bg-neutral-900",
+    badgeClass: "bg-neutral-950/85 text-[#F5F5F4] border-black/20",
+    titleClass: "text-neutral-950",
+    sizeClass: "text-neutral-950",
+    unitClass: "text-neutral-900/80",
+    descClass: "text-neutral-900/85 border-black/15",
   },
 ];
 
@@ -354,13 +471,114 @@ const locationHighlights = [
 
 export default function SampanTradeEmporiumClient() {
   const containerRef = useRef<HTMLElement>(null);
+  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [selectedFloorId, setSelectedFloorId] = useState<string>("07-11");
+  const [modalFloorId, setModalFloorId] = useState<string | null>(null);
+  const [modalImageIndex, setModalImageIndex] = useState<number>(0);
   const [visitSubmitted, setVisitSubmitted] = useState(false);
   const reduceMotion = useReducedMotion();
 
   const selectedFloor =
     masterplanFloors.find((f) => f.id === selectedFloorId) ||
     masterplanFloors[0];
+
+  const modalFloor = modalFloorId
+    ? masterplanFloors.find((f) => f.id === modalFloorId) || null
+    : null;
+
+  const selectFloorImmediate = (floorId: string) => {
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+    if (floorId !== selectedFloorId) {
+      setSelectedFloorId(floorId);
+    }
+  };
+
+  const handleFloorHover = (floorId: string) => {
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+    }
+    hoverTimerRef.current = setTimeout(() => {
+      if (floorId !== selectedFloorId) {
+        setSelectedFloorId(floorId);
+      }
+      hoverTimerRef.current = null;
+    }, 150);
+  };
+
+  const cancelFloorHover = () => {
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+  };
+
+  const openFloorModal = (floorId: string, startIndex = 0) => {
+    selectFloorImmediate(floorId);
+    setModalFloorId(floorId);
+    setModalImageIndex(startIndex);
+  };
+
+  const closeFloorModal = () => {
+    setModalFloorId(null);
+  };
+
+  useEffect(() => {
+    // Preload all floor facility images so switching floors never shows a blank state.
+    masterplanFloors.forEach((floor) => {
+      floor.images.forEach((img) => {
+        const preloader = new window.Image();
+        preloader.src = img.src;
+      });
+    });
+    return () => {
+      if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    };
+  }, []);
+
+  const handleModalPrev = () => {
+    if (!modalFloor) return;
+    setModalImageIndex((prev) =>
+      prev > 0 ? prev - 1 : modalFloor.images.length - 1
+    );
+  };
+
+  const handleModalNext = () => {
+    if (!modalFloor) return;
+    setModalImageIndex((prev) =>
+      prev < modalFloor.images.length - 1 ? prev + 1 : 0
+    );
+  };
+
+  useEffect(() => {
+    if (!modalFloor) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setModalFloorId(null);
+      } else if (event.key === "ArrowLeft" && modalFloor.images.length > 1) {
+        event.preventDefault();
+        setModalImageIndex((prev) =>
+          prev > 0 ? prev - 1 : modalFloor.images.length - 1
+        );
+      } else if (event.key === "ArrowRight" && modalFloor.images.length > 1) {
+        event.preventDefault();
+        setModalImageIndex((prev) =>
+          prev < modalFloor.images.length - 1 ? prev + 1 : 0
+        );
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [modalFloor]);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -697,23 +915,26 @@ export default function SampanTradeEmporiumClient() {
               return (
                 <article
                   key={idx}
-                  className="fade-up rounded-2xl bg-white border border-neutral-200 p-6 flex flex-col justify-between space-y-5 hover:border-[#006291]/50 transition-colors"
+                  className="fade-up group rounded-2xl bg-white border border-neutral-200/90 shadow-sm hover:shadow-lg hover:border-[#006291]/40 p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="w-11 h-11 rounded-xl bg-[#006291]/10 text-[#006291] flex items-center justify-center">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="w-11 h-11 rounded-xl bg-[#006291]/10 text-[#006291] flex items-center justify-center shrink-0 group-hover:bg-[#006291] group-hover:text-white transition-colors">
                         <Icon className="text-lg" />
                       </div>
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#B99A68]">
+                      <span className="rounded-full bg-[#006291]/8 border border-[#006291]/20 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#006291]">
                         {item.floors}
                       </span>
                     </div>
-                    <h3 className="text-xl font-bold text-neutral-950 leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">
-                      {item.description}
-                    </p>
+
+                    <div className="space-y-2">
+                      <h3 className="text-lg sm:text-xl font-bold text-neutral-950 leading-snug group-hover:text-[#006291] transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
                 </article>
               );
@@ -752,11 +973,11 @@ export default function SampanTradeEmporiumClient() {
           </div>
 
           <div className="fade-up grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Interactive Building Elevation (45-50% width) */}
+            {/* Interactive Building Elevation (45-50% width, blended into #0A1F2D) */}
             <div className="lg:col-span-5 flex flex-col items-center">
               <div className="w-full max-w-[460px] space-y-3">
-                <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0A1F2D] shadow-2xl">
-                  <div className="relative w-full" style={{ marginBottom: "-10%" }}>
+                <div className="relative overflow-hidden bg-[#0A1F2D]">
+                  <div className="relative w-full">
                     <Image
                       src={MASTERPLAN_IMAGE}
                       alt="Sampan Trade Emporium proposed elevation"
@@ -765,6 +986,22 @@ export default function SampanTradeEmporiumClient() {
                       sizes="(max-width: 1024px) 100vw, 460px"
                       className="w-full h-auto block select-none"
                     />
+
+                    {/* Soft #0A1F2D edge blends to integrate seamlessly into section background */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-[13%] bg-gradient-to-r from-[#0A1F2D] via-[#0A1F2D]/85 to-transparent"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 right-0 w-[9%] bg-gradient-to-l from-[#0A1F2D] via-[#0A1F2D]/85 to-transparent"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[4%] bg-gradient-to-b from-[#0A1F2D] to-transparent"
+                    />
+
+                    {/* Interactive Floor Overlays + Interactive HTML Floor Labels */}
                     {masterplanFloors.map((zone) => {
                       const isActive = selectedFloor.id === zone.id;
                       return (
@@ -773,49 +1010,55 @@ export default function SampanTradeEmporiumClient() {
                           type="button"
                           aria-label={`${zone.level}: ${zone.title}`}
                           aria-pressed={isActive}
-                          onMouseEnter={() => setSelectedFloorId(zone.id)}
-                          onFocus={() => setSelectedFloorId(zone.id)}
-                          onClick={() => setSelectedFloorId(zone.id)}
+                          onMouseEnter={() => handleFloorHover(zone.id)}
+                          onMouseLeave={cancelFloorHover}
+                          onFocus={() => selectFloorImmediate(zone.id)}
+                          onClick={() => openFloorModal(zone.id, 0)}
                           style={{
                             top: zone.top,
                             height: zone.height,
                             left: zone.left,
                             width: zone.width,
                           }}
-                          className={`absolute border-2 rounded-sm transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] ${
+                          className={`group/floor absolute border rounded-sm transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] ${
                             isActive
-                              ? "bg-[#38BDF8]/30 border-[#38BDF8] shadow-[0_0_20px_rgba(56,189,248,0.35)]"
-                              : "bg-transparent border-transparent hover:bg-[#38BDF8]/15 hover:border-[#38BDF8]/60"
+                              ? "bg-[#38BDF8]/18 border-[#38BDF8]/90 shadow-[0_0_18px_rgba(56,189,248,0.28)]"
+                              : "bg-[#0A1F2D]/20 border-transparent hover:bg-[#38BDF8]/12 hover:border-[#38BDF8]/50"
                           }`}
-                        />
+                        >
+                          <span
+                            className={`hidden sm:inline-flex items-center justify-end absolute -left-[15%] top-1/2 -translate-y-1/2 w-[13.5%] pr-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors duration-300 ${
+                              isActive
+                                ? "text-[#38BDF8]"
+                                : "text-neutral-400 group-hover/floor:text-white"
+                            }`}
+                          >
+                            {zone.level}
+                          </span>
+                        </button>
                       );
                     })}
                   </div>
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0A1F2D] to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0A1F2D] via-[#0A1F2D]/70 to-transparent"
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] font-mono text-neutral-400">
-                  <span>
-                    Conceptual architectural visualization. Subject to final
-                    approved design.
-                  </span>
-                  <span className="text-[#38BDF8] font-bold">
-                    14 Proposed Floors (B1 + B2 + G + 11)
-                  </span>
-                </div>
+                <p className="px-1 text-[11px] font-mono text-neutral-400">
+                  Conceptual architectural visualization. Subject to final
+                  approved design.
+                </p>
               </div>
             </div>
 
-            {/* Adjacent Information Panel (50-55% width) */}
-            <div className="lg:col-span-7 space-y-5">
-              {/* Mobile & Quick-Select Floor Pills */}
+            {/* Adjacent Dynamic Visual & Information Panel (50-55% width) */}
+            <div className="lg:col-span-7 space-y-4">
+              {/* Prominent Floor Selector (horizontally scrollable on mobile) */}
               <div
                 role="group"
                 aria-label="Select floor group"
-                className="flex flex-wrap gap-2"
+                className="flex flex-nowrap overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap sm:overflow-visible gap-2"
               >
                 {masterplanFloors.map((floor) => {
                   const isActive = selectedFloor.id === floor.id;
@@ -823,12 +1066,12 @@ export default function SampanTradeEmporiumClient() {
                     <button
                       key={floor.id}
                       type="button"
-                      onClick={() => setSelectedFloorId(floor.id)}
+                      onClick={() => selectFloorImmediate(floor.id)}
                       aria-pressed={isActive}
-                      className={`rounded-xl px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider border transition-all duration-300 cursor-pointer ${
+                      className={`shrink-0 rounded-xl px-3.5 py-2 sm:px-4 sm:py-2.5 font-mono text-xs font-bold uppercase tracking-wider border transition-all duration-300 cursor-pointer ${
                         isActive
-                          ? "bg-[#38BDF8]/20 border-[#38BDF8] text-[#38BDF8]"
-                          : "bg-white/[0.04] border-white/15 text-neutral-300 hover:border-white/35 hover:text-white"
+                          ? "bg-[#006291] border-[#38BDF8] text-white shadow-[0_0_16px_rgba(56,189,248,0.28)]"
+                          : "bg-white/[0.04] border-white/15 text-neutral-300 hover:bg-white/[0.08] hover:border-white/35 hover:text-white"
                       }`}
                     >
                       {floor.level}
@@ -837,59 +1080,119 @@ export default function SampanTradeEmporiumClient() {
                 })}
               </div>
 
-              <div className="rounded-2xl bg-white/[0.05] border border-white/15 p-6 sm:p-8 min-h-[340px] flex flex-col justify-between">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={selectedFloor.id}
-                    initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-                    transition={{
-                      duration: reduceMotion ? 0 : 0.28,
-                      ease: "easeOut",
-                    }}
-                    className="space-y-6"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
-                      <span className="inline-flex items-center gap-2 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/40 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#38BDF8]">
-                        Level: {selectedFloor.level}
+              <div className="rounded-2xl bg-white/[0.05] border border-white/15 p-4 sm:p-6 space-y-5">
+                {/* 4-Grid Facility Gallery with slow reveal animation */}
+                <div
+                  className={`grid gap-3 ${
+                    selectedFloor.images.length === 1
+                      ? "grid-cols-1"
+                      : "grid-cols-1 sm:grid-cols-2"
+                  }`}
+                >
+                  {selectedFloor.images.slice(0, 4).map((img, idx) => (
+                    <div
+                      key={`${selectedFloor.id}-${idx}`}
+                      onClick={() => openFloorModal(selectedFloor.id, idx)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          openFloorModal(selectedFloor.id, idx);
+                        }
+                      }}
+                      aria-label={`Open full-size viewer for ${img.label}`}
+                      className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#071622] border border-white/10 group/preview cursor-pointer"
+                    >
+                      <motion.div
+                        key={`panel-reveal-${selectedFloor.id}-${idx}`}
+                        initial={
+                          reduceMotion
+                            ? false
+                            : {
+                                opacity: 0,
+                                scale: 1.06,
+                                clipPath: "inset(100% 0% 0% 0%)",
+                              }
+                        }
+                        animate={{
+                          opacity: 1,
+                          scale: 1,
+                          clipPath: "inset(0% 0% 0% 0%)",
+                        }}
+                        transition={{
+                          duration: reduceMotion ? 0 : 0.7,
+                          delay: reduceMotion ? 0 : idx * 0.06,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="w-full h-full"
+                      >
+                        <img
+                          src={img.src}
+                          alt={img.label}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover/preview:scale-105"
+                        />
+                      </motion.div>
+
+                      {/* Subtle bottom gradient for label & expand icon */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
+                      />
+
+                      {/* Label & Expand Badge */}
+                      <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center justify-between gap-2">
+                        <span className="rounded-md bg-black/65 backdrop-blur-sm px-2 py-0.5 font-mono text-[10px] text-white/95 truncate">
+                          {img.label}
+                        </span>
+                        <span className="inline-flex items-center justify-center rounded-md bg-black/65 group-hover/preview:bg-[#006291] backdrop-blur-sm border border-white/20 p-1.5 text-white transition-colors shrink-0">
+                          <FaExpand className="text-[9px]" />
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Compact Floor Information (~30-35% of panel, immediate text transition) */}
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/40 px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#38BDF8]">
+                      {selectedFloor.level} • {selectedFloor.category}
+                    </span>
+                    <span className="font-mono text-[11px] text-neutral-400">
+                      {selectedFloor.images.length}{" "}
+                      {selectedFloor.images.length === 1
+                        ? "Facility View"
+                        : "Facility Views"}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                      {selectedFloor.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-light mt-1">
+                      {selectedFloor.summary}
+                    </p>
+                  </div>
+
+                  {/* Essential Information Pills */}
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {selectedFloor.highlights.map((item, idx) => (
+                      <span
+                        key={idx}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] border border-white/10 px-3 py-1.5 text-xs text-neutral-200"
+                      >
+                        <FaCheckCircle className="text-[#38BDF8] text-[10px] shrink-0" />
+                        <span>{item}</span>
                       </span>
-                      <span className="font-mono text-xs uppercase tracking-wider text-neutral-300">
-                        {selectedFloor.category}
-                      </span>
-                    </div>
+                    ))}
+                  </div>
 
-                    <div className="space-y-3">
-                      <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                        {selectedFloor.title}
-                      </h3>
-                      <p className="text-base text-neutral-300 leading-relaxed font-light">
-                        {selectedFloor.summary}
-                      </p>
-                    </div>
-
-                    <div className="space-y-3 pt-2">
-                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#B99A68]">
-                        Planned Features
-                      </p>
-                      <ul className="space-y-2.5">
-                        {selectedFloor.highlights.map((item, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-start gap-3 text-sm sm:text-[15px] text-neutral-200"
-                          >
-                            <FaCheckCircle className="text-[#38BDF8] text-sm mt-1 shrink-0" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-
-                <p className="pt-5 mt-6 border-t border-white/10 text-xs font-mono text-neutral-400">
-                  All facilities are proposed until confirmed operational.
-                </p>
+                  <p className="pt-3 border-t border-white/10 text-[11px] font-mono text-neutral-400">
+                    All facilities are proposed until confirmed operational.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -928,36 +1231,59 @@ export default function SampanTradeEmporiumClient() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
+          <div className="flex flex-wrap justify-center gap-6">
             {unitCategories.map((unit, idx) => (
               <div
                 key={idx}
-                className={`fade-up relative overflow-hidden rounded-2xl border p-6 flex flex-col justify-between space-y-5 transition-all duration-300 hover:-translate-y-1 shadow-xs ${unit.cardClass}`}
+                className={`fade-up relative overflow-hidden rounded-2xl border p-6 sm:p-7 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] max-w-[400px] aspect-[1.6/1] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md ${unit.cardClass}`}
               >
-                <div className={`absolute top-0 left-0 right-0 h-1 ${unit.barClass}`} />
-                <div className="space-y-2.5 pt-1">
-                  <span
-                    className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${unit.badgeClass}`}
-                  >
-                    {unit.type}
-                  </span>
-                  <h3 className={`text-lg font-bold ${unit.titleClass}`}>
-                    {unit.grade}
-                  </h3>
-                  <div className="pt-1 flex items-baseline gap-1.5">
-                    <span className={`text-3xl sm:text-4xl font-bold font-mono tracking-tight ${unit.sizeClass}`}>
-                      {unit.size}
+                {/* Top Row: Metallic Chip + Category Label & Circular Seal */}
+                <div className="flex items-start justify-between gap-4">
+                  <div className="space-y-2.5">
+                    {/* Decorative metallic card chip */}
+                    <div
+                      aria-hidden="true"
+                      className="w-10 h-7 rounded-md border border-black/25 bg-[linear-gradient(135deg,#F3D27A_0%,#D4A238_55%,#F7E29C_100%)] shadow-xs grid grid-cols-3 gap-px p-1 opacity-90"
+                    >
+                      <span className="border border-black/20 rounded-[1px]" />
+                      <span className="border border-black/20 rounded-[1px]" />
+                      <span className="border border-black/20 rounded-[1px]" />
+                    </div>
+                    <span
+                      className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${unit.badgeClass}`}
+                    >
+                      {unit.type}
                     </span>
-                    <span className={`text-xs font-mono font-semibold uppercase ${unit.unitClass}`}>
-                      sq. ft.
+                  </div>
+
+                  {/* Circular Tier Seal */}
+                  <div
+                    className={`w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full border-2 flex flex-col items-center justify-center text-center shadow-md shrink-0 ${unit.badgeClass}`}
+                  >
+                    <span className="text-[11px] font-bold tracking-tight leading-none">
+                      {unit.grade}
                     </span>
                   </div>
                 </div>
-                <p
-                  className={`text-sm leading-relaxed pt-3 border-t ${unit.descClass}`}
-                >
-                  {unit.use}
-                </p>
+
+                {/* Bottom Row: Prominent Size & Unit Purpose */}
+                <div className="space-y-1">
+                  <div className="flex items-baseline gap-2">
+                    <span
+                      className={`text-3xl sm:text-4xl font-bold font-mono tracking-tight leading-none ${unit.sizeClass}`}
+                    >
+                      {unit.size}
+                    </span>
+                    <span
+                      className={`text-sm font-mono font-bold uppercase tracking-wider ${unit.unitClass}`}
+                    >
+                      SQ. FT.
+                    </span>
+                  </div>
+                  <p className={`text-xs sm:text-sm font-medium leading-snug ${unit.titleClass}`}>
+                    {unit.use}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
@@ -1001,11 +1327,11 @@ export default function SampanTradeEmporiumClient() {
               return (
                 <div
                   key={amenity.title}
-                  className={`fade-up rounded-2xl bg-white border border-neutral-200 p-6 flex items-start gap-4 ${
+                  className={`fade-up rounded-2xl bg-white border border-neutral-200/90 shadow-sm hover:shadow-lg hover:border-[#006291]/40 transition-all duration-300 p-6 flex items-start gap-4 ${
                     idx < 3 ? "md:col-span-2" : "md:col-span-3"
                   }`}
                 >
-                  <div className="w-11 h-11 rounded-xl bg-[#006291]/10 text-[#006291] flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-[#006291]/10 border border-[#006291]/15 text-[#006291] flex items-center justify-center shrink-0">
                     <Icon className="text-lg" />
                   </div>
                   <div className="space-y-1.5">
@@ -1433,6 +1759,134 @@ export default function SampanTradeEmporiumClient() {
           </div>
         </div>
       </section>
+
+      {modalFloor &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            onClick={closeFloorModal}
+            data-lenis-prevent
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="masterplan-modal-title"
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-6xl max-h-[90dvh] overflow-y-auto rounded-2xl bg-[#0A1F2D] border border-white/15 p-5 sm:p-8 text-white shadow-2xl"
+            >
+              {/* Modal Header */}
+              <div className="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-white/10">
+                <div className="space-y-1">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/40 px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#38BDF8]">
+                    Level: {modalFloor.level} • {modalFloor.category}
+                  </span>
+                  <h3
+                    id="masterplan-modal-title"
+                    className="text-xl sm:text-2xl font-bold text-white tracking-tight"
+                  >
+                    {modalFloor.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close floor facility modal"
+                  onClick={closeFloorModal}
+                  className="rounded-xl bg-white/10 hover:bg-white/20 p-2.5 text-white transition-colors cursor-pointer shrink-0"
+                >
+                  <FaTimes className="text-base" />
+                </button>
+              </div>
+
+              {/* Image Viewport with Elevator-Style Sliding Doors */}
+              <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-xl bg-black border border-white/10">
+                <img
+                  src={modalFloor.images[modalImageIndex]?.src}
+                  alt={modalFloor.images[modalImageIndex]?.label || modalFloor.title}
+                  className="w-full h-full object-contain"
+                />
+
+                {/* Elevator-Style Doors Slide Apart on Open */}
+                <motion.div
+                  key={`left-door-${modalFloor.id}`}
+                  aria-hidden="true"
+                  initial={{ x: reduceMotion ? "-100%" : "0%" }}
+                  animate={{ x: "-100%" }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.65,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/2 z-20 bg-gradient-to-r from-[#071622] to-[#0E2A3F] border-r border-[#B99A68]/50 flex items-center justify-end pr-2"
+                >
+                  <span className="h-12 w-0.5 rounded-full bg-[#B99A68]/60" />
+                </motion.div>
+                <motion.div
+                  key={`right-door-${modalFloor.id}`}
+                  aria-hidden="true"
+                  initial={{ x: reduceMotion ? "100%" : "0%" }}
+                  animate={{ x: "100%" }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.65,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="pointer-events-none absolute inset-y-0 right-0 w-1/2 z-20 bg-gradient-to-l from-[#071622] to-[#0E2A3F] border-l border-[#B99A68]/50 flex items-center justify-start pl-2"
+                >
+                  <span className="h-12 w-0.5 rounded-full bg-[#B99A68]/60" />
+                </motion.div>
+
+                {/* Left / Right Arrows for Multiple Facility Images */}
+                {modalFloor.images.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Previous facility image"
+                      onClick={handleModalPrev}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-10 rounded-full bg-black/65 hover:bg-black/90 border border-white/20 p-3 text-white transition-colors cursor-pointer"
+                    >
+                      <FaChevronLeft className="text-sm" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next facility image"
+                      onClick={handleModalNext}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-10 rounded-full bg-black/65 hover:bg-black/90 border border-white/20 p-3 text-white transition-colors cursor-pointer"
+                    >
+                      <FaChevronRight className="text-sm" />
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {/* Caption & Pagination */}
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+                <p className="text-sm sm:text-base font-medium text-neutral-200">
+                  {modalFloor.images[modalImageIndex]?.label}
+                </p>
+                {modalFloor.images.length > 1 && (
+                  <div className="flex items-center gap-2">
+                    {modalFloor.images.map((img, idx) => (
+                      <button
+                        key={img.src}
+                        type="button"
+                        aria-label={`View image ${idx + 1}: ${img.label}`}
+                        onClick={() => setModalImageIndex(idx)}
+                        className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                          idx === modalImageIndex
+                            ? "w-7 bg-[#38BDF8]"
+                            : "w-2.5 bg-white/30 hover:bg-white/60"
+                        }`}
+                      />
+                    ))}
+                    <span className="ml-2 font-mono text-xs text-neutral-400">
+                      {modalImageIndex + 1} / {modalFloor.images.length}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </main>
   );
 }

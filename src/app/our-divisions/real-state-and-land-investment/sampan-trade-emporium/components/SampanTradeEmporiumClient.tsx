@@ -188,7 +188,7 @@ const masterplanFloors: FloorAllocation[] = [
         label: "Corporate Office Suites",
       },
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143249.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Bank_Interior.webp",
         label: "Commercial Bank Service",
       },
     ],
@@ -312,7 +312,7 @@ const masterplanFloors: FloorAllocation[] = [
     ],
     images: [
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/basements.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Sampan_Basement_Parking.webp",
         label: "Double-Basement Parking (B1 & B2)",
       },
     ],
@@ -329,70 +329,35 @@ const unitCategories = [
     type: "Category A",
     size: "100",
     use: "Compact retail kiosk or food court counter",
-    cardClass:
-      "bg-[linear-gradient(115deg,#B87956_0%,#E6B99D_34%,#A86845_58%,#EAC2A8_84%,#C48664_100%)] border-[#9A5B3A]/45 hover:border-[#7A441F]",
-    barClass: "bg-[#6E3B1D]",
-    badgeClass: "bg-neutral-950/85 text-[#F3C89B] border-black/20",
-    titleClass: "text-neutral-950",
-    sizeClass: "text-neutral-950",
-    unitClass: "text-neutral-900/80",
-    descClass: "text-neutral-900/85 border-black/15",
+    image: "/images/our-divisions/sampan-trade-emporium/cards/Asset 6@4x.png",
   },
   {
     grade: "Silver",
     type: "Category B",
     size: "200",
     use: "Boutique retail outlet or service desk",
-    cardClass:
-      "bg-[linear-gradient(115deg,#B4BBC3_0%,#F1F4F8_34%,#9FA7B0_58%,#F5F7FA_84%,#BEC5CD_100%)] border-[#8B95A1]/55 hover:border-[#475569]",
-    barClass: "bg-[#475569]",
-    badgeClass: "bg-neutral-950/85 text-[#E2E8F0] border-black/20",
-    titleClass: "text-neutral-950",
-    sizeClass: "text-neutral-950",
-    unitClass: "text-neutral-800/80",
-    descClass: "text-neutral-800 border-black/15",
+    image: "/images/our-divisions/sampan-trade-emporium/cards/Asset 7@4x.png",
   },
   {
     grade: "Gold",
     type: "Category C",
     size: "300",
     use: "Standard brand shop or café unit",
-    cardClass:
-      "bg-[linear-gradient(115deg,#D4A431_0%,#FCE48A_34%,#C4901F_58%,#FBE07D_84%,#D8A938_100%)] border-[#B58318]/55 hover:border-[#7C5606]",
-    barClass: "bg-[#7C5606]",
-    badgeClass: "bg-neutral-950/85 text-[#FDE68A] border-black/20",
-    titleClass: "text-neutral-950",
-    sizeClass: "text-neutral-950",
-    unitClass: "text-neutral-900/80",
-    descClass: "text-neutral-900/85 border-black/15",
+    image: "/images/our-divisions/sampan-trade-emporium/cards/Asset 8@4x.png",
   },
   {
     grade: "Diamond",
     type: "Category D",
     size: "500",
     use: "Mid-size showroom or specialty outlet",
-    cardClass:
-      "bg-[linear-gradient(115deg,#84A2BC_0%,#D9E7F2_34%,#7494B0_58%,#DFECF6_84%,#93B0C9_100%)] border-[#5B7C99]/55 hover:border-[#0369A1]",
-    barClass: "bg-[#1E4E75]",
-    badgeClass: "bg-neutral-950/85 text-[#BAE6FD] border-black/20",
-    titleClass: "text-neutral-950",
-    sizeClass: "text-neutral-950",
-    unitClass: "text-neutral-900/80",
-    descClass: "text-neutral-900/85 border-black/15",
+    image: "/images/our-divisions/sampan-trade-emporium/cards/Asset 9@4x.png",
   },
   {
     grade: "Platinum",
     type: "Category E",
     size: "1,000",
     use: "Anchor showroom or flagship restaurant space",
-    cardClass:
-      "bg-[linear-gradient(115deg,#99908A_0%,#ECE8E5_34%,#867E79_58%,#E7E2DF_84%,#A8A09A_100%)] border-[#6E6762]/55 hover:border-neutral-900",
-    barClass: "bg-neutral-900",
-    badgeClass: "bg-neutral-950/85 text-[#F5F5F4] border-black/20",
-    titleClass: "text-neutral-950",
-    sizeClass: "text-neutral-950",
-    unitClass: "text-neutral-900/80",
-    descClass: "text-neutral-900/85 border-black/15",
+    image: "/images/our-divisions/sampan-trade-emporium/cards/Asset 10@4x.png",
   },
 ];
 
@@ -1020,18 +985,16 @@ export default function SampanTradeEmporiumClient() {
                             left: zone.left,
                             width: zone.width,
                           }}
-                          className={`group/floor absolute border rounded-sm transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] ${
-                            isActive
-                              ? "bg-[#38BDF8]/18 border-[#38BDF8]/90 shadow-[0_0_18px_rgba(56,189,248,0.28)]"
-                              : "bg-[#0A1F2D]/20 border-transparent hover:bg-[#38BDF8]/12 hover:border-[#38BDF8]/50"
-                          }`}
+                          className={`group/floor absolute border rounded-sm transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] ${isActive
+                            ? "bg-[#38BDF8]/18 border-[#38BDF8]/90 shadow-[0_0_18px_rgba(56,189,248,0.28)]"
+                            : "bg-[#0A1F2D]/20 border-transparent hover:bg-[#38BDF8]/12 hover:border-[#38BDF8]/50"
+                            }`}
                         >
                           <span
-                            className={`hidden sm:inline-flex items-center justify-end absolute -left-[15%] top-1/2 -translate-y-1/2 w-[13.5%] pr-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors duration-300 ${
-                              isActive
-                                ? "text-[#38BDF8]"
-                                : "text-neutral-400 group-hover/floor:text-white"
-                            }`}
+                            className={`hidden sm:inline-flex items-center justify-end absolute -left-[15%] top-1/2 -translate-y-1/2 w-[13.5%] pr-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors duration-300 ${isActive
+                              ? "text-[#38BDF8]"
+                              : "text-neutral-400 group-hover/floor:text-white"
+                              }`}
                           >
                             {zone.level}
                           </span>
@@ -1068,11 +1031,10 @@ export default function SampanTradeEmporiumClient() {
                       type="button"
                       onClick={() => selectFloorImmediate(floor.id)}
                       aria-pressed={isActive}
-                      className={`shrink-0 rounded-xl px-3.5 py-2 sm:px-4 sm:py-2.5 font-mono text-xs font-bold uppercase tracking-wider border transition-all duration-300 cursor-pointer ${
-                        isActive
-                          ? "bg-[#006291] border-[#38BDF8] text-white shadow-[0_0_16px_rgba(56,189,248,0.28)]"
-                          : "bg-white/[0.04] border-white/15 text-neutral-300 hover:bg-white/[0.08] hover:border-white/35 hover:text-white"
-                      }`}
+                      className={`shrink-0 rounded-xl px-3.5 py-2 sm:px-4 sm:py-2.5 font-mono text-xs font-bold uppercase tracking-wider border transition-all duration-300 cursor-pointer ${isActive
+                        ? "bg-[#006291] border-[#38BDF8] text-white shadow-[0_0_16px_rgba(56,189,248,0.28)]"
+                        : "bg-white/[0.04] border-white/15 text-neutral-300 hover:bg-white/[0.08] hover:border-white/35 hover:text-white"
+                        }`}
                     >
                       {floor.level}
                     </button>
@@ -1083,11 +1045,10 @@ export default function SampanTradeEmporiumClient() {
               <div className="rounded-2xl bg-white/[0.05] border border-white/15 p-4 sm:p-6 space-y-5">
                 {/* 4-Grid Facility Gallery with slow reveal animation */}
                 <div
-                  className={`grid gap-3 ${
-                    selectedFloor.images.length === 1
-                      ? "grid-cols-1"
-                      : "grid-cols-1 sm:grid-cols-2"
-                  }`}
+                  className={`grid gap-3 ${selectedFloor.images.length === 1
+                    ? "grid-cols-1"
+                    : "grid-cols-1 sm:grid-cols-2"
+                    }`}
                 >
                   {selectedFloor.images.slice(0, 4).map((img, idx) => (
                     <div
@@ -1110,9 +1071,9 @@ export default function SampanTradeEmporiumClient() {
                           reduceMotion
                             ? false
                             : {
-                                opacity: 0,
-                                scale: 0.88,
-                              }
+                              opacity: 0,
+                              scale: 0.88,
+                            }
                         }
                         animate={{
                           opacity: 1,
@@ -1233,52 +1194,28 @@ export default function SampanTradeEmporiumClient() {
             {unitCategories.map((unit, idx) => (
               <div
                 key={idx}
-                className={`fade-up relative overflow-hidden rounded-2xl border p-6 sm:p-7 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] max-w-[400px] aspect-[1.6/1] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md ${unit.cardClass}`}
+                className="fade-up relative overflow-hidden rounded-2xl w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] max-w-[400px] aspect-[1.6/1] transition-all duration-300 hover:-translate-y-1 shadow-md hover:shadow-xl"
               >
-                {/* Top Row: Metallic Chip + Category Label & Circular Seal */}
-                <div className="flex items-start justify-between gap-4">
-                  <div className="space-y-2.5">
-                    {/* Decorative metallic card chip */}
-                    <div
-                      aria-hidden="true"
-                      className="w-10 h-7 rounded-md border border-black/25 bg-[linear-gradient(135deg,#F3D27A_0%,#D4A238_55%,#F7E29C_100%)] shadow-xs grid grid-cols-3 gap-px p-1 opacity-90"
-                    >
-                      <span className="border border-black/20 rounded-[1px]" />
-                      <span className="border border-black/20 rounded-[1px]" />
-                      <span className="border border-black/20 rounded-[1px]" />
-                    </div>
-                    <span
-                      className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${unit.badgeClass}`}
-                    >
-                      {unit.type}
-                    </span>
-                  </div>
+                <img
+                  src={unit.image}
+                  alt={`${unit.grade} ${unit.type} — ${unit.size} SQ. FT.`}
+                  className="w-full h-full object-cover"
+                />
 
-                  {/* Circular Tier Seal */}
-                  <div
-                    className={`w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full border-2 flex flex-col items-center justify-center text-center shadow-md shrink-0 ${unit.badgeClass}`}
-                  >
-                    <span className="text-[11px] font-bold tracking-tight leading-none">
-                      {unit.grade}
+                {/* Space Size & Category Overlay in Bottom-Left */}
+                <div className="absolute left-[8.5%] right-[42%] bottom-[11%] space-y-0.5">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-xl sm:text-2xl font-bold font-mono tracking-tight leading-none text-neutral-950">
+                      ≈{unit.size}
                     </span>
-                  </div>
-                </div>
-
-                {/* Bottom Row: Prominent Size & Unit Purpose */}
-                <div className="space-y-1">
-                  <div className="flex items-baseline gap-2">
-                    <span
-                      className={`text-3xl sm:text-4xl font-bold font-mono tracking-tight leading-none ${unit.sizeClass}`}
-                    >
-                      {unit.size}
-                    </span>
-                    <span
-                      className={`text-sm font-mono font-bold uppercase tracking-wider ${unit.unitClass}`}
-                    >
+                    <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-neutral-900">
                       SQ. FT.
                     </span>
                   </div>
-                  <p className={`text-xs sm:text-sm font-medium leading-snug ${unit.titleClass}`}>
+                  <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-neutral-900">
+                    {unit.type}
+                  </p>
+                  <p className="text-[11px] sm:text-xs font-medium leading-snug text-neutral-900/90 line-clamp-2">
                     {unit.use}
                   </p>
                 </div>
@@ -1325,9 +1262,8 @@ export default function SampanTradeEmporiumClient() {
               return (
                 <div
                   key={amenity.title}
-                  className={`fade-up rounded-2xl bg-white border border-neutral-200/90 shadow-sm hover:shadow-lg hover:border-[#006291]/40 transition-all duration-300 p-6 flex items-start gap-4 ${
-                    idx < 3 ? "md:col-span-2" : "md:col-span-3"
-                  }`}
+                  className={`fade-up rounded-2xl bg-white border border-neutral-200/90 shadow-sm hover:shadow-lg hover:border-[#006291]/40 transition-all duration-300 p-6 flex items-start gap-4 ${idx < 3 ? "md:col-span-2" : "md:col-span-3"
+                    }`}
                 >
                   <div className="w-11 h-11 rounded-xl bg-[#006291]/10 border border-[#006291]/15 text-[#006291] flex items-center justify-center shrink-0">
                     <Icon className="text-lg" />
@@ -1868,11 +1804,10 @@ export default function SampanTradeEmporiumClient() {
                         type="button"
                         aria-label={`View image ${idx + 1}: ${img.label}`}
                         onClick={() => setModalImageIndex(idx)}
-                        className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                          idx === modalImageIndex
-                            ? "w-7 bg-[#38BDF8]"
-                            : "w-2.5 bg-white/30 hover:bg-white/60"
-                        }`}
+                        className={`h-2.5 rounded-full transition-all cursor-pointer ${idx === modalImageIndex
+                          ? "w-7 bg-[#38BDF8]"
+                          : "w-2.5 bg-white/30 hover:bg-white/60"
+                          }`}
                       />
                     ))}
                     <span className="ml-2 font-mono text-xs text-neutral-400">

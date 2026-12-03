@@ -116,11 +116,11 @@ const masterplanFloors: FloorAllocation[] = [
     ],
     images: [
       {
-        src: "/images/our-divisions/sampan-trade-emporium/sampan-trade-emporium-hero.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/Sampan_Trade_Emporium_Panorama.webp",
         label: "Rooftop Pool, Deck & Proposed Helipad",
       },
       {
-        src: "/images/facilities/express_highway_inn/10.swimming-pool.png",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Sampan_Trade_Emporium_Swimming_Pool.webp",
         label: "Rooftop Swimming Pool & Lounge Deck",
       },
     ],
@@ -176,15 +176,15 @@ const masterplanFloors: FloorAllocation[] = [
     ],
     images: [
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143224.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Exclusive_Lounge.webp",
         label: "Exclusive Corporate Lounge",
       },
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143231.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Office_Space.webp",
         label: "Executive Office Space",
       },
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143240.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Corporate_Office.webp",
         label: "Corporate Office Suites",
       },
       {
@@ -210,19 +210,19 @@ const masterplanFloors: FloorAllocation[] = [
     ],
     images: [
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143156.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Movie_Theater.webp",
         label: "Movie Theater & Cineplex",
       },
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143201.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Food_Court.webp",
         label: "Multi-Cuisine Food Court",
       },
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143205.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Kids_Play_Zone.webp",
         label: "Kids' Play Zone",
       },
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143211.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Modern_Gym.webp",
         label: "Modern Fitness Gym",
       },
     ],

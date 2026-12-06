@@ -244,19 +244,19 @@ const masterplanFloors: FloorAllocation[] = [
     ],
     images: [
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143135.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/High_Visibility_Showroom.webp",
         label: "High-Visibility Showrooms",
       },
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143125.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Brand_Shops.webp",
         label: "International Brand Shops",
       },
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143108.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Brand_Shops_Department_Store.webp",
         label: "Retail Concourse",
       },
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143116.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Handbag_Shop.webp",
         label: "Fashion & Leather Boutiques",
       },
     ],
@@ -278,19 +278,19 @@ const masterplanFloors: FloorAllocation[] = [
     ],
     images: [
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143010.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Electronics_Showroom.webp",
         label: "Flagship Brand Electronics",
       },
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143028.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Jewellery_Showroom.webp",
         label: "Fine Jewellery & Luxury Retail",
       },
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143042.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Clothing_Showroom.webp",
         label: "Apparel & Lifestyle Stores",
       },
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Screenshot 2026-12-02 143051.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Cafe.webp",
         label: "Ground Floor Café",
       },
     ],
@@ -1194,30 +1194,32 @@ export default function SampanTradeEmporiumClient() {
             {unitCategories.map((unit, idx) => (
               <div
                 key={idx}
-                className="fade-up relative overflow-hidden rounded-2xl w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] max-w-[400px] aspect-[1.6/1] transition-all duration-300 hover:-translate-y-1 shadow-md hover:shadow-xl"
+                className="fade-up w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] max-w-[400px] hover:z-10"
               >
-                <img
-                  src={unit.image}
-                  alt={`${unit.grade} ${unit.type} — ${unit.size} SQ. FT.`}
-                  className="w-full h-full object-cover"
-                />
+                <div className="relative overflow-hidden rounded-2xl w-full aspect-[1.6/1] transition-all duration-300 ease-out hover:scale-[1.05] hover:-translate-y-1 shadow-md hover:shadow-2xl cursor-pointer">
+                  <img
+                    src={unit.image}
+                    alt={`${unit.grade} ${unit.type} — ${unit.size} SQ. FT.`}
+                    className="w-full h-full object-cover"
+                  />
 
-                {/* Space Size & Category Overlay in Bottom-Left */}
-                <div className="absolute left-[8.5%] right-[42%] bottom-[11%] space-y-0.5">
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-xl sm:text-2xl font-bold font-mono tracking-tight leading-none text-neutral-950">
-                      ≈{unit.size}
-                    </span>
-                    <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-neutral-900">
-                      SQ. FT.
-                    </span>
+                  {/* Space Size & Category Overlay in Bottom-Left */}
+                  <div className="absolute left-[8.5%] right-[42%] bottom-[11%] z-10 space-y-0.5">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-xl sm:text-2xl font-bold font-mono tracking-tight leading-none text-neutral-950">
+                        ≈{unit.size}
+                      </span>
+                      <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-neutral-900">
+                        SQ. FT.
+                      </span>
+                    </div>
+                    <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-neutral-900">
+                      {unit.type}
+                    </p>
+                    <p className="text-[11px] sm:text-xs font-medium leading-snug text-neutral-900/90 line-clamp-2">
+                      {unit.use}
+                    </p>
                   </div>
-                  <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-neutral-900">
-                    {unit.type}
-                  </p>
-                  <p className="text-[11px] sm:text-xs font-medium leading-snug text-neutral-900/90 line-clamp-2">
-                    {unit.use}
-                  </p>
                 </div>
               </div>
             ))}

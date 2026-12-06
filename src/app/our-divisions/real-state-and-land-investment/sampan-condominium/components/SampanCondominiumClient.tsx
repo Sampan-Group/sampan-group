@@ -146,7 +146,7 @@ const masterplanZones: MasterplanZone[] = [
     ],
     images: [
       {
-        src: "/images/facilities/express_highway_inn/10.swimming-pool.png",
+        src: "/images/our-divisions/sampan-condominium/facilities/Condominium_Rooftop_Pool_1600x1000.webp",
         caption: "Rooftop Swimming Pool & Sky Deck",
       },
       {
@@ -168,16 +168,16 @@ const masterplanZones: MasterplanZone[] = [
     ],
     images: [
       {
+        src: "/images/our-divisions/sampan-condominium/facilities/Condominium_Corridor_1600x1000.webp",
+        caption: "Residential Corridors & Suites",
+      },
+      {
         src: "/images/projects/sampan-condominium-interior.jpg",
         caption: "Apartment Living & Lounge Concept",
       },
       {
         src: "/images/facilities/highway_inn/warm-modern-bedroom-living-suite.webp",
         caption: "Serviced Bedroom Suite Concept",
-      },
-      {
-        src: "/images/our-divisions/express-highway-inn/guest-suite.jpg",
-        caption: "Living & Dining Area Concept",
       },
     ],
   },
@@ -191,16 +191,16 @@ const masterplanZones: MasterplanZone[] = [
     polygons: ["308,768 560,765 828,770 1295,765 1295,915 308,908"],
     images: [
       {
+        src: "/images/our-divisions/sampan-condominium/facilities/Security_Checkpoints_1600x1000.webp",
+        caption: "Security Checkpoints & Controlled Arrival",
+      },
+      {
+        src: "/images/our-divisions/sampan-condominium/facilities/Car_Parking_1600x1000.webp",
+        caption: "Dedicated Car Parking",
+      },
+      {
         src: "/images/our-divisions/express-highway-inn/reception.jpg",
         caption: "Executive Arrival Lobby",
-      },
-      {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/basements.webp",
-        caption: "Dedicated Parking & Circulation",
-      },
-      {
-        src: "/images/facilities/express_highway_inn/6.EV-Car-Charging.png",
-        caption: "Resident Arrival & EV Parking",
       },
     ],
   },

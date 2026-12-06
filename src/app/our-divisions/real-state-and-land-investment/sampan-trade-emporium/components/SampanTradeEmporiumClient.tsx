@@ -120,7 +120,7 @@ const masterplanFloors: FloorAllocation[] = [
         label: "Rooftop Pool, Deck & Proposed Helipad",
       },
       {
-        src: "/images/our-divisions/sampan-trade-emporium/facilities/Sampan_Trade_Emporium_Swimming_Pool.webp",
+        src: "/images/our-divisions/sampan-trade-emporium/facilities/Trade_Emporium_Rooftop_Pool.webp",
         label: "Rooftop Swimming Pool & Lounge Deck",
       },
     ],

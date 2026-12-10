@@ -24,7 +24,7 @@ export default function HeroOverview() {
   };
 
   return (
-    <section id="hero" className="relative min-h-[580px] lg:h-screen lg:max-h-[860px] flex flex-col justify-center gap-7 sm:gap-9 lg:gap-11 overflow-hidden bg-neutral-950 text-white pt-16 sm:pt-20 pb-6 sm:pb-10 border-b border-white/10">
+    <section id="hero" className="relative min-h-[100svh] flex flex-col justify-center gap-7 sm:gap-9 lg:gap-11 overflow-hidden bg-neutral-950 text-white pt-16 sm:pt-20 pb-6 sm:pb-10 border-b border-white/10">
       {/* Keep the illuminated facade visible, with a closer crop on small screens. */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <div className="parallax-hero absolute inset-0 w-full h-[135%] -top-[15%]">
@@ -141,11 +141,13 @@ export default function HeroOverview() {
               href="https://www.facebook.com/sampanhighwayinn/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 pt-0.5 text-xs text-neutral-300 hover:text-white transition-colors w-fit group"
+              className="mt-1 inline-flex items-center justify-between gap-4 px-5 py-3 rounded-lg border border-white/25 bg-neutral-950/70 hover:bg-neutral-900/90 hover:border-[#FCB813]/70 text-white font-bold text-xs sm:text-[13px] tracking-wider uppercase transition-all duration-200 backdrop-blur-sm shadow-md w-full sm:w-fit group"
             >
-              <FaFacebookF className="text-[#FCB813] text-xs sm:text-sm shrink-0" />
-              <span className="font-medium">Visit our Facebook page</span>
-              <FiArrowUpRight className="text-xs text-neutral-400 group-hover:text-white transition-colors" />
+              <span className="inline-flex items-center gap-2.5">
+                <FaFacebookF className="text-[#FCB813] text-sm shrink-0" />
+                <span>Visit our Facebook page</span>
+              </span>
+              <FiArrowUpRight className="text-base text-[#FCB813] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
             </a>
           </div>
         </div>
@@ -154,7 +156,7 @@ export default function HeroOverview() {
       {/* Bottom Floating Metrics (Styled like StayVerse reference) */}
       <div className="relative z-20 mx-auto w-full max-w-[1440px] px-4 sm:px-10 lg:px-16 pt-1">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 pb-1">
-          {/* Metrics group: 2x2 grid on mobile with clean center divider, single row on sm+ */}
+          {/* Metrics group: 2x2 grid on mobile with clean center divider, single row on sm+ (commented out)
           <div className="w-full sm:w-auto grid grid-cols-2 sm:flex sm:items-center sm:divide-x sm:divide-white/25">
             {quickMetrics.map((item, i) => (
               <div
@@ -175,6 +177,7 @@ export default function HeroOverview() {
               </div>
             ))}
           </div>
+          */}
 
           {/* Thin horizontal line connecting towards waypoint action */}
           <div className="hidden xl:flex items-center flex-1 mx-6 relative self-center">

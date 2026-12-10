@@ -199,7 +199,7 @@ const masterplanZones: MasterplanZone[] = [
         caption: "Dedicated Car Parking",
       },
       {
-        src: "/images/our-divisions/express-highway-inn/reception.jpg",
+        src: "/images/our-divisions/sampan-condominium/facilities/Condominium_Arrival_Lobby_Alternative.webp",
         caption: "Executive Arrival Lobby",
       },
     ],
@@ -220,7 +220,7 @@ const lifestyleAmenities = [
   {
     title: "Executive Lobby",
     caption: "A welcoming arrival experience.",
-    image: "/images/our-divisions/express-highway-inn/reception.jpg",
+    image: "/images/our-divisions/sampan-condominium/facilities/Condominium_Arrival_Lobby.webp",
   },
   {
     title: "Dedicated Parking",
@@ -383,10 +383,10 @@ export default function SampanCondominiumClient() {
   return (
     <main
       ref={containerRef}
-      className="min-h-screen bg-[#F8F6F2] text-[#151A21] selection:bg-[#B99A68]/25"
+      className="min-h-screen bg-[#FAF8F5] text-[#292724] selection:bg-[#B89355]/25"
     >
       {/* ================= 01 / HERO ================= */}
-      <section className="relative min-h-[100svh] flex items-end overflow-hidden bg-[#0A1F2D] text-white">
+      <section className="relative min-h-[100svh] flex items-end overflow-hidden bg-[#211E1A] text-white">
         <div className="absolute inset-0">
           <img
             src={HERO_IMAGE}
@@ -395,19 +395,19 @@ export default function SampanCondominiumClient() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#0A1F2D] via-[#0A1F2D]/65 to-[#0A1F2D]/30"
+            className="absolute inset-0 bg-gradient-to-t from-[#211E1A] via-[#211E1A]/65 to-[#211E1A]/30"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0A1F2D]/90 via-[#0A1F2D]/45 to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-[#211E1A]/90 via-[#211E1A]/45 to-transparent"
           />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16 pt-32 pb-12 sm:pb-16 lg:pb-20">
           <div className="max-w-3xl space-y-5">
             <div className="hero-line inline-flex items-center gap-3">
-              <span className="h-0.5 w-8 bg-[#B99A68]" />
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.28em] text-[#B99A68]">
+              <span className="h-0.5 w-8 bg-[#B89355]" />
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.28em] text-[#D4B780]">
                 Sampan Business District
               </span>
             </div>
@@ -416,11 +416,11 @@ export default function SampanCondominiumClient() {
               Sampan Condominium
             </h1>
 
-            <p className="hero-line text-lg sm:text-xl lg:text-2xl font-medium text-[#E8DFCE]">
+            <p className="hero-line text-lg sm:text-xl lg:text-2xl font-medium text-[#D4B780]">
               Premium Serviced Apartments with Land Ownership
             </p>
 
-            <p className="hero-line max-w-xl text-base sm:text-lg text-neutral-200 leading-relaxed font-light">
+            <p className="hero-line max-w-xl text-base sm:text-lg text-[#CFC6BA] leading-relaxed font-light">
               A connected address for modern living, flexible stays and property
               ownership.
             </p>
@@ -429,7 +429,7 @@ export default function SampanCondominiumClient() {
               <button
                 type="button"
                 onClick={() => scrollTo("apartments")}
-                className="inline-flex items-center gap-2.5 rounded-xl bg-[#B99A68] hover:bg-[#A68755] px-6 py-3.5 text-sm font-bold tracking-wide text-[#0A1F2D] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 rounded-xl bg-[#B89355] hover:bg-[#C9A668] px-6 py-3.5 text-sm font-bold tracking-wide text-[#211E1A] transition-colors cursor-pointer"
               >
                 <span>Explore Apartments</span>
                 <FiArrowRight className="text-base" />
@@ -441,7 +441,7 @@ export default function SampanCondominiumClient() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 rounded-xl border border-white/30 bg-white/10 hover:bg-white/15 backdrop-blur-sm px-6 py-3.5 text-sm font-semibold text-white transition-colors"
               >
-                <FiDownload className="text-base text-[#B99A68]" />
+                <FiDownload className="text-base text-[#D4B780]" />
                 <span>Download Brochure</span>
               </a>
             </div>
@@ -452,13 +452,13 @@ export default function SampanCondominiumClient() {
               {heroStats.map((stat, idx) => (
                 <span
                   key={idx}
-                  className="rounded-full border border-white/15 bg-[#0A1F2D]/60 backdrop-blur-sm px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-neutral-200"
+                  className="rounded-full border border-white/15 bg-[#211E1A]/65 backdrop-blur-sm px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#CFC6BA]"
                 >
                   {stat}
                 </span>
               ))}
             </div>
-            <span className="font-mono text-[11px] text-neutral-300/80">
+            <span className="font-mono text-[11px] text-[#CFC6BA]/80">
               Architectural Visualization
             </span>
           </div>
@@ -468,26 +468,26 @@ export default function SampanCondominiumClient() {
       {/* ================= 02 / PROJECT OVERVIEW ================= */}
       <section
         id="overview"
-        className="scroll-mt-24 sm:scroll-mt-28 bg-[#F8F6F2] py-20 lg:py-24 border-b border-neutral-200/80"
+        className="scroll-mt-24 sm:scroll-mt-28 bg-[#FAF8F5] py-20 lg:py-24 border-b border-[#E8E3DC]"
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="fade-up flex items-center gap-3">
-                <span className="h-0.5 w-8 bg-[#B99A68]" />
-                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#9A7B48]">
+                <span className="h-0.5 w-8 bg-[#B89355]" />
+                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#876635]">
                   02 / Project Overview
                 </p>
               </div>
 
-              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#151A21] leading-[1.1]">
+              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#292724] leading-[1.1]">
                 More than a residence.{" "}
-                <span className="text-[#9A7B48]">
+                <span className="text-[#876635]">
                   A complete living experience.
                 </span>
               </h2>
 
-              <p className="fade-up text-base sm:text-lg text-neutral-700 leading-relaxed">
+              <p className="fade-up text-base sm:text-lg text-[#6B6863] leading-relaxed">
                 Sampan Condominium brings modern residential living and
                 hospitality together within the Sampan Business District.
                 Designed for residents, investors and short-term guests, the
@@ -498,12 +498,12 @@ export default function SampanCondominiumClient() {
                 {overviewFacts.map((fact, idx) => (
                   <div
                     key={idx}
-                    className="rounded-2xl bg-white border border-neutral-200/90 p-5 shadow-xs"
+                    className="rounded-2xl bg-white border border-[#E8E3DC] p-5 shadow-xs"
                   >
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#9A7B48]">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#876635]">
                       {fact.label}
                     </p>
-                    <p className="mt-1 text-base sm:text-lg font-bold text-[#151A21]">
+                    <p className="mt-1 text-base sm:text-lg font-bold text-[#292724]">
                       {fact.value}
                     </p>
                   </div>
@@ -512,13 +512,13 @@ export default function SampanCondominiumClient() {
             </div>
 
             <div className="fade-up lg:col-span-6">
-              <div className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm group">
+              <div className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-[#E8E3DC] bg-white shadow-sm group">
                 <img
                   src={OVERVIEW_IMAGE}
                   alt="Sampan Condominium Exterior Architectural Visualization"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="absolute bottom-3 left-3 rounded-lg bg-[#0A1F2D]/80 backdrop-blur-sm px-3 py-1.5 font-mono text-[11px] text-white">
+                <div className="absolute bottom-3 left-3 rounded-lg bg-[#211E1A]/85 backdrop-blur-sm px-3 py-1.5 font-mono text-[11px] text-white">
                   Architectural Visualization • Sampan Condominium
                 </div>
               </div>
@@ -530,23 +530,22 @@ export default function SampanCondominiumClient() {
       {/* ================= 03 / THE CONDOMINIUM EXPERIENCE ================= */}
       <section
         id="experience"
-        className="scroll-mt-24 sm:scroll-mt-28 bg-white py-20 lg:py-24 border-b border-neutral-200/80"
+        className="scroll-mt-24 sm:scroll-mt-28 bg-white py-20 lg:py-24 border-b border-[#E8E3DC]"
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
               <div className="fade-up flex items-center gap-3 mb-3">
-                <span className="h-0.5 w-8 bg-[#B99A68]" />
-                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#9A7B48]">
+                <span className="h-0.5 w-8 bg-[#B89355]" />
+                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#876635]">
                   03 / The Condominium Experience
                 </p>
               </div>
-              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#151A21] leading-[1.1]">
-                Designed for how you{" "}
-                <span className="text-[#9A7B48]">live, stay and own.</span>
+              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#292724] leading-[1.1]">
+                Designed for how you live, stay and own.
               </h2>
             </div>
-            <p className="fade-up max-w-md text-base text-neutral-600 leading-relaxed">
+            <p className="fade-up max-w-md text-base text-[#6B6863] leading-relaxed">
               Three complementary dimensions within one residential address at
               the Sampan Business District.
             </p>
@@ -558,22 +557,22 @@ export default function SampanCondominiumClient() {
               return (
                 <article
                   key={idx}
-                  className="fade-up group rounded-2xl bg-[#F8F6F2] border border-neutral-200/90 hover:border-[#B99A68] p-7 sm:p-8 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-6"
+                  className="fade-up group rounded-2xl bg-white border border-[#E8E3DC] p-7 sm:p-8 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-6"
                 >
                   <div className="flex items-center justify-between gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-[#0A1F2D] text-[#B99A68] flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-[#392719] text-[#D4B780] flex items-center justify-center shrink-0">
                       <Icon className="text-xl" />
                     </div>
-                    <span className="rounded-full bg-[#B99A68]/15 border border-[#B99A68]/40 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#8A6A37]">
+                    <span className="rounded-full bg-[#FAF8F5] border border-[#E8E3DC] px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#876635]">
                       {card.tag}
                     </span>
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="text-xl sm:text-2xl font-bold text-[#151A21] group-hover:text-[#9A7B48] transition-colors">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#292724] transition-colors">
                       {card.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#6B6863] leading-relaxed">
                       {card.description}
                     </p>
                   </div>
@@ -587,23 +586,22 @@ export default function SampanCondominiumClient() {
       {/* ================= 05 / LIFESTYLE & AMENITIES ================= */}
       <section
         id="amenities"
-        className="scroll-mt-24 sm:scroll-mt-28 bg-[#F8F6F2] py-20 lg:py-24 border-b border-neutral-200/80"
+        className="scroll-mt-24 sm:scroll-mt-28 bg-white py-20 lg:py-24 border-b border-[#E8E3DC]"
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
               <div className="fade-up flex items-center gap-3 mb-3">
-                <span className="h-0.5 w-8 bg-[#B99A68]" />
-                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#9A7B48]">
-                  05 / Lifestyle &amp; Amenities
+                <span className="h-0.5 w-8 bg-[#B89355]" />
+                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#876635]">
+                  04 / Lifestyle &amp; Amenities
                 </p>
               </div>
-              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#151A21] leading-[1.1]">
-                Designed around{" "}
-                <span className="text-[#9A7B48]">the way you live.</span>
+              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#292724] leading-[1.1]">
+                Designed around the way you live.
               </h2>
             </div>
-            <p className="fade-up max-w-md text-base text-neutral-600 leading-relaxed">
+            <p className="fade-up max-w-md text-base text-[#6B6863] leading-relaxed">
               Proposed lifestyle facilities crafted for everyday relaxation,
               wellness, and effortless resident arrival.
             </p>
@@ -613,9 +611,9 @@ export default function SampanCondominiumClient() {
             {lifestyleAmenities.map((item, idx) => (
               <article
                 key={idx}
-                className="fade-up group rounded-2xl overflow-hidden bg-white border border-neutral-200/90 shadow-sm hover:shadow-xl hover:border-[#B99A68]/60 transition-all duration-300 flex flex-col"
+                className="fade-up group rounded-2xl overflow-hidden bg-white border border-[#E8E3DC] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF8F5]">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -624,10 +622,10 @@ export default function SampanCondominiumClient() {
                   />
                 </div>
                 <div className="p-5 sm:p-6 space-y-1.5">
-                  <h3 className="text-lg font-bold text-[#151A21] group-hover:text-[#9A7B48] transition-colors">
+                  <h3 className="text-lg font-bold text-[#292724] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-neutral-600 leading-relaxed">
+                  <p className="text-sm text-[#6B6863] leading-relaxed">
                     {item.caption}
                   </p>
                 </div>
@@ -640,23 +638,23 @@ export default function SampanCondominiumClient() {
       {/* ================= VISUAL MASTERPLAN ================= */}
       <section
         id="masterplan"
-        className="scroll-mt-24 sm:scroll-mt-28 bg-[#0A1F2D] text-white py-20 lg:py-24 border-b border-white/10"
+        className="scroll-mt-24 sm:scroll-mt-28 bg-[#211E1A] text-white py-20 lg:py-24 border-b border-[#443B30]"
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
               <div className="fade-up flex items-center gap-3 mb-3">
-                <span className="h-0.5 w-8 bg-[#B99A68]" />
-                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#B99A68]">
-                  Visual Masterplan
+                <span className="h-0.5 w-8 bg-[#B89355]" />
+                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#D4B780]">
+                  05 / Visual Masterplan
                 </p>
               </div>
               <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1]">
                 Discover living{" "}
-                <span className="text-[#B99A68]">at every level.</span>
+                <span className="text-[#D4B780]">at every level.</span>
               </h2>
             </div>
-            <p className="fade-up max-w-md text-base text-neutral-300 leading-relaxed">
+            <p className="fade-up max-w-md text-base text-[#CFC6BA] leading-relaxed">
               Hover or tap over the building zones to explore planned residential
               levels, rooftop leisure, and arrival facilities.
             </p>
@@ -665,7 +663,7 @@ export default function SampanCondominiumClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left (~58%): Night Render + SVG Polygon Overlays */}
             <div className="lg:col-span-7 space-y-3">
-              <div className="relative w-full overflow-hidden rounded-2xl border border-white/15 bg-[#071622] shadow-xl">
+              <div className="relative w-full overflow-hidden rounded-2xl border border-[#443B30] bg-[#302B25] shadow-xl">
                 <img
                   src={MASTERPLAN_NIGHT_IMAGE}
                   alt="Sampan Condominium Night Architectural Visualization"
@@ -702,13 +700,13 @@ export default function SampanCondominiumClient() {
                             points={points}
                             fill={
                               isActive
-                                ? "rgba(185,154,104,0.22)"
+                                ? "rgba(184,147,85,0.22)"
                                 : "transparent"
                             }
-                            stroke={isActive ? "#D6B888" : "transparent"}
+                            stroke={isActive ? "#D4B780" : "transparent"}
                             strokeWidth="2.5"
                             strokeLinejoin="round"
-                            className="transition-colors duration-300 hover:fill-[rgba(185,154,104,0.14)]"
+                            className="transition-colors duration-300 hover:fill-[rgba(184,147,85,0.14)]"
                           />
                         ))}
                       </g>
@@ -716,7 +714,7 @@ export default function SampanCondominiumClient() {
                   })}
                 </svg>
               </div>
-              <p className="font-mono text-[11px] text-neutral-400">
+              <p className="font-mono text-[11px] text-[#CFC6BA]/80">
                 Conceptual architectural visualization. Interactive zone
                 highlights are indicative and subject to final architectural
                 confirmation.
@@ -740,11 +738,10 @@ export default function SampanCondominiumClient() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => selectZone(zone.id)}
-                      className={`shrink-0 rounded-xl px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider border transition-all duration-300 cursor-pointer ${
-                        isActive
-                          ? "bg-[#B99A68] border-[#D6B888] text-[#0A1F2D] shadow-[0_0_16px_rgba(185,154,104,0.3)]"
-                          : "bg-white/[0.04] border-white/15 text-neutral-300 hover:bg-white/[0.08] hover:border-white/35 hover:text-white"
-                      }`}
+                      className={`shrink-0 rounded-xl px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider border transition-all duration-300 cursor-pointer ${isActive
+                        ? "bg-[#B89355] hover:bg-[#C9A668] border-[#D4B780] text-[#211E1A] shadow-[0_0_16px_rgba(184,147,85,0.3)]"
+                        : "bg-[#39332C] border-[#443B30] text-[#CFC6BA] hover:bg-[#443B30] hover:text-white"
+                        }`}
                     >
                       {zone.label}
                     </button>
@@ -753,8 +750,8 @@ export default function SampanCondominiumClient() {
               </div>
 
               {/* Facility Preview Card */}
-              <div className="rounded-2xl bg-white/[0.05] border border-white/15 p-4 sm:p-6 space-y-4">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#071622] border border-white/10">
+              <div className="rounded-2xl bg-[#302B25] border border-[#443B30] p-4 sm:p-6 space-y-4">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#211E1A] border border-[#443B30]">
                   <AnimatePresence mode="sync" initial={false}>
                     <motion.img
                       key={`${activeZone.id}-${zoneImageIndex}`}
@@ -782,7 +779,7 @@ export default function SampanCondominiumClient() {
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
                   />
 
-                  <span className="absolute bottom-2.5 left-3 z-10 rounded-lg bg-black/70 backdrop-blur-sm px-2.5 py-1 font-mono text-[11px] text-white/95">
+                  <span className="absolute bottom-2.5 left-3 z-10 rounded-lg bg-[#211E1A]/85 backdrop-blur-sm px-2.5 py-1 font-mono text-[11px] text-white/95">
                     {activeZone.images[zoneImageIndex]?.caption}
                   </span>
 
@@ -796,7 +793,7 @@ export default function SampanCondominiumClient() {
                             prev > 0 ? prev - 1 : activeZone.images.length - 1
                           )
                         }
-                        className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 rounded-full bg-black/60 hover:bg-black/90 border border-white/20 p-2 text-white transition-colors cursor-pointer"
+                        className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 rounded-full bg-[#211E1A]/75 hover:bg-[#211E1A] border border-[#443B30] p-2 text-white transition-colors cursor-pointer"
                       >
                         <FaChevronLeft className="text-xs" />
                       </button>
@@ -808,7 +805,7 @@ export default function SampanCondominiumClient() {
                             prev < activeZone.images.length - 1 ? prev + 1 : 0
                           )
                         }
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 rounded-full bg-black/60 hover:bg-black/90 border border-white/20 p-2 text-white transition-colors cursor-pointer"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 rounded-full bg-[#211E1A]/75 hover:bg-[#211E1A] border border-[#443B30] p-2 text-white transition-colors cursor-pointer"
                       >
                         <FaChevronRight className="text-xs" />
                       </button>
@@ -826,33 +823,32 @@ export default function SampanCondominiumClient() {
                           type="button"
                           aria-label={`View ${item.caption}`}
                           onClick={() => setZoneImageIndex(idx)}
-                          className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
-                            idx === zoneImageIndex
-                              ? "w-6 bg-[#B99A68]"
-                              : "w-2 bg-white/25 hover:bg-white/50"
-                          }`}
+                          className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${idx === zoneImageIndex
+                            ? "w-6 bg-[#B89355]"
+                            : "w-2 bg-[#443B30] hover:bg-[#B89355]/60"
+                            }`}
                         />
                       ))}
                     </div>
-                    <span className="font-mono text-[11px] text-neutral-400">
+                    <span className="font-mono text-[11px] text-[#CFC6BA]">
                       {zoneImageIndex + 1} / {activeZone.images.length}
                     </span>
                   </div>
                 )}
 
                 <div className="space-y-2 pt-1">
-                  <span className="inline-block rounded-full bg-[#B99A68]/15 border border-[#B99A68]/40 px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#B99A68]">
+                  <span className="inline-block rounded-full bg-[#B89355]/15 border border-[#B89355]/40 px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#D4B780]">
                     {activeZone.badge}
                   </span>
                   <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                     {activeZone.title}
                   </h3>
-                  <p className="text-sm text-neutral-300 leading-relaxed font-light">
+                  <p className="text-sm text-[#CFC6BA] leading-relaxed font-light">
                     {activeZone.description}
                   </p>
                 </div>
 
-                <p className="pt-3 border-t border-white/10 text-[11px] font-mono text-neutral-400">
+                <p className="pt-3 border-t border-[#443B30] text-[11px] font-mono text-[#CFC6BA]/80">
                   Illustrative concept facilities. Confirm final allocations
                   with our sales team.
                 </p>
@@ -865,19 +861,18 @@ export default function SampanCondominiumClient() {
       {/* ================= 06 / BUILDING INFRASTRUCTURE ================= */}
       <section
         id="infrastructure"
-        className="scroll-mt-24 sm:scroll-mt-28 bg-white py-20 lg:py-24 border-b border-neutral-200/80"
+        className="scroll-mt-24 sm:scroll-mt-28 bg-white py-20 lg:py-24 border-b border-[#E8E3DC]"
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
           <div className="max-w-2xl mb-12">
             <div className="fade-up flex items-center gap-3 mb-3">
-              <span className="h-0.5 w-8 bg-[#B99A68]" />
-              <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#9A7B48]">
+              <span className="h-0.5 w-8 bg-[#B89355]" />
+              <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#876635]">
                 06 / Building Infrastructure
               </p>
             </div>
-            <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#151A21] leading-[1.1]">
-              Dependable systems.{" "}
-              <span className="text-[#9A7B48]">Everyday peace of mind.</span>
+            <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#292724] leading-[1.1]">
+              Dependable systems. Everyday peace of mind.
             </h2>
           </div>
 
@@ -887,16 +882,16 @@ export default function SampanCondominiumClient() {
               return (
                 <article
                   key={idx}
-                  className="fade-up rounded-2xl bg-[#F8F6F2] border border-neutral-200/90 hover:border-[#B99A68]/60 p-6 shadow-xs hover:shadow-md transition-all duration-300 space-y-4"
+                  className="fade-up rounded-2xl bg-white border border-[#E8E3DC] p-6 shadow-xs hover:shadow-md transition-all duration-300 space-y-4"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-[#0A1F2D] text-[#B99A68] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-xl bg-[#FAF8F5] border border-[#E8E3DC] text-[#876635] flex items-center justify-center">
                     <Icon className="text-lg" />
                   </div>
                   <div className="space-y-1.5">
-                    <h3 className="text-lg font-bold text-[#151A21]">
+                    <h3 className="text-lg font-bold text-[#292724]">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-neutral-600 leading-relaxed">
+                    <p className="text-sm text-[#6B6863] leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -910,24 +905,21 @@ export default function SampanCondominiumClient() {
       {/* ================= 07 / OWNERSHIP & INVESTMENT ================= */}
       <section
         id="ownership"
-        className="scroll-mt-24 sm:scroll-mt-28 bg-[#F8F6F2] py-20 lg:py-24 border-b border-neutral-200/80"
+        className="scroll-mt-24 sm:scroll-mt-28 bg-white py-20 lg:py-24 border-b border-[#E8E3DC]"
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-5 space-y-5">
               <div className="fade-up flex items-center gap-3">
-                <span className="h-0.5 w-8 bg-[#B99A68]" />
-                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#9A7B48]">
+                <span className="h-0.5 w-8 bg-[#B89355]" />
+                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#876635]">
                   07 / Ownership &amp; Investment
                 </p>
               </div>
-              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#151A21] leading-[1.1]">
-                Own a space.{" "}
-                <span className="text-[#9A7B48]">
-                  Explore its possibilities.
-                </span>
+              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#292724] leading-[1.1]">
+                Own a space. Explore its possibilities.
               </h2>
-              <p className="fade-up text-base sm:text-lg text-neutral-700 leading-relaxed">
+              <p className="fade-up text-base sm:text-lg text-[#6B6863] leading-relaxed">
                 A proposed ownership model combining property ownership with the
                 flexibility of serviced accommodation.
               </p>
@@ -936,14 +928,14 @@ export default function SampanCondominiumClient() {
                 <button
                   type="button"
                   onClick={() => scrollTo("book-visit")}
-                  className="inline-flex items-center gap-2.5 rounded-xl bg-[#0A1F2D] hover:bg-[#133146] px-6 py-3.5 text-sm font-bold text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2.5 rounded-xl bg-[#392719] hover:bg-[#503927] px-6 py-3.5 text-sm font-bold text-white transition-colors cursor-pointer"
                 >
                   <span>Explore Ownership Options</span>
-                  <FiArrowRight className="text-base text-[#B99A68]" />
+                  <FiArrowRight className="text-base text-[#D4B780]" />
                 </button>
               </div>
 
-              <p className="fade-up text-xs font-mono text-neutral-500 leading-relaxed">
+              <p className="fade-up text-xs font-mono text-[#6B6863] leading-relaxed">
                 Ownership structure, rental management terms, and service
                 conditions are subject to final legal agreements.
               </p>
@@ -955,15 +947,15 @@ export default function SampanCondominiumClient() {
                 return (
                   <article
                     key={idx}
-                    className="fade-up rounded-2xl bg-white border border-neutral-200/90 p-6 shadow-xs space-y-3"
+                    className="fade-up rounded-2xl bg-white border border-[#E8E3DC] p-6 shadow-xs space-y-3"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-[#B99A68]/15 text-[#9A7B48] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#E8E3DC] text-[#876635] flex items-center justify-center">
                       <Icon className="text-base" />
                     </div>
-                    <h3 className="text-lg font-bold text-[#151A21]">
+                    <h3 className="text-lg font-bold text-[#292724]">
                       {pillar.title}
                     </h3>
-                    <p className="text-sm text-neutral-600 leading-relaxed">
+                    <p className="text-sm text-[#6B6863] leading-relaxed">
                       {pillar.description}
                     </p>
                   </article>
@@ -977,23 +969,23 @@ export default function SampanCondominiumClient() {
       {/* ================= 08 / THE 3-IN-1 CONNECTED LIFESTYLE ================= */}
       <section
         id="connected-lifestyle"
-        className="scroll-mt-24 sm:scroll-mt-28 bg-white py-20 lg:py-24 border-b border-neutral-200/80"
+        className="scroll-mt-24 sm:scroll-mt-28 bg-[#FAF8F5] py-20 lg:py-24 border-b border-[#E8E3DC]"
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
               <div className="fade-up flex items-center gap-3 mb-3">
-                <span className="h-0.5 w-8 bg-[#B99A68]" />
-                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#9A7B48]">
+                <span className="h-0.5 w-8 bg-[#B89355]" />
+                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#876635]">
                   08 / Connected Lifestyle
                 </p>
               </div>
-              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#151A21] leading-[1.1]">
+              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#292724] leading-[1.1]">
                 Everything you need.{" "}
-                <span className="text-[#9A7B48]">Closer to home.</span>
+                <span className="text-[#876635]">Closer to home.</span>
               </h2>
             </div>
-            <p className="fade-up max-w-md text-base text-neutral-600 leading-relaxed">
+            <p className="fade-up max-w-md text-base text-[#6B6863] leading-relaxed">
               Part of the integrated Sampan Business District at Kanchpur,
               connecting residential living with commerce and hospitality.
             </p>
@@ -1001,13 +993,13 @@ export default function SampanCondominiumClient() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="fade-up lg:col-span-7">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 shadow-sm group">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#E8E3DC] bg-white shadow-sm group">
                 <img
                   src={ECOSYSTEM_IMAGE}
                   alt="The Sampan 3-in-1 Connected Business District Visualization"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="absolute bottom-3 left-3 rounded-lg bg-[#0A1F2D]/80 backdrop-blur-sm px-3 py-1.5 font-mono text-[11px] text-white">
+                <div className="absolute bottom-3 left-3 rounded-lg bg-[#211E1A]/85 backdrop-blur-sm px-3 py-1.5 font-mono text-[11px] text-white">
                   Architectural Visualization • Sampan Business District
                 </div>
               </div>
@@ -1017,30 +1009,30 @@ export default function SampanCondominiumClient() {
               {connectedDevelopments.map((dev, idx) => (
                 <div
                   key={idx}
-                  className="fade-up rounded-2xl bg-[#F8F6F2] border border-neutral-200/90 p-6 space-y-3"
+                  className="fade-up rounded-2xl bg-white border border-[#E8E3DC] p-6 space-y-3"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-2.5">
-                      <FaBuilding className="text-[#9A7B48]" />
-                      <h3 className="text-lg font-bold text-[#151A21]">
+                      <FaBuilding className="text-[#876635]" />
+                      <h3 className="text-lg font-bold text-[#292724]">
                         {dev.name}
                       </h3>
                     </div>
                     <Link
                       href={dev.href}
-                      className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 bg-white hover:border-[#B99A68] px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#151A21] hover:text-[#9A7B48] transition-colors shrink-0"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#E8E3DC] bg-[#FAF8F5] hover:border-[#B89355] px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#292724] hover:text-[#876635] transition-colors shrink-0"
                     >
                       <span>Explore</span>
                       <FiArrowUpRight className="text-sm" />
                     </Link>
                   </div>
-                  <p className="text-sm text-neutral-600 leading-relaxed">
+                  <p className="text-sm text-[#6B6863] leading-relaxed">
                     {dev.description}
                   </p>
                 </div>
               ))}
 
-              <p className="fade-up text-xs font-mono text-neutral-500">
+              <p className="fade-up text-xs font-mono text-[#6B6863]">
                 Access and membership privileges across sister developments are
                 subject to confirmed operational guidelines.
               </p>
@@ -1052,23 +1044,22 @@ export default function SampanCondominiumClient() {
       {/* ================= APARTMENT CATEGORIES (CARDS) ================= */}
       <section
         id="apartments"
-        className="scroll-mt-24 sm:scroll-mt-28 bg-[#0A1F2D] text-white py-20 lg:py-24 border-b border-white/10"
+        className="scroll-mt-24 sm:scroll-mt-28 bg-[#FAF8F5] text-[#292724] py-20 lg:py-24 border-b border-[#E8E3DC]"
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
               <div className="fade-up flex items-center gap-3 mb-3">
-                <span className="h-0.5 w-8 bg-[#B99A68]" />
-                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#B99A68]">
+                <span className="h-0.5 w-8 bg-[#B89355]" />
+                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#876635]">
                   Apartment Categories
                 </p>
               </div>
-              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1]">
-                Find a space that{" "}
-                <span className="text-[#B99A68]">suits your lifestyle.</span>
+              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#292724] leading-[1.1]">
+                Find a space that suits your lifestyle.
               </h2>
             </div>
-            <p className="fade-up max-w-md text-base text-neutral-300 leading-relaxed">
+            <p className="fade-up max-w-md text-base text-[#6B6863] leading-relaxed">
               Five modular apartment categories ranging from compact serviced
               studios to expansive premium residences.
             </p>
@@ -1088,9 +1079,8 @@ export default function SampanCondominiumClient() {
 
                 {/* Space Size & Apartment Type Overlay in Bottom-Left */}
                 <div
-                  className={`absolute left-[8.5%] right-[42%] bottom-[13%] z-10 space-y-1 ${
-                    unit.isLightText ? "text-white drop-shadow-xs" : "text-[#151A21]"
-                  }`}
+                  className={`absolute left-[8.5%] right-[42%] bottom-[13%] z-10 space-y-1 ${unit.isLightText ? "text-white drop-shadow-xs" : "text-[#292724]"
+                    }`}
                 >
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-xl sm:text-2xl font-semibold tracking-tight leading-none">
@@ -1109,7 +1099,7 @@ export default function SampanCondominiumClient() {
             ))}
           </div>
 
-          <p className="fade-up mt-8 text-center text-xs font-mono text-neutral-400">
+          <p className="fade-up mt-8 text-center text-xs font-mono text-[#6B6863]">
             Approximate apartment sizes are indicative and subject to final
             architectural and sales schedule confirmation.
           </p>
@@ -1119,24 +1109,23 @@ export default function SampanCondominiumClient() {
       {/* ================= 09 / LOCATION & CONNECTIVITY ================= */}
       <section
         id="location"
-        className="scroll-mt-24 sm:scroll-mt-28 bg-[#F8F6F2] py-20 lg:py-24 border-b border-neutral-200/80"
+        className="scroll-mt-24 sm:scroll-mt-28 bg-white py-20 lg:py-24 border-b border-[#E8E3DC]"
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="fade-up flex items-center gap-3">
-                <span className="h-0.5 w-8 bg-[#B99A68]" />
-                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#9A7B48]">
+                <span className="h-0.5 w-8 bg-[#B89355]" />
+                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#876635]">
                   09 / Location &amp; Connectivity
                 </p>
               </div>
 
-              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#151A21] leading-[1.1]">
-                Connected to opportunity.{" "}
-                <span className="text-[#9A7B48]">Close to convenience.</span>
+              <h2 className="fade-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#292724] leading-[1.1]">
+                Connected to opportunity. Close to convenience.
               </h2>
 
-              <p className="fade-up text-base sm:text-lg text-neutral-700 leading-relaxed">
+              <p className="fade-up text-base sm:text-lg text-[#6B6863] leading-relaxed">
                 Positioned in the Kanchpur Bridge area along the
                 Dhaka–Chattogram Highway, Sampan Condominium offers direct
                 highway access while remaining connected to the surrounding
@@ -1144,19 +1133,19 @@ export default function SampanCondominiumClient() {
               </p>
 
               <div className="fade-up grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="rounded-2xl bg-white border border-neutral-200/90 p-5">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#9A7B48]">
+                <div className="rounded-2xl bg-[#FAF8F5] border border-[#E8E3DC] p-5">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#876635]">
                     Corridor
                   </p>
-                  <p className="mt-1 text-base font-bold text-[#151A21]">
+                  <p className="mt-1 text-base font-bold text-[#292724]">
                     Dhaka–Chattogram Highway
                   </p>
                 </div>
-                <div className="rounded-2xl bg-white border border-neutral-200/90 p-5">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#9A7B48]">
+                <div className="rounded-2xl bg-[#FAF8F5] border border-[#E8E3DC] p-5">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#876635]">
                     Landmark Area
                   </p>
-                  <p className="mt-1 text-base font-bold text-[#151A21]">
+                  <p className="mt-1 text-base font-bold text-[#292724]">
                     Kanchpur Bridge, Narayanganj
                   </p>
                 </div>
@@ -1167,9 +1156,9 @@ export default function SampanCondominiumClient() {
                   href={GOOGLE_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-neutral-300 bg-white hover:border-[#B99A68] px-5 py-3 text-sm font-semibold text-[#151A21] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#E8E3DC] bg-[#FAF8F5] hover:border-[#B89355] px-5 py-3 text-sm font-semibold text-[#292724] transition-colors"
                 >
-                  <FaMapMarkerAlt className="text-[#9A7B48]" />
+                  <FaMapMarkerAlt className="text-[#876635]" />
                   <span>Open in Google Maps</span>
                   <FiArrowUpRight className="text-base" />
                 </a>
@@ -1177,7 +1166,7 @@ export default function SampanCondominiumClient() {
             </div>
 
             <div className="fade-up lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm aspect-[16/11]">
+              <div className="overflow-hidden rounded-2xl border border-[#E8E3DC] bg-white shadow-sm aspect-[16/11]">
                 <iframe
                   title="Sampan Condominium Location Map"
                   src={MAP_EMBED_URL}
@@ -1194,21 +1183,21 @@ export default function SampanCondominiumClient() {
       {/* ================= 10 / BROCHURE DOWNLOAD ================= */}
       <section
         id="brochure"
-        className="scroll-mt-24 sm:scroll-mt-28 bg-[#0A1F2D] text-white py-14 lg:py-16 border-b border-white/10"
+        className="scroll-mt-24 sm:scroll-mt-28 bg-[#392719] text-white py-14 lg:py-16 border-b border-[#443B30]"
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-3">
-                <FaFileAlt className="text-[#B99A68]" />
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-[#B99A68]">
+                <FaFileAlt className="text-[#D4B780]" />
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-[#D4B780]">
                   Project Documentation
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
                 Your next address awaits.
               </h2>
-              <p className="text-sm sm:text-base text-neutral-300">
+              <p className="text-sm sm:text-base text-[#CFC6BA]">
                 Explore the apartment collection, proposed facilities and
                 ownership model.
               </p>
@@ -1218,7 +1207,7 @@ export default function SampanCondominiumClient() {
               href={BROCHURE_PDF_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#B99A68] hover:bg-[#A68755] px-6 py-4 text-sm font-bold text-[#0A1F2D] transition-colors"
+              className="shrink-0 inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#B89355] hover:bg-[#C9A668] px-6 py-4 text-sm font-bold text-[#211E1A] transition-colors"
             >
               <FiDownload className="text-base" />
               <span>Download Project Brochure</span>
@@ -1236,40 +1225,39 @@ export default function SampanCondominiumClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5 space-y-6">
               <div className="flex items-center gap-3">
-                <span className="h-0.5 w-8 bg-[#B99A68]" />
-                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#9A7B48]">
+                <span className="h-0.5 w-8 bg-[#B89355]" />
+                <p className="text-xs font-mono font-bold uppercase tracking-[0.28em] text-[#876635]">
                   11 / Book a Visit
                 </p>
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#151A21] leading-[1.1]">
-                Discover your{" "}
-                <span className="text-[#9A7B48]">future address.</span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#292724] leading-[1.1]">
+                Discover your future address.
               </h2>
-              <p className="text-base text-neutral-600 leading-relaxed">
+              <p className="text-base text-[#6B6863] leading-relaxed">
                 Speak with our team to explore apartment options, ownership
                 details and project information.
               </p>
 
-              <div className="rounded-2xl bg-[#F8F6F2] border border-neutral-200/90 p-6 space-y-4">
+              <div className="rounded-2xl bg-white border border-[#E8E3DC] p-6 space-y-4 shadow-xs">
                 <div className="flex items-start gap-3">
-                  <FaMapMarkerAlt className="text-[#9A7B48] mt-1 shrink-0" />
+                  <FaMapMarkerAlt className="text-[#876635] mt-1 shrink-0" />
                   <div>
-                    <p className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-500">
+                    <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#6B6863]">
                       Site Location
                     </p>
-                    <p className="text-sm font-semibold text-[#151A21]">
+                    <p className="text-sm font-semibold text-[#292724]">
                       Sampan Business District, Kanchpur, Dhaka–Chattogram
                       Highway
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <FaPhoneAlt className="text-[#9A7B48] mt-1 shrink-0" />
+                  <FaPhoneAlt className="text-[#876635] mt-1 shrink-0" />
                   <div>
-                    <p className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-500">
+                    <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#6B6863]">
                       Sales &amp; Information Desk
                     </p>
-                    <p className="text-sm font-semibold text-[#151A21]">
+                    <p className="text-sm font-semibold text-[#292724]">
                       Available for scheduled site visits &amp; consultations
                     </p>
                   </div>
@@ -1278,7 +1266,7 @@ export default function SampanCondominiumClient() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-2xl bg-[#F8F6F2] border border-neutral-200 p-6 sm:p-8 shadow-sm">
+              <div className="rounded-2xl bg-white border border-[#E8E3DC] p-6 sm:p-8 shadow-sm">
                 <EnquiryForm
                   enquiryType="property"
                   details={{ project: "Sampan Condominium" }}
@@ -1289,7 +1277,7 @@ export default function SampanCondominiumClient() {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="sc-name"
-                        className="text-neutral-700 font-bold uppercase tracking-wider text-[11px]"
+                        className="text-[#292724] font-bold uppercase tracking-wider text-[11px]"
                       >
                         Full Name *
                       </label>
@@ -1299,14 +1287,14 @@ export default function SampanCondominiumClient() {
                         type="text"
                         required
                         placeholder="Your full name"
-                        className="w-full rounded-xl bg-white border border-neutral-300 focus:border-[#B99A68] px-4 py-3 text-sm text-[#151A21] outline-none transition-colors"
+                        className="w-full rounded-xl bg-[#FAF8F5] border border-[#E8E3DC] focus:border-[#B89355] px-4 py-3 text-sm text-[#292724] outline-none transition-colors"
                       />
                     </div>
 
                     <div className="space-y-1.5">
                       <label
                         htmlFor="sc-phone"
-                        className="text-neutral-700 font-bold uppercase tracking-wider text-[11px]"
+                        className="text-[#292724] font-bold uppercase tracking-wider text-[11px]"
                       >
                         Phone Number *
                       </label>
@@ -1316,7 +1304,7 @@ export default function SampanCondominiumClient() {
                         type="tel"
                         required
                         placeholder="+880 1XXX-XXXXXX"
-                        className="w-full rounded-xl bg-white border border-neutral-300 focus:border-[#B99A68] px-4 py-3 text-sm text-[#151A21] outline-none transition-colors"
+                        className="w-full rounded-xl bg-[#FAF8F5] border border-[#E8E3DC] focus:border-[#B89355] px-4 py-3 text-sm text-[#292724] outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -1324,7 +1312,7 @@ export default function SampanCondominiumClient() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="sc-email"
-                      className="text-neutral-700 font-bold uppercase tracking-wider text-[11px]"
+                      className="text-[#292724] font-bold uppercase tracking-wider text-[11px]"
                     >
                       Email Address (Optional)
                     </label>
@@ -1333,7 +1321,7 @@ export default function SampanCondominiumClient() {
                       name="email"
                       type="email"
                       placeholder="name@example.com"
-                      className="w-full rounded-xl bg-white border border-neutral-300 focus:border-[#B99A68] px-4 py-3 text-sm text-[#151A21] outline-none transition-colors"
+                      className="w-full rounded-xl bg-[#FAF8F5] border border-[#E8E3DC] focus:border-[#B89355] px-4 py-3 text-sm text-[#292724] outline-none transition-colors"
                     />
                   </div>
 
@@ -1341,7 +1329,7 @@ export default function SampanCondominiumClient() {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="sc-category"
-                        className="text-neutral-700 font-bold uppercase tracking-wider text-[11px]"
+                        className="text-[#292724] font-bold uppercase tracking-wider text-[11px]"
                       >
                         Preferred Category
                       </label>
@@ -1349,7 +1337,7 @@ export default function SampanCondominiumClient() {
                         id="sc-category"
                         name="preferredCategory"
                         defaultValue="Bronze (250 sq. ft.)"
-                        className="w-full rounded-xl bg-white border border-neutral-300 focus:border-[#B99A68] px-4 py-3 text-sm text-[#151A21] outline-none transition-colors"
+                        className="w-full rounded-xl bg-[#FAF8F5] border border-[#E8E3DC] focus:border-[#B89355] px-4 py-3 text-sm text-[#292724] outline-none transition-colors"
                       >
                         <option value="Bronze (250 sq. ft.)">
                           Bronze — 250 sq. ft.
@@ -1373,7 +1361,7 @@ export default function SampanCondominiumClient() {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="sc-purpose"
-                        className="text-neutral-700 font-bold uppercase tracking-wider text-[11px]"
+                        className="text-[#292724] font-bold uppercase tracking-wider text-[11px]"
                       >
                         Purpose
                       </label>
@@ -1381,7 +1369,7 @@ export default function SampanCondominiumClient() {
                         id="sc-purpose"
                         name="purpose"
                         defaultValue="Personal residence"
-                        className="w-full rounded-xl bg-white border border-neutral-300 focus:border-[#B99A68] px-4 py-3 text-sm text-[#151A21] outline-none transition-colors"
+                        className="w-full rounded-xl bg-[#FAF8F5] border border-[#E8E3DC] focus:border-[#B89355] px-4 py-3 text-sm text-[#292724] outline-none transition-colors"
                       >
                         <option value="Personal residence">
                           Personal residence
@@ -1396,7 +1384,7 @@ export default function SampanCondominiumClient() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="sc-message"
-                      className="text-neutral-700 font-bold uppercase tracking-wider text-[11px]"
+                      className="text-[#292724] font-bold uppercase tracking-wider text-[11px]"
                     >
                       Additional Message (Optional)
                     </label>
@@ -1405,19 +1393,19 @@ export default function SampanCondominiumClient() {
                       name="message"
                       rows={3}
                       placeholder="Share your preferred visit date or any questions..."
-                      className="w-full rounded-xl bg-white border border-neutral-300 focus:border-[#B99A68] px-4 py-3 text-sm text-[#151A21] outline-none transition-colors resize-none"
+                      className="w-full rounded-xl bg-[#FAF8F5] border border-[#E8E3DC] focus:border-[#B89355] px-4 py-3 text-sm text-[#292724] outline-none transition-colors resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={enquirySubmitted}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#0A1F2D] hover:bg-[#133146] disabled:opacity-60 px-7 py-3.5 text-sm font-bold text-white transition-colors cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#392719] hover:bg-[#503927] disabled:opacity-60 px-7 py-3.5 text-sm font-bold text-white transition-colors cursor-pointer"
                   >
                     <span>
                       {enquirySubmitted ? "Enquiry Submitted" : "Submit Enquiry"}
                     </span>
-                    <FiArrowRight className="text-base text-[#B99A68]" />
+                    <FiArrowRight className="text-base text-[#D4B780]" />
                   </button>
                 </EnquiryForm>
               </div>

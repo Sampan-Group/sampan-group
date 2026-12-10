@@ -25,13 +25,13 @@ const diningFeatures = [
 
 const subOfferings = [
   {
-    name: "Sampan Family Restaurant",
+    name: "Sampan All-Day Dining",
     category: "Full Service Dining",
     image: "/images/our-divisions/sampan-highway-inn/Sampan Highway Inn/IMG_20250916_070207.jpg",
     tag: "Multi-Cuisine",
   },
   {
-    name: "Sampan Juice Bar & Treats",
+    name: "Sampan Juice Bar",
     category: "Fresh & Healthy",
     image: "/images/our-divisions/sampan-highway-inn/Sampan Highway Inn/IMG_20250916_065448 (1).jpg",
     tag: "Cold-Pressed & Shakes",

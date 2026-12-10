@@ -47,11 +47,11 @@ export default function ConvenienceSection() {
                 03 / HIGHWAY FACILITIES
               </p>
             </div>
-            <h2 className="text-[clamp(2.25rem,4vw,3.5rem)] font-bold tracking-tight text-white leading-[1.05]">
-              <div className="overflow-hidden">
+            <h2 className="text-[clamp(2.25rem,4vw,3.5rem)] font-bold tracking-tight text-white leading-[1.1]">
+              <div className="overflow-hidden pb-1.5 -mb-1.5">
                 <div className="line-mask">Everything you need.</div>
               </div>
-              <div className="overflow-hidden mt-1">
+              <div className="overflow-hidden mt-1 pb-2 -mb-2">
                 <div className="line-mask text-[#FCB813]">Along the way.</div>
               </div>
             </h2>

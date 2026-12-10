@@ -18,6 +18,8 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(useGSAP, ScrollTrigger);
 }
 
+const COMPANY_PROFILE_PDF_URL = "/pdfs/Sampan_Group_Company_Profile_2026.pdf";
+
 // --- Data ---
 const milestones = [
   {
@@ -582,14 +584,23 @@ export default function AboutUsPage() {
               Discover our businesses, projects, leadership, achievements and vision through our official company profile.
             </p>
             <div className="reveal-up flex flex-col sm:flex-row gap-4">
-              <button className="group inline-flex items-center justify-center gap-4 bg-neutral-950 text-white px-8 py-5 hover:bg-emerald-600 transition-colors duration-300">
+              <a
+                href={COMPANY_PROFILE_PDF_URL}
+                download="Sampan_Group_Company_Profile_2026.pdf"
+                className="group inline-flex items-center justify-center gap-4 bg-neutral-950 text-white px-8 py-5 hover:bg-emerald-600 transition-colors duration-300"
+              >
                 <span className="font-mono text-[11px] font-bold uppercase tracking-[0.25em]">Download Profile</span>
                 <FiDownload className="transition-transform group-hover:translate-y-1" />
-              </button>
-              <button className="group inline-flex items-center justify-center gap-4 border border-neutral-300 px-8 py-5 hover:border-neutral-950 hover:bg-neutral-950 hover:text-white transition-all duration-300">
+              </a>
+              <a
+                href={COMPANY_PROFILE_PDF_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center justify-center gap-4 border border-neutral-300 px-8 py-5 hover:border-neutral-950 hover:bg-neutral-950 hover:text-white transition-all duration-300"
+              >
                 <span className="font-mono text-[11px] font-bold uppercase tracking-[0.25em]">View Online</span>
                 <FiArrowRight className="transition-transform group-hover:translate-x-1" />
-              </button>
+              </a>
             </div>
           </div>
           <div className="lg:col-span-5 flex justify-center mt-12 lg:mt-0">

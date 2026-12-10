@@ -226,11 +226,11 @@ export default function MomentsGallery() {
                 Moments at Sampan
               </p>
             </div>
-            <h2 className="text-[clamp(2.4rem,5vw,4.2rem)] font-bold tracking-tight text-neutral-950 leading-[1.05]">
-              <div className="overflow-hidden">
+            <h2 className="text-[clamp(2.4rem,5vw,4.2rem)] font-bold tracking-tight text-neutral-950 leading-[1.1]">
+              <div className="overflow-hidden pb-2 -mb-2">
                 <div className="line-mask">A glimpse of the</div>
               </div>
-              <div className="overflow-hidden mt-1">
+              <div className="overflow-hidden mt-1 pb-2 -mb-2">
                 <div className="line-mask text-[#005A91]">experience.</div>
               </div>
             </h2>

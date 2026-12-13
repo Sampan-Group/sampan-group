@@ -33,11 +33,11 @@ export default function LocationAndWaypoint() {
               </p>
             </div>
 
-            <h2 className="text-[clamp(2.25rem,4.5vw,3.8rem)] font-bold tracking-tight text-neutral-950 leading-[1.05]">
-              <div className="overflow-hidden">
+            <h2 className="text-[clamp(2.25rem,4.5vw,3.8rem)] font-bold tracking-tight text-neutral-950 leading-[1.1]">
+              <div className="overflow-hidden pb-2 -mb-2">
                 <div className="line-mask">A welcome stop</div>
               </div>
-              <div className="overflow-hidden mt-1">
+              <div className="overflow-hidden mt-1 pb-2 -mb-2">
                 <div className="line-mask text-[#005A91]">along your way.</div>
               </div>
             </h2>

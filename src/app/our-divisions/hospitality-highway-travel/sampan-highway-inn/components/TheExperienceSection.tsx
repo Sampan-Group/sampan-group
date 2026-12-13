@@ -7,6 +7,7 @@ interface ExperiencePillar {
   tag: string;
   title: string;
   image: string;
+  objectPosition?: string;
   targetId: string;
 }
 
@@ -16,13 +17,15 @@ const pillars: ExperiencePillar[] = [
     tag: "01 / EXPERIENCE",
     title: "Dining, Anytime",
     image: "/images/our-divisions/sampan-highway-inn/latest/sampan-elegant-teal-dining-hall.webp",
+    objectPosition: "object-center",
     targetId: "dining",
   },
   {
     topPill: "REST",
     tag: "02 / EXPERIENCE",
     title: "Rest & Recharge",
-    image: "/images/facilities/highway_inn/warm-modern-bedroom-living-suite.webp",
+    image: "/images/our-divisions/sampan-highway-inn/rooms/flower.png",
+    objectPosition: "object-center",
     targetId: "suites",
   },
   {
@@ -30,6 +33,7 @@ const pillars: ExperiencePillar[] = [
     tag: "03 / EXPERIENCE",
     title: "Highway Convenience",
     image: "/images/our-divisions/sampan-highway-inn/latest/sampan-mart-24-7-courtyard.webp",
+    objectPosition: "object-right",
     targetId: "convenience",
   },
 ];
@@ -87,7 +91,7 @@ export default function TheExperienceSection() {
                     src={pillar.image}
                     alt={pillar.title}
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="w-full h-full object-cover brightness-[1.08] contrast-[1.02] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    className={`w-full h-full object-cover ${pillar.objectPosition ?? "object-center"} brightness-[1.08] contrast-[1.02] transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
                   />
                 </div>
                 {/* Brighter Gradient: subtle protective shadow for text, transparent and vivid everywhere else */}

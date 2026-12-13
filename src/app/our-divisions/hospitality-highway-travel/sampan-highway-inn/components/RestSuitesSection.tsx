@@ -56,10 +56,10 @@ export default function RestSuitesSection() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-200 border border-neutral-300/80 shadow-md group">
               <div className="parallax-img absolute inset-0 w-full h-[126%] -top-[13%]">
                 <img
-                  src="/images/facilities/highway_inn/warm-modern-bedroom-living-suite.webp"
+                  src="/images/our-divisions/sampan-highway-inn/rooms/room8.jpg"
                   alt="Sampan Highway Inn Rest Suite"
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
               <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-3.5 py-1.5 rounded-lg font-mono text-[10px] font-bold uppercase tracking-wider text-[#06466E] border border-neutral-200 z-10">

@@ -77,7 +77,7 @@ const successfulProjects = [
       "Smart Home Automation Systems",
       "Rooftop Garden & Lounge",
     ],
-    image: "/images/projects/sampantaj.jpg",
+    image: "/images/projects/taj.webp",
     link: "/our-divisions/real-state-and-land-investment/sampan-taj",
   },
   {
@@ -95,7 +95,7 @@ const successfulProjects = [
       "RAJUK Approved Structural Design",
       "40% Open Space & Ample Ventilation",
     ],
-    image: "/images/projects/sampanniketon.jpg",
+    image: "/images/projects/niketon.webp",
     link: "/our-divisions/real-state-and-land-investment/sampan-niketon",
   },
   {

@@ -73,7 +73,7 @@ const galleryPhotos: GalleryPhoto[] = [
     label: "Illuminated Highway Retreat",
     category: "exterior",
     categoryLabel: "Aerial View",
-    image: "/images/our-divisions/sampan-highway-inn/latest/sampan-aerial-night-view.jpg",
+    image: "/images/our-divisions/sampan-highway-inn/latest/aerial_night.webp",
     caption: "Illuminated aerial view of Sampan Highway Inn, parking plaza, and highway frontage at night.",
   },
   {
@@ -242,20 +242,20 @@ export default function MomentsGallery() {
 
         <div className="fade-up mb-8 flex flex-col justify-between gap-4 border-b border-neutral-200 sm:mb-10 lg:flex-row lg:items-end">
           <div role="group" aria-label="Filter gallery photos" className="flex flex-wrap gap-x-5 gap-y-2 sm:gap-x-8">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              aria-pressed={activeCategory === cat.id}
-              onClick={() => { setActiveCategory(cat.id); setLightboxIndex(null); }}
-              className={`-mb-px border-b-2 px-1 pb-4 pt-2 text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0069A8] ${activeCategory === cat.id
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                aria-pressed={activeCategory === cat.id}
+                onClick={() => { setActiveCategory(cat.id); setLightboxIndex(null); }}
+                className={`-mb-px border-b-2 px-1 pb-4 pt-2 text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0069A8] ${activeCategory === cat.id
                   ? "border-[#005A91] text-[#06466E]"
                   : "border-transparent text-neutral-500 hover:text-neutral-900"
-                }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+                  }`}
+              >
+                {cat.label}
+              </button>
+            ))}
           </div>
           <p aria-live="polite" className="pb-4 text-sm text-neutral-500">
             {filtered.length} {filtered.length === 1 ? "photograph" : "photographs"}
@@ -282,13 +282,13 @@ export default function MomentsGallery() {
                       : index === 5 ? "sm:col-span-2 lg:col-span-4" : "lg:col-span-4"}`}
             >
               <span data-gallery-parallax className="absolute -top-[10%] left-0 h-[120%] w-full">
-              <img
-                src={item.image}
-                alt={item.title}
-                loading="lazy"
-                sizes={filtered.length === 1 ? "(max-width: 1440px) 100vw, 1312px" : index === 0 && filtered.length > 2 ? "(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 58vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 42vw"}
-                className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03] motion-safe:group-focus-visible:scale-[1.03] ${item.category === "exterior" ? "object-[center_60%]" : "object-center"}`}
-              />
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  sizes={filtered.length === 1 ? "(max-width: 1440px) 100vw, 1312px" : index === 0 && filtered.length > 2 ? "(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 58vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 42vw"}
+                  className={`absolute inset-0 h-full w-full  ${item.categoryLabel !== 'Aerial View' ? 'object-cover' : "object-cover object-left"} transition-transform duration-700 motion-safe:group-hover:scale-[1.03] motion-safe:group-focus-visible:scale-[1.03] ${item.category === "exterior" ? "object-[center_60%]" : "object-center"}`}
+                />
               </span>
               <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
               <span aria-hidden="true" className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-black/20 backdrop-blur-sm transition-colors group-hover:bg-white group-hover:text-[#061B2B]">

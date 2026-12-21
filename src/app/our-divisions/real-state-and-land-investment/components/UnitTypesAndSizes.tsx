@@ -202,7 +202,7 @@ export default function UnitTypesAndSizes({
                         onClick={() => onSelectUnit && onSelectUnit(unit.id)}
                         className="bg-[#183b2b] hover:bg-[#ca8a04] text-white hover:text-neutral-950 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-sm cursor-pointer"
                       >
-                        Learn More
+                        Learn More.
                       </button>
                     )}
                   </div>

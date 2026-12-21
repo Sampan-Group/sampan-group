@@ -173,7 +173,7 @@ const upcomingProjects = [
       "The epicentre of Modern Commerce",
       "High Lease Rental Opportunities",
       "Ample Underground Valet Parking",
-    ],
+    ], image: "/images/our-divisions/sampan-trade-emporium/sampan-trade-emporium-hero.webp",
     link: "/our-divisions/real-state-and-land-investment/sampan-trade-emporium",
   },
 
@@ -181,23 +181,22 @@ const upcomingProjects = [
 
 
 
-  {
-    id: "sdl-flagship-6",
-    name: "Sampan Nexus ",
-    category: "Residential Land Share",
-    sizeSqFt: "950–2,200 sq ft",
-    bedrooms: 2,
-    bathrooms: 2,
-    balconies: 2,
-    priceRange: "BDT 42 Lacs+",
-    orientation: "Mawna ",
-    highlights: [
-      "Commercial Retail + Residential Apartments",
-      "Rapidly Growing Industrial Growth Belt",
-      // "Sub-Kabala Ready Land Registration",
-    ],
-    link: "/our-divisions/real-state-and-land-investment/sampan-nexus",
-  },
+  // {
+  //   id: "sdl-flagship-6",
+  //   name: "Sampan Nexus ",
+  //   category: "Residential Land Share",
+  //   sizeSqFt: "950–2,200 sq ft",
+  //   bedrooms: 2,
+  //   bathrooms: 2,
+  //   balconies: 2,
+  //   priceRange: "BDT 42 Lacs+",
+  //   orientation: "Mawna ",
+  //   highlights: [
+  //     "Commercial Retail + Residential Apartments",
+  //     "Rapidly Growing Industrial Growth Belt",
+  //   ],
+  //   link: "/our-divisions/real-state-and-land-investment/sampan-nexus",
+  // },
   {
     id: "sdl-flagship-7",
     name: "Sampan  Condominium ",
@@ -213,6 +212,8 @@ const upcomingProjects = [
       "Dedicated Sub-Station & 100% Power Backup",
       "Multi-Tier Biometric Security",
     ],
+    image: "/images/our-divisions/sampan-condominium/condomenium.webp",
+
     link: "/our-divisions/real-state-and-land-investment/sampan-skyline",
   },
   {

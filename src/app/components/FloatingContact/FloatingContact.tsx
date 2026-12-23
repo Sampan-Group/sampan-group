@@ -1,11 +1,14 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
 const smoothEase = [0.22, 1, 0.36, 1] as const;
 
 export default function FloatingContact() {
+  const pathname = usePathname();
+  const isMetroSquare = pathname?.includes("/sampan-metro-square");
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -96,7 +99,11 @@ export default function FloatingContact() {
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
         whileTap={{ scale: 0.9 }}
-        className="relative w-14 h-14 rounded-full bg-[#007DC5] border border-[#007DC5]/40 shadow-xl flex items-center justify-center text-white hover:bg-[#071018] hover:text-[#007DC5] hover:border-[#007DC5] transition-colors duration-300 z-10"
+        className={`relative w-14 h-14 rounded-full shadow-xl flex items-center justify-center text-white transition-colors duration-300 z-10 border ${
+          isMetroSquare
+            ? "bg-[#006341] border-[#006341]/50 hover:bg-[#004D33] hover:text-white hover:border-[#004D33]"
+            : "bg-[#007DC5] border-[#007DC5]/40 hover:bg-[#071018] hover:text-[#007DC5] hover:border-[#007DC5]"
+        }`}
         aria-label={isOpen ? "Close contact options" : "Open contact options"}
       >
         <AnimatePresence mode="wait">

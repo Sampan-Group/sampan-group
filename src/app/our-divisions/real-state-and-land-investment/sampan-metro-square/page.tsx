@@ -16,7 +16,9 @@ import {
   FaShieldAlt,
   FaCompass,
 } from "react-icons/fa";
-import RealEstateHero2 from "../components/RealEstateHero2";
+import SampanMetroSquareHero from "./components/SampanMetroSquareHero";
+import SampanMetroSquareOverview from "./components/SampanMetroSquareOverview";
+import SampanMetroSquareSpecs from "./components/SampanMetroSquareSpecs";
 import UnitTypesAndSizes from "../components/UnitTypesAndSizes";
 import LandShareStructure from "../components/LandShareStructure";
 import FloorPlansViewer from "../components/FloorPlansViewer";
@@ -247,62 +249,14 @@ const landmarks = [
 export default function SampanMetroSquarePage() {
   return (
     <main className="bg-[#f3f6f2] text-[#183b2b] antialiased selection:bg-[#dc2626] selection:text-white">
-      {/* 1. Project Overview */}
-      <RealEstateHero2
-        title="Sampan Metro Square."
-        subtitle="Ashulia Land-Share Residential Project"
-        divisionName="Sampan Development Ltd"
-        description="Own a piece of Ashulia's next address. A premium land-share residential project designed for those investing in a visionary future home, not just a plot."
-        image="/images/projects/sampanmetrosquare.jpg"
-        facts={facts}
-        accentColor="#dc2626"
-        locationLabel="Ashulia Model Town, Dhaka"
-        primaryCtaLabel="Discover the Project"
-        primaryCtaLink="#blueprint"
-      />
+      {/* 1. Hero */}
+      <SampanMetroSquareHero />
 
-      {/* 2. Land Size & Structure - The Blueprint */}
-      <section id="blueprint" className="py-24 relative overflow-hidden bg-[#F5F5F2] text-neutral-950 border-b border-neutral-300/60">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_8%_4%,rgba(0,161,116,0.09),transparent_26%),radial-gradient(circle_at_94%_92%,rgba(239,99,107,0.07),transparent_23%)]"
-        />
+      {/* 2. Project Introduction & Overview */}
+      <SampanMetroSquareOverview />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div>
-              <div className="inline-flex items-center gap-2 border border-[#ca8a04]/40 bg-[#ca8a04]/10 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#ca8a04] mb-4">
-                <FaBuilding className="text-xs" />
-                <span>Land Size &amp; Architecture</span>
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-light tracking-tight text-neutral-950">
-                The Blueprint.
-              </h2>
-            </div>
-            <p className="max-w-xl text-sm sm:text-base leading-relaxed text-neutral-700 font-normal">
-              {/* Masterfully designed on a 12 Katha land footprint. The architecture features a B+G 12-floor building, engineered for modern contemporary living. */}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
-            <div className="border border-neutral-300 bg-white p-6 space-y-1 shadow-sm">
-              <span className="text-xs font-mono uppercase text-neutral-500">Total Footprint</span>
-              <p className="text-3xl font-mono font-bold text-[#ca8a04]">12 Katha</p>
-              <p className="text-xs text-neutral-600 pt-1">Prime land parcel in Ashulia Model Town</p>
-            </div>
-            <div className="border border-neutral-300 bg-white p-6 space-y-1 shadow-sm">
-              <span className="text-xs font-mono uppercase text-neutral-500">Structural Height</span>
-              <p className="text-3xl font-mono font-bold text-neutral-950">B+G 12 Floors</p>
-              <p className="text-xs text-neutral-600 pt-1">Basement + Ground + 12 Storeys architecture</p>
-            </div>
-            <div className="border border-neutral-300 bg-white p-6 space-y-1 shadow-sm">
-              <span className="text-xs font-mono uppercase text-neutral-500">Expansive Units</span>
-              <p className="text-3xl font-mono font-bold text-neutral-950">1,300± sq ft</p>
-              <p className="text-xs text-neutral-600 pt-1">Spacious 3-bedroom modern residences</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 3. Project Specifications (12-Row Blueprint) */}
+      <SampanMetroSquareSpecs />
 
       {/* Unit Types & Layout Configurations */}
       {/* <UnitTypesAndSizes
@@ -321,6 +275,7 @@ export default function SampanMetroSquarePage() {
         registrationStatus="Clear Land Deed Titles"
         tiers={landShareTiers}
         bgTheme="about-ivory"
+        accentVariant="green"
       />
 
       {/* 4. Location & Map - Strategic Coordinates */}

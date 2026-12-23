@@ -9,7 +9,7 @@ import PaymentPlanCalculator from "../components/PaymentPlanCalculator";
 import SiteVisitBookingForm from "../components/SiteVisitBookingForm";
 import DownloadableBrochureCTA from "../components/DownloadableBrochureCTA";
 import RealEstateLocationMap from "../components/RealEstateLocationMap";
-import RealEstateHero2 from "../components/RealEstateHero2";
+import SampanDevelopmentHero from "./components/SampanDevelopmentHero";
 
 export const metadata: Metadata = {
   title: "Sampan Development Ltd | Master Architectural & Land Development",
@@ -341,19 +341,8 @@ const landmarks = [
 export default function SampanDevelopmentLtdPage() {
   return (
     <main className="bg-[#f3f6f2] text-[#183b2b] antialiased selection:bg-[#ca8a04] selection:text-neutral-950">
-      {/* 1. Hero Overview - Dark for Transparent Navbar Contrast */}
-      <RealEstateHero2
-        title="Sampan Development Ltd"
-        subtitle="Architecting Legacy."
-        divisionName="Real Estate & Land Investment Division"
-        statusBadge="Division Flagship"
-        statusType="flagship"
-        description="Visionary commercial and residential developments. Engineered for modern living, strategic growth, and enduring value."
-        image="/images/projects/sampan-development.jpeg"
-        facts={facts}
-        accentColor="#0284c7"
-        badgeColor="#0284c7"
-      />
+      {/* 1. Hero Overview + Corporate Statistics Strip */}
+      <SampanDevelopmentHero />
 
       {/* 2. Successful Projects */}
       <UnitTypesAndSizes

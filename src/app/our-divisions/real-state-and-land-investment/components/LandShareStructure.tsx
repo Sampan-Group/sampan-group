@@ -18,6 +18,7 @@ export interface LandShareStructureProps {
   registrationStatus?: string;
   tiers: LandShareTier[];
   bgTheme?: "divisions-green" | "about-ivory" | "white";
+  accentVariant?: "gold" | "green";
 }
 
 export default function LandShareStructure({
@@ -28,7 +29,12 @@ export default function LandShareStructure({
   registrationStatus,
   tiers,
   bgTheme = "about-ivory",
+  accentVariant = "gold",
 }: LandShareStructureProps) {
+  const badgeClasses =
+    accentVariant === "green"
+      ? "border-[#006344]/35 bg-[#006344]/10 text-[#006344]"
+      : "border-[#ca8a04]/40 bg-[#ca8a04]/10 text-[#ca8a04]";
   const containerClasses = {
     "divisions-green": "bg-[#f3f6f2] text-[#183b2b] border-b border-[#183b2b]/15",
     "about-ivory": "bg-[#F5F5F2] text-neutral-950 border-b border-neutral-300/60",
@@ -49,7 +55,7 @@ export default function LandShareStructure({
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
-            <div className="inline-flex items-center gap-2 border border-[#ca8a04]/40 bg-[#ca8a04]/10 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#ca8a04] mb-4">
+            <div className={`inline-flex items-center gap-2 border px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.2em] mb-4 ${badgeClasses}`}>
               <FaChartPie className="text-xs" />
               <span>Equity &amp; Ownership Model</span>
             </div>

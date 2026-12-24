@@ -19,6 +19,7 @@ import {
 import SampanMetroSquareHero from "./components/SampanMetroSquareHero";
 import SampanMetroSquareOverview from "./components/SampanMetroSquareOverview";
 import SampanMetroSquareSpecs from "./components/SampanMetroSquareSpecs";
+import SampanMetroSquareFloorPlan3D from "./components/SampanMetroSquareFloorPlan3D";
 import UnitTypesAndSizes from "../components/UnitTypesAndSizes";
 import LandShareStructure from "../components/LandShareStructure";
 import FloorPlansViewer from "../components/FloorPlansViewer";
@@ -257,6 +258,9 @@ export default function SampanMetroSquarePage() {
 
       {/* 3. Project Specifications (12-Row Blueprint) */}
       <SampanMetroSquareSpecs />
+
+      {/* 4. Interactive 3D & 2D Floor Plan Experience */}
+      <SampanMetroSquareFloorPlan3D />
 
       {/* Unit Types & Layout Configurations */}
       {/* <UnitTypesAndSizes

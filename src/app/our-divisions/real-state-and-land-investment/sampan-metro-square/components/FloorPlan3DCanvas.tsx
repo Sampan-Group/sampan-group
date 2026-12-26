@@ -223,6 +223,7 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
         const rot = item.rotY ?? 0;
 
         if (item.kind === "sofa-l") {
+          const armZ = rot > 1.5 || rot < -1.5 ? item.z - 0.95 : item.z + 0.85;
           return (
             <group key={`sofa-${idx}`}>
               <FittedFurnitureGLTF
@@ -235,7 +236,7 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
               />
               <FittedFurnitureGLTF
                 url={FURNITURE_URLS.armchair}
-                position={[clampX(item.x - 1.05, 0.7), 0.02, clampZ(item.z + 0.85, 0.7)]}
+                position={[clampX(item.x - 1.05, 0.7), 0.02, clampZ(armZ, 0.7)]}
                 targetHeight={0.78}
                 rotationY={Math.PI * 0.5}
                 primaryHex={0xe5ded2}
@@ -243,7 +244,7 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
               />
               <FittedFurnitureGLTF
                 url={FURNITURE_URLS.armchair}
-                position={[clampX(item.x + 1.05, 0.7), 0.02, clampZ(item.z + 0.85, 0.7)]}
+                position={[clampX(item.x + 1.05, 0.7), 0.02, clampZ(armZ, 0.7)]}
                 targetHeight={0.78}
                 rotationY={-Math.PI * 0.5}
                 primaryHex={0xe5ded2}
@@ -282,8 +283,8 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
               />
               <FittedFurnitureGLTF
                 url={FURNITURE_URLS.plant}
-                position={[cx, 0.02, clampZ(item.z + 1.15, 0.75)]}
-                targetHeight={0.65}
+                position={[clampX(cx + (isLeft ? 0.32 : -0.32), 0.72), 0.02, clampZ(item.z + 1.15, 0.75)]}
+                targetHeight={0.55}
                 primaryHex={0x52734d}
                 isPlant
               />
@@ -292,8 +293,9 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
         }
 
         if (item.kind === "dining-set") {
-          const dx = clampX(item.x, 1.2);
-          const dz = clampZ(item.z, 1.1);
+          const dx = clampX(item.x, 1.0);
+          const dz = clampZ(item.z, 1.0);
+          const isRotated = Math.abs(rot) > 0.2;
           return (
             <group key={`din-${idx}`}>
               <FittedFurnitureGLTF
@@ -301,24 +303,32 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
                 position={[dx, 0.02, dz]}
                 targetHeight={0.76}
                 rotationY={rot}
-                primaryHex={0xaa8965} // Dining table: #AA8965
+                primaryHex={0xaa8965}
                 roughness={0.46}
               />
-              {[-0.55, 0, 0.55].map((cx) => (
-                <React.Fragment key={cx}>
+              {[-0.55, 0, 0.55].map((offset) => (
+                <React.Fragment key={offset}>
                   <FittedFurnitureGLTF
                     url={FURNITURE_URLS.diningChair}
-                    position={[dx + cx, 0.02, dz - 0.62]}
+                    position={[
+                      dx + (isRotated ? -0.62 : offset),
+                      0.02,
+                      dz + (isRotated ? offset : -0.62),
+                    ]}
                     targetHeight={0.85}
-                    rotationY={0}
-                    primaryHex={0xd6c6b1} // Dining chairs: #D6C6B1
+                    rotationY={isRotated ? Math.PI / 2 : 0}
+                    primaryHex={0xd6c6b1}
                     roughness={0.85}
                   />
                   <FittedFurnitureGLTF
                     url={FURNITURE_URLS.diningChair}
-                    position={[dx + cx, 0.02, dz + 0.62]}
+                    position={[
+                      dx + (isRotated ? 0.62 : offset),
+                      0.02,
+                      dz + (isRotated ? offset : 0.62),
+                    ]}
                     targetHeight={0.85}
-                    rotationY={Math.PI}
+                    rotationY={isRotated ? -Math.PI / 2 : Math.PI}
                     primaryHex={0xd6c6b1}
                     roughness={0.85}
                   />
@@ -335,6 +345,8 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
           const headXOffset = rot > 0 ? -0.78 : 0.78;
           const skipTopNightstand =
             isRotated && rot < -0.2 && (flat.id === "A" || flat.id === "F") && item.z > 8;
+          const skipBottomNightstand =
+            isRotated && rot < -0.2 && (flat.id === "C" || flat.id === "D") && item.z < 3;
           return (
             <group key={`ns-${idx}`}>
               {!skipTopNightstand && (
@@ -351,18 +363,20 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
                   roughness={0.48}
                 />
               )}
-              <FittedFurnitureGLTF
-                url={FURNITURE_URLS.nightstand}
-                position={[
-                  clampX(item.x + (isRotated ? headXOffset : nsOffset), 0.35),
-                  0.02,
-                  clampZ(item.z + (isRotated ? nsOffset : -0.75), 0.35),
-                ]}
-                targetHeight={0.55}
-                rotationY={rot}
-                primaryHex={0xb99a75}
-                roughness={0.48}
-              />
+              {!skipBottomNightstand && (
+                <FittedFurnitureGLTF
+                  url={FURNITURE_URLS.nightstand}
+                  position={[
+                    clampX(item.x + (isRotated ? headXOffset : nsOffset), 0.35),
+                    0.02,
+                    clampZ(item.z + (isRotated ? nsOffset : -0.75), 0.35),
+                  ]}
+                  targetHeight={0.55}
+                  rotationY={rot}
+                  primaryHex={0xb99a75}
+                  roughness={0.48}
+                />
+              )}
             </group>
           );
         }

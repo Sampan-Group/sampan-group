@@ -512,7 +512,15 @@ function buildFurniture(parent, item) {
 function mirrorFlat(base) {
   return {
     rooms: base.rooms.map((r) => ({ ...r, x: W - (r.x + r.w) })),
-    walls: base.walls.map((w) => ({ ...w, x1: W - w.x1, x2: W - w.x2 })),
+    walls: base.walls.map((w) => ({
+      ...w,
+      x1: W - w.x1,
+      x2: W - w.x2,
+      openings: w.openings?.map((op) => ({
+        ...op,
+        swing: op.swing === -1 ? 1 : -1,
+      })),
+    })),
     furniture: base.furniture.map((f) => ({
       ...f,
       x: W - f.x,
@@ -523,99 +531,101 @@ function mirrorFlat(base) {
 
 const flatC = {
   rooms: [
-    { kind: "living", x: 3.15, z: 3.5, w: 5.69, d: 6.3 },
-    { kind: "bedroom", x: 0, z: 0, w: 3.15, d: 3.5 },
-    { kind: "bath", x: 3.15, z: 0, w: 2.0, d: 2.2 },
-    { kind: "bedroom", x: 5.15, z: 0, w: 2.39, d: 3.5 },
-    { kind: "veranda", x: 7.54, z: 0, w: 1.3, d: 3.5 },
-    { kind: "kitchen", x: 0, z: 3.5, w: 3.15, d: 2.2 },
-    { kind: "bath", x: 0, z: 5.7, w: 3.15, d: 1.9 },
-    { kind: "bedroom", x: 0, z: 7.6, w: 3.6, d: 3.98 },
-    { kind: "veranda", x: 3.6, z: 9.8, w: 2.8, d: 1.78 },
+    { kind: "living", x: 3.6, z: 3.5, w: 5.24, d: 6.7 },
+    { kind: "bedroom", x: 0, z: 0, w: 3.6, d: 3.6 },
+    { kind: "bath", x: 3.6, z: 0, w: 1.65, d: 2.2 },
+    { kind: "bedroom", x: 5.25, z: 0, w: 3.59, d: 3.5 },
+    { kind: "veranda", x: 8.84, z: 1.4, w: 1.2, d: 2.0 },
+    { kind: "kitchen", x: 0, z: 3.6, w: 2.75, d: 2.05 },
+    { kind: "bath", x: 0, z: 5.65, w: 2.75, d: 1.9 },
+    { kind: "bedroom", x: 0, z: 7.55, w: 3.6, d: 4.03 },
+    { kind: "veranda", x: 3.6, z: 10.2, w: 2.55, d: 1.38 },
   ],
   walls: [
-    { x1: 0, z1: 0, x2: 8.84, z2: 0, thickness: 0.2, exterior: true, openings: [{ type: "window", tStart: 0.1, tEnd: 0.28, sillHeight: 0.72, headHeight: 2.1 }, { type: "window", tStart: 0.42, tEnd: 0.52, sillHeight: 1.35, headHeight: 2.1 }, { type: "window", tStart: 0.66, tEnd: 0.88, sillHeight: 0.72, headHeight: 2.1 }] },
-    { x1: 8.84, z1: 0, x2: 8.84, z2: 11.58, thickness: 0.2, exterior: true, openings: [{ type: "balcony", tStart: 0.02, tEnd: 0.28 }, { type: "window", tStart: 0.42, tEnd: 0.68, sillHeight: 0.65, headHeight: 2.15 }] },
-    { x1: 8.84, z1: 11.58, x2: 0, z2: 11.58, thickness: 0.2, exterior: true, openings: [{ type: "door", tStart: 0.08, tEnd: 0.2, headHeight: 2.1 }, { type: "balcony", tStart: 0.28, tEnd: 0.58 }, { type: "window", tStart: 0.68, tEnd: 0.88, sillHeight: 0.72, headHeight: 2.1 }] },
-    { x1: 0, z1: 11.58, x2: 0, z2: 0, thickness: 0.2, exterior: true, openings: [{ type: "window", tStart: 0.1, tEnd: 0.25, sillHeight: 0.72, headHeight: 2.1 }, { type: "window", tStart: 0.38, tEnd: 0.46, sillHeight: 1.35, headHeight: 2.1 }, { type: "window", tStart: 0.55, tEnd: 0.64, sillHeight: 1.0, headHeight: 2.1 }, { type: "window", tStart: 0.76, tEnd: 0.92, sillHeight: 0.72, headHeight: 2.1 }] },
-    { x1: 0, z1: 3.5, x2: 3.15, z2: 3.5, thickness: 0.12 },
-    { x1: 3.15, z1: 0, x2: 3.15, z2: 3.5, thickness: 0.12, openings: [{ type: "door", tStart: 0.2, tEnd: 0.45, headHeight: 2.1 }] },
-    { x1: 5.15, z1: 0, x2: 5.15, z2: 3.5, thickness: 0.12 },
-    { x1: 3.15, z1: 2.2, x2: 5.15, z2: 2.2, thickness: 0.12, openings: [{ type: "door", tStart: 0.25, tEnd: 0.68, headHeight: 2.08 }] },
-    { x1: 5.15, z1: 3.5, x2: 8.84, z2: 3.5, thickness: 0.12, openings: [{ type: "door", tStart: 0.12, tEnd: 0.38, headHeight: 2.1 }] },
-    { x1: 7.54, z1: 0, x2: 7.54, z2: 3.5, thickness: 0.12, openings: [{ type: "door", tStart: 0.3, tEnd: 0.65, headHeight: 2.1 }] },
-    { x1: 3.15, z1: 3.5, x2: 3.15, z2: 7.6, thickness: 0.12, openings: [{ type: "arch", tStart: 0.12, tEnd: 0.38, headHeight: 2.15 }, { type: "door", tStart: 0.62, tEnd: 0.82, headHeight: 2.08 }] },
-    { x1: 0, z1: 5.7, x2: 3.15, z2: 5.7, thickness: 0.12 },
-    { x1: 0, z1: 7.6, x2: 3.6, z2: 7.6, thickness: 0.12 },
-    { x1: 3.6, z1: 7.6, x2: 3.6, z2: 11.58, thickness: 0.12, openings: [{ type: "door", tStart: 0.1, tEnd: 0.34, headHeight: 2.1 }] },
-    { x1: 3.6, z1: 9.8, x2: 6.4, z2: 9.8, thickness: 0.12, openings: [{ type: "door", tStart: 0.2, tEnd: 0.6, headHeight: 2.1 }] },
-    { x1: 6.4, z1: 9.8, x2: 6.4, z2: 11.58, thickness: 0.12 },
+    { x1: 0, z1: 0, x2: 8.84, z2: 0, thickness: 0.2, exterior: true, openings: [{ type: "window", tStart: 0.42, tEnd: 0.54, sillHeight: 1.35, headHeight: 2.1 }] },
+    { x1: 8.84, z1: 0, x2: 8.84, z2: 10.2, thickness: 0.2, exterior: true, openings: [{ type: "door", tStart: 0.22, tEnd: 0.32, headHeight: 2.1, swing: -1 }, { type: "door", tStart: 0.85, tEnd: 0.96, headHeight: 2.1, swing: -1 }] },
+    { x1: 8.84, z1: 10.2, x2: 6.15, z2: 10.2, thickness: 0.2, exterior: true },
+    { x1: 6.15, z1: 10.2, x2: 6.15, z2: 11.58, thickness: 0.2, exterior: true },
+    { x1: 6.15, z1: 11.58, x2: 0, z2: 11.58, thickness: 0.2, exterior: true, openings: [{ type: "balcony", tStart: 0.02, tEnd: 0.4 }] },
+    { x1: 0, z1: 11.58, x2: 0, z2: 0, thickness: 0.2, exterior: true, openings: [{ type: "window", tStart: 0.38, tEnd: 0.46, sillHeight: 1.35, headHeight: 2.1 }] },
+    { x1: 8.84, z1: 1.4, x2: 10.04, z2: 1.4, thickness: 0.12, exterior: true, openings: [{ type: "balcony", tStart: 0.0, tEnd: 1.0 }] },
+    { x1: 10.04, z1: 1.34, x2: 10.04, z2: 3.46, thickness: 0.12, exterior: true, openings: [{ type: "balcony", tStart: 0.0, tEnd: 1.0 }] },
+    { x1: 10.04, z1: 3.4, x2: 8.84, z2: 3.4, thickness: 0.12, exterior: true, openings: [{ type: "balcony", tStart: 0.0, tEnd: 1.0 }] },
+    { x1: 0, z1: 3.6, x2: 3.6, z2: 3.6, thickness: 0.12, openings: [{ type: "door", tStart: 0.78, tEnd: 0.98, headHeight: 2.1, swing: -1 }] },
+    { x1: 3.6, z1: 0, x2: 3.6, z2: 3.6, thickness: 0.12 },
+    { x1: 5.25, z1: 0, x2: 5.25, z2: 3.5, thickness: 0.12, openings: [{ type: "door", tStart: 0.34, tEnd: 0.58, headHeight: 2.08, swing: 1 }] },
+    { x1: 3.6, z1: 2.2, x2: 5.25, z2: 2.2, thickness: 0.12 },
+    { x1: 5.25, z1: 3.5, x2: 8.84, z2: 3.5, thickness: 0.12, openings: [{ type: "door", tStart: 0.02, tEnd: 0.24, headHeight: 2.1, swing: -1 }] },
+    { x1: 5.25, z1: 8.35, x2: 5.25, z2: 10.2, thickness: 0.12 },
+    { x1: 2.75, z1: 3.6, x2: 2.75, z2: 7.55, thickness: 0.12, openings: [{ type: "arch", tStart: 0.15, tEnd: 0.42, headHeight: 2.15 }, { type: "door", tStart: 0.68, tEnd: 0.9, headHeight: 2.08 }] },
+    { x1: 0, z1: 5.65, x2: 2.75, z2: 5.65, thickness: 0.12 },
+    { x1: 0, z1: 7.55, x2: 2.75, z2: 7.55, thickness: 0.12 },
+    { x1: 3.6, z1: 7.55, x2: 3.6, z2: 11.58, thickness: 0.12, openings: [{ type: "door", tStart: 0.02, tEnd: 0.24, headHeight: 2.1, swing: -1 }] },
+    { x1: 4.45, z1: 10.2, x2: 6.15, z2: 10.2, thickness: 0.12 },
   ],
   furniture: [
-    { kind: "bed-double", x: 1.55, z: 1.45, w: 1.85, d: 2.1 },
-    { kind: "wardrobe", x: 0.35, z: 3.05, w: 0.55, d: 1.6, rotY: Math.PI / 2 },
-    { kind: "bed-double", x: 6.35, z: 1.45, w: 1.75, d: 2.0 },
-    { kind: "wardrobe", x: 5.45, z: 3.05, w: 0.55, d: 1.2 },
-    { kind: "kitchen-counter", x: 1.25, z: 4.55, w: 2.3, d: 1.8 },
-    { kind: "bath-set", x: 1.5, z: 6.65, w: 2.6, d: 1.5 },
-    { kind: "bath-set", x: 4.15, z: 1.1, w: 1.7, d: 1.8 },
-    { kind: "bed-double", x: 1.65, z: 9.6, w: 1.85, d: 2.1, rotY: Math.PI / 2 },
-    { kind: "wardrobe", x: 3.2, z: 10.6, w: 0.55, d: 1.5 },
-    { kind: "rug", x: 5.9, z: 5.4, w: 3.4, d: 2.5 },
-    { kind: "sofa-l", x: 6.1, z: 4.85, w: 2.7, d: 1.8 },
-    { kind: "coffee-table", x: 5.9, z: 5.65, w: 1.1, d: 0.65 },
-    { kind: "tv-console", x: 8.5, z: 5.3, w: 0.45, d: 2.1 },
-    { kind: "dining-set", x: 5.7, z: 8.0, w: 2.1, d: 1.45 },
-    { kind: "veranda-planter", x: 4.3, z: 10.9, w: 1.1, d: 0.5 },
+    { kind: "bed-double", x: 1.35, z: 1.8, w: 1.75, d: 2.0, rotY: Math.PI / 2 },
+    { kind: "wardrobe", x: 3.3, z: 1.1, w: 0.52, d: 1.8 },
+    { kind: "bath-set", x: 4.42, z: 1.1, w: 1.4, d: 1.8 },
+    { kind: "bed-double", x: 7.45, z: 1.65, w: 1.75, d: 1.9, rotY: -Math.PI / 2 },
+    { kind: "wardrobe", x: 5.55, z: 0.95, w: 0.52, d: 1.4 },
+    { kind: "kitchen-counter", x: 1.15, z: 4.6, w: 2.1, d: 1.65 },
+    { kind: "bath-set", x: 1.35, z: 6.6, w: 2.35, d: 1.5 },
+    { kind: "bed-double", x: 1.35, z: 9.6, w: 1.75, d: 2.0, rotY: Math.PI / 2 },
+    { kind: "rug", x: 6.75, z: 5.1, w: 3.1, d: 2.3 },
+    { kind: "sofa-l", x: 6.75, z: 4.4, w: 2.5, d: 1.65 },
+    { kind: "coffee-table", x: 6.75, z: 5.3, w: 0.95, d: 0.65 },
+    { kind: "dining-set", x: 4.1, z: 6.6, w: 1.9, d: 1.3, rotY: Math.PI / 2 },
+    { kind: "tv-console", x: 6.8, z: 9.6, w: 0.45, d: 1.6, rotY: Math.PI / 2 },
   ],
 };
 
 const flatB = {
   rooms: [
-    { kind: "living", x: 3.15, z: 3.6, w: 5.69, d: 6.2 },
-    { kind: "bedroom", x: 0, z: 0, w: 3.25, d: 3.6 },
-    { kind: "bath", x: 3.25, z: 0, w: 2.15, d: 2.2 },
-    { kind: "veranda", x: 5.4, z: 0, w: 3.44, d: 1.55 },
-    { kind: "bedroom", x: 5.4, z: 1.55, w: 3.44, d: 2.05 },
-    { kind: "kitchen", x: 0, z: 3.6, w: 3.15, d: 2.2 },
-    { kind: "bath", x: 0, z: 5.8, w: 3.15, d: 1.9 },
-    { kind: "bedroom", x: 0, z: 7.7, w: 3.55, d: 3.88 },
-    { kind: "veranda", x: 3.55, z: 9.8, w: 2.85, d: 1.78 },
+    { kind: "living", x: 3.6, z: 5.1, w: 5.24, d: 4.7 },
+    { kind: "bedroom", x: 0, z: 0, w: 3.6, d: 3.6 },
+    { kind: "bath", x: 3.6, z: 0, w: 2.55, d: 1.75 },
+    { kind: "veranda", x: 6.15, z: 0, w: 1.8, d: 1.75 },
+    { kind: "bedroom", x: 3.6, z: 1.75, w: 5.24, d: 3.35 },
+    { kind: "kitchen", x: 0, z: 3.6, w: 2.75, d: 2.05 },
+    { kind: "bath", x: 0, z: 5.65, w: 2.75, d: 1.9 },
+    { kind: "bedroom", x: 0, z: 7.55, w: 3.6, d: 4.03 },
+    { kind: "veranda", x: 3.6, z: 9.8, w: 2.55, d: 1.78 },
   ],
   walls: [
-    { x1: 0, z1: 0, x2: 8.84, z2: 0, thickness: 0.2, exterior: true, openings: [{ type: "window", tStart: 0.1, tEnd: 0.28, sillHeight: 0.72, headHeight: 2.1 }, { type: "window", tStart: 0.44, tEnd: 0.54, sillHeight: 1.35, headHeight: 2.1 }, { type: "balcony", tStart: 0.63, tEnd: 0.96 }] },
-    { x1: 8.84, z1: 0, x2: 8.84, z2: 11.58, thickness: 0.2, exterior: true, openings: [{ type: "window", tStart: 0.18, tEnd: 0.28, sillHeight: 0.72, headHeight: 2.1 }, { type: "window", tStart: 0.44, tEnd: 0.7, sillHeight: 0.65, headHeight: 2.15 }] },
-    { x1: 8.84, z1: 11.58, x2: 0, z2: 11.58, thickness: 0.2, exterior: true, openings: [{ type: "door", tStart: 0.08, tEnd: 0.2, headHeight: 2.1 }, { type: "balcony", tStart: 0.28, tEnd: 0.58 }, { type: "window", tStart: 0.68, tEnd: 0.88, sillHeight: 0.72, headHeight: 2.1 }] },
-    { x1: 0, z1: 11.58, x2: 0, z2: 0, thickness: 0.2, exterior: true, openings: [{ type: "window", tStart: 0.1, tEnd: 0.25, sillHeight: 0.72, headHeight: 2.1 }, { type: "window", tStart: 0.38, tEnd: 0.46, sillHeight: 1.35, headHeight: 2.1 }, { type: "window", tStart: 0.55, tEnd: 0.64, sillHeight: 1.0, headHeight: 2.1 }, { type: "window", tStart: 0.76, tEnd: 0.92, sillHeight: 0.72, headHeight: 2.1 }] },
-    { x1: 0, z1: 3.6, x2: 3.25, z2: 3.6, thickness: 0.12 },
-    { x1: 3.25, z1: 0, x2: 3.25, z2: 3.6, thickness: 0.12, openings: [{ type: "door", tStart: 0.2, tEnd: 0.45, headHeight: 2.1 }] },
-    { x1: 5.4, z1: 0, x2: 5.4, z2: 3.6, thickness: 0.12 },
-    { x1: 3.25, z1: 2.2, x2: 5.4, z2: 2.2, thickness: 0.12, openings: [{ type: "door", tStart: 0.25, tEnd: 0.68, headHeight: 2.08 }] },
-    { x1: 5.4, z1: 3.6, x2: 8.84, z2: 3.6, thickness: 0.12, openings: [{ type: "door", tStart: 0.12, tEnd: 0.38, headHeight: 2.1 }] },
-    { x1: 5.4, z1: 1.55, x2: 8.84, z2: 1.55, thickness: 0.12, openings: [{ type: "door", tStart: 0.3, tEnd: 0.65, headHeight: 2.1 }] },
-    { x1: 3.15, z1: 3.6, x2: 3.15, z2: 7.7, thickness: 0.12, openings: [{ type: "arch", tStart: 0.12, tEnd: 0.38, headHeight: 2.15 }, { type: "door", tStart: 0.62, tEnd: 0.82, headHeight: 2.08 }] },
-    { x1: 0, z1: 5.8, x2: 3.15, z2: 5.8, thickness: 0.12 },
-    { x1: 0, z1: 7.7, x2: 3.55, z2: 7.7, thickness: 0.12 },
-    { x1: 3.55, z1: 7.7, x2: 3.55, z2: 11.58, thickness: 0.12, openings: [{ type: "door", tStart: 0.1, tEnd: 0.34, headHeight: 2.1 }] },
-    { x1: 3.55, z1: 9.8, x2: 6.4, z2: 9.8, thickness: 0.12, openings: [{ type: "door", tStart: 0.2, tEnd: 0.6, headHeight: 2.1 }] },
-    { x1: 6.4, z1: 9.8, x2: 6.4, z2: 11.58, thickness: 0.12 },
+    { x1: 0, z1: 0, x2: 7.95, z2: 0, thickness: 0.2, exterior: true, openings: [{ type: "window", tStart: 0.52, tEnd: 0.66, sillHeight: 1.35, headHeight: 2.1 }, { type: "balcony", tStart: 0.78, tEnd: 0.98 }] },
+    { x1: 7.95, z1: 0, x2: 7.95, z2: 1.75, thickness: 0.2, exterior: true },
+    { x1: 7.95, z1: 1.75, x2: 8.84, z2: 1.75, thickness: 0.2, exterior: true },
+    { x1: 8.84, z1: 1.75, x2: 8.84, z2: 9.8, thickness: 0.2, exterior: true, openings: [{ type: "door", tStart: 0.85, tEnd: 0.97, headHeight: 2.1, swing: -1 }] },
+    { x1: 8.84, z1: 9.8, x2: 6.15, z2: 9.8, thickness: 0.2, exterior: true },
+    { x1: 6.15, z1: 9.8, x2: 6.15, z2: 11.58, thickness: 0.2, exterior: true },
+    { x1: 6.15, z1: 11.58, x2: 0, z2: 11.58, thickness: 0.2, exterior: true, openings: [{ type: "balcony", tStart: 0.02, tEnd: 0.4 }] },
+    { x1: 0, z1: 11.58, x2: 0, z2: 0, thickness: 0.2, exterior: true, openings: [{ type: "window", tStart: 0.38, tEnd: 0.46, sillHeight: 1.35, headHeight: 2.1 }] },
+    { x1: 0, z1: 3.6, x2: 3.6, z2: 3.6, thickness: 0.12, openings: [{ type: "door", tStart: 0.78, tEnd: 0.98, headHeight: 2.1, swing: -1 }] },
+    { x1: 3.6, z1: 0, x2: 3.6, z2: 5.1, thickness: 0.12 },
+    { x1: 6.15, z1: 0, x2: 6.15, z2: 1.75, thickness: 0.12 },
+    { x1: 3.6, z1: 1.75, x2: 6.15, z2: 1.75, thickness: 0.12, openings: [{ type: "door", tStart: 0.68, tEnd: 0.96, headHeight: 2.08, swing: 1 }] },
+    { x1: 6.95, z1: 1.75, x2: 7.95, z2: 1.75, thickness: 0.12 },
+    { x1: 4.45, z1: 5.1, x2: 8.84, z2: 5.1, thickness: 0.12 },
+    { x1: 2.75, z1: 3.6, x2: 2.75, z2: 7.55, thickness: 0.12, openings: [{ type: "arch", tStart: 0.15, tEnd: 0.42, headHeight: 2.15 }, { type: "door", tStart: 0.68, tEnd: 0.9, headHeight: 2.08 }] },
+    { x1: 0, z1: 5.65, x2: 2.75, z2: 5.65, thickness: 0.12 },
+    { x1: 0, z1: 7.55, x2: 2.75, z2: 7.55, thickness: 0.12 },
+    { x1: 3.6, z1: 7.55, x2: 3.6, z2: 11.58, thickness: 0.12, openings: [{ type: "door", tStart: 0.02, tEnd: 0.24, headHeight: 2.1, swing: -1 }] },
+    { x1: 3.6, z1: 9.8, x2: 6.15, z2: 9.8, thickness: 0.12, openings: [{ type: "door", tStart: 0.05, tEnd: 0.38, headHeight: 2.1 }] },
   ],
   furniture: [
-    { kind: "bed-double", x: 1.6, z: 1.5, w: 1.85, d: 2.1 },
-    { kind: "wardrobe", x: 0.35, z: 3.15, w: 0.55, d: 1.6, rotY: Math.PI / 2 },
-    { kind: "bed-double", x: 7.15, z: 2.58, w: 1.75, d: 1.85 },
-    { kind: "wardrobe", x: 8.45, z: 2.6, w: 0.55, d: 1.3 },
-    { kind: "kitchen-counter", x: 1.25, z: 4.7, w: 2.3, d: 1.8 },
-    { kind: "bath-set", x: 1.5, z: 6.75, w: 2.6, d: 1.5 },
-    { kind: "bath-set", x: 4.3, z: 1.1, w: 1.8, d: 1.8 },
-    { kind: "bed-double", x: 1.65, z: 9.65, w: 1.85, d: 2.1, rotY: Math.PI / 2 },
-    { kind: "wardrobe", x: 3.18, z: 10.65, w: 0.55, d: 1.5 },
-    { kind: "rug", x: 5.9, z: 5.5, w: 3.4, d: 2.5 },
-    { kind: "sofa-l", x: 6.1, z: 4.95, w: 2.7, d: 1.8 },
-    { kind: "coffee-table", x: 5.9, z: 5.75, w: 1.1, d: 0.65 },
-    { kind: "tv-console", x: 8.5, z: 5.4, w: 0.45, d: 2.1 },
-    { kind: "dining-set", x: 5.7, z: 8.1, w: 2.1, d: 1.45 },
-    { kind: "veranda-planter", x: 4.3, z: 10.9, w: 1.1, d: 0.5 },
+    { kind: "bed-double", x: 1.35, z: 1.8, w: 1.75, d: 2.0, rotY: Math.PI / 2 },
+    { kind: "wardrobe", x: 3.3, z: 1.1, w: 0.52, d: 1.8 },
+    { kind: "bath-set", x: 4.88, z: 0.88, w: 2.1, d: 1.4 },
+    { kind: "bed-double", x: 5.1, z: 3.4, w: 1.75, d: 2.0, rotY: Math.PI / 2 },
+    { kind: "wardrobe", x: 8.5, z: 2.6, w: 0.52, d: 1.5 },
+    { kind: "kitchen-counter", x: 1.15, z: 4.6, w: 2.1, d: 1.65 },
+    { kind: "bath-set", x: 1.35, z: 6.6, w: 2.35, d: 1.5 },
+    { kind: "bed-double", x: 1.35, z: 9.6, w: 1.75, d: 2.0, rotY: Math.PI / 2 },
+    { kind: "rug", x: 6.2, z: 7.7, w: 3.1, d: 2.5 },
+    { kind: "sofa-l", x: 6.2, z: 8.8, w: 2.5, d: 1.65, rotY: Math.PI },
+    { kind: "coffee-table", x: 6.2, z: 7.65, w: 0.95, d: 0.65 },
+    { kind: "tv-console", x: 8.5, z: 7.65, w: 0.45, d: 1.9 },
   ],
 };
 
@@ -699,10 +709,22 @@ for (const [id, flat] of Object.entries(ALL_FLATS)) {
     const ax = id === "a" ? 2.75 : W - 3.5;
     addBox(scene, 0.85, 0.22, 5.35, ax + 0.425, -0.11, 6.22, MATS.slabBase);
     addBox(scene, 0.85, 0.02, 5.35, ax + 0.425, 0.01, 6.22, MATS.floorLiving);
-    // Bath 2 entry alcove (x: 3.50..5.25, z: 7.55..8.85)
     const bx = id === "a" ? 3.5 : W - 5.25;
     addBox(scene, 1.75, 0.22, 1.35, bx + 0.875, -0.11, 8.2, MATS.slabBase);
     addBox(scene, 1.75, 0.02, 1.35, bx + 0.875, 0.01, 8.2, MATS.floorLiving);
+  }
+  if (id === "b" || id === "e") {
+    const ax = id === "b" ? 2.75 : W - 3.6;
+    addBox(scene, 0.9, 0.22, 4.1, ax + 0.45, -0.11, 5.6, MATS.slabBase);
+    addBox(scene, 0.9, 0.02, 4.1, ax + 0.45, 0.01, 5.6, MATS.floorLiving);
+  }
+  if (id === "c" || id === "d") {
+    const ax = id === "c" ? 2.75 : W - 3.6;
+    addBox(scene, 0.9, 0.22, 4.1, ax + 0.45, -0.11, 5.6, MATS.slabBase);
+    addBox(scene, 0.9, 0.02, 4.1, ax + 0.45, 0.01, 5.6, MATS.floorLiving);
+    const bx = id === "c" ? 3.6 : W - 5.25;
+    addBox(scene, 1.65, 0.22, 1.35, bx + 0.825, -0.11, 2.85, MATS.slabBase);
+    addBox(scene, 1.65, 0.02, 1.35, bx + 0.825, 0.01, 2.85, MATS.floorLiving);
   }
 
   for (const w of flat.walls) {

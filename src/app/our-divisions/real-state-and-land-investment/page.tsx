@@ -78,7 +78,7 @@ const projectsList = [
     location: "Central Dhaka Corridor",
     description: "Pre-launch luxury skyline apartment tower featuring panoramic urban views and smart automation.",
     image: "/images/projects/Sampan-White-House-&-Motel.png",
-    link: "/our-divisions/real-state-and-land-investment/sampan--skyline",
+    link: "/our-divisions/real-state-and-land-investment/sampan-skyline",
     highlights: ["Pre-Launch Bookings", "Smart Automation", "Central Dhaka Location"],
   },
   {

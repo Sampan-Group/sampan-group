@@ -41,6 +41,11 @@ const nextConfig: NextConfig = {
         destination: "/our-divisions/real-state-and-land-investment",
         permanent: true,
       },
+      {
+        source: "/our-divisions/real-estate-and-land-investment/:path*",
+        destination: "/our-divisions/real-state-and-land-investment/:path*",
+        permanent: true,
+      },
     ];
   },
   async headers() {

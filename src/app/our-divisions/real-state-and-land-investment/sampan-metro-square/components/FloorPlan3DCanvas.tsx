@@ -13,6 +13,7 @@ import {
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { FlatDefinition, RoomSpec } from "./floorPlanData";
+import { APARTMENT_PALETTE } from "./materialPalette";
 
 export type ViewMode = "orbit" | "walk";
 
@@ -57,14 +58,14 @@ let cleanTexCache: {
 function getCleanArchitecturalTextures() {
   if (cleanTexCache) return cleanTexCache;
 
-  // 1. Satin beige porcelain tiles (#DDD5C8 with subtle #CFC7BA grout)
+  // 1. Satin beige porcelain tiles (#D6CFC3 with subtle grout)
   const pCanvas = document.createElement("canvas");
   pCanvas.width = 512;
   pCanvas.height = 512;
   const pCtx = pCanvas.getContext("2d")!;
-  pCtx.fillStyle = "#DDD5C8";
+  pCtx.fillStyle = APARTMENT_PALETTE.livingFloorHex;
   pCtx.fillRect(0, 0, 512, 512);
-  pCtx.strokeStyle = "#CFC7BA";
+  pCtx.strokeStyle = APARTMENT_PALETTE.livingFloorGroutHex;
   pCtx.lineWidth = 3;
   for (const pos of [0, 256, 512]) {
     pCtx.beginPath();
@@ -87,7 +88,7 @@ function getCleanArchitecturalTextures() {
   oCanvas.width = 512;
   oCanvas.height = 512;
   const oCtx = oCanvas.getContext("2d")!;
-  oCtx.fillStyle = "#C5AD8B";
+  oCtx.fillStyle = APARTMENT_PALETTE.bedroomFloorHex;
   oCtx.fillRect(0, 0, 512, 512);
   for (let y = 0; y < 512; y += 64) {
     oCtx.fillStyle = y % 128 === 0 ? "rgba(255,250,242,0.06)" : "rgba(130,104,72,0.04)";
@@ -152,7 +153,7 @@ function FittedFurnitureGLTF({
             matRough = 0.72;
           }
         } else if (matName.includes("wood") || matName.includes("leg") || matName.includes("frame")) {
-          colorHex = 0xb99a75; // Natural oak legs/frames
+          colorHex = APARTMENT_PALETTE.woodenFurniture; // #B3926D
           matRough = 0.48;
         } else if (matName.includes("metal") || matName.includes("brass") || matName.includes("handle")) {
           colorHex = 0xb6b8b7; // Brushed steel
@@ -231,7 +232,7 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
                 position={[clampX(item.x, 1.0), 0.02, clampZ(item.z, 0.9)]}
                 targetHeight={0.8}
                 rotationY={rot}
-                primaryHex={0xd8d0c3}
+                primaryHex={APARTMENT_PALETTE.sofaUpholstery}
                 roughness={0.92}
               />
               <FittedFurnitureGLTF
@@ -262,7 +263,7 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
               position={[clampX(item.x), 0.02, clampZ(item.z)]}
               targetHeight={0.42}
               rotationY={rot}
-              primaryHex={0xb99a75} // Coffee table: #B99A75
+              primaryHex={APARTMENT_PALETTE.woodenFurniture}
               roughness={0.48}
             />
           );
@@ -278,7 +279,7 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
                 position={[cx, 0.02, clampZ(item.z, 1.1)]}
                 targetHeight={0.74}
                 rotationY={isLeft ? Math.PI / 2 : -Math.PI / 2}
-                primaryHex={0xb99a75} // TV console: #B99A75
+                primaryHex={APARTMENT_PALETTE.woodenFurniture}
                 roughness={0.48}
               />
               <FittedFurnitureGLTF
@@ -303,7 +304,7 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
                 position={[dx, 0.02, dz]}
                 targetHeight={0.76}
                 rotationY={rot}
-                primaryHex={0xaa8965}
+                primaryHex={APARTMENT_PALETTE.woodenFurniture}
                 roughness={0.46}
               />
               {[-0.55, 0, 0.55].map((offset) => (
@@ -359,7 +360,7 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
                   ]}
                   targetHeight={0.55}
                   rotationY={rot}
-                  primaryHex={0xb99a75}
+                  primaryHex={APARTMENT_PALETTE.woodenFurniture}
                   roughness={0.48}
                 />
               )}
@@ -373,7 +374,7 @@ function RealFurnitureLayer({ flat }: { flat: FlatDefinition }) {
                   ]}
                   targetHeight={0.55}
                   rotationY={rot}
-                  primaryHex={0xb99a75}
+                  primaryHex={APARTMENT_PALETTE.woodenFurniture}
                   roughness={0.48}
                 />
               )}
@@ -418,7 +419,7 @@ function LoadedFlatShell({ flat }: { flat: FlatDefinition }) {
 
         switch (clean.name) {
           case "mat_wall_ivory":
-            clean.color.setHex(0xf5f2eb);
+            clean.color.setHex(APARTMENT_PALETTE.interiorWalls);
             clean.roughness = 0.9;
             clean.metalness = 0;
             break;
@@ -462,13 +463,13 @@ function LoadedFlatShell({ flat }: { flat: FlatDefinition }) {
             clean.metalness = 0;
             break;
           case "mat_wood_oak":
-            clean.color.setHex(0xb99a75);
+            clean.color.setHex(APARTMENT_PALETTE.woodenFurniture);
             clean.roughness = 0.5;
             clean.metalness = 0.02;
             break;
           case "mat_wood_door":
           case "mat_wood_walnut":
-            clean.color.setHex(0x967454);
+            clean.color.setHex(APARTMENT_PALETTE.doors);
             clean.roughness = 0.46;
             clean.metalness = 0.02;
             break;
@@ -491,16 +492,16 @@ function LoadedFlatShell({ flat }: { flat: FlatDefinition }) {
             clean.roughness = 0.9;
             break;
           case "mat_fabric_ivory":
-            clean.color.setHex(0xf8f6f0);
+            clean.color.setHex(APARTMENT_PALETTE.bedding);
             clean.roughness = 0.9;
             break;
           case "mat_accent_green":
           case "mat_sage_green":
-            clean.color.setHex(0x889780);
+            clean.color.setHex(APARTMENT_PALETTE.accentCushions);
             clean.roughness = 0.88;
             break;
           case "mat_mullion":
-            clean.color.setHex(0x454a47);
+            clean.color.setHex(APARTMENT_PALETTE.windowFrames);
             clean.roughness = 0.42;
             clean.metalness = 0.5;
             break;
@@ -820,11 +821,11 @@ export default function FloorPlan3DCanvas({
       <fog attach="fog" args={["#F3F4F1", 34, 68]} />
 
       {/* Neutral daylight, balanced exposure, well-lit interior corners */}
-      <ambientLight intensity={0.68} color="#FFFFFF" />
-      <hemisphereLight args={["#FFFFFF", "#F2F0EB", 0.6]} />
+      <ambientLight intensity={0.62} color="#FFFFFF" />
+      <hemisphereLight args={["#FFFFFF", "#F2F0EB", 0.58]} />
       <directionalLight
         position={[14, 22, 12]}
-        intensity={1.15}
+        intensity={1.25}
         color="#FFFFFF"
         castShadow
         shadow-mapSize-width={1024}
@@ -883,9 +884,9 @@ export default function FloorPlan3DCanvas({
         </mesh>
         <ContactShadows
           position={[flat.widthM / 2, -0.218, flat.depthM / 2]}
-          opacity={0.14}
+          opacity={0.18}
           scale={24}
-          blur={3.0}
+          blur={2.6}
           far={4.5}
           resolution={512}
           color="#4A463F"

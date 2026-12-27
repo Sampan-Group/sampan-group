@@ -17,9 +17,13 @@ import {
   FaCompass,
 } from "react-icons/fa";
 import SampanMetroSquareHero from "./components/SampanMetroSquareHero";
-import SampanMetroSquareOverview from "./components/SampanMetroSquareOverview";
 import SampanMetroSquareSpecs from "./components/SampanMetroSquareSpecs";
 import SampanMetroSquareFloorPlan3D from "./components/SampanMetroSquareFloorPlan3D";
+import SampanMetroSquareAmenities from "./components/SampanMetroSquareAmenities";
+import SampanMetroSquareConnectivity from "./components/SampanMetroSquareConnectivity";
+import SampanMetroSquareFindUs from "./components/SampanMetroSquareFindUs";
+import SampanMetroSquareFAQ from "./components/SampanMetroSquareFAQ";
+import SampanMetroSquareBrochure from "./components/SampanMetroSquareBrochure";
 import UnitTypesAndSizes from "../components/UnitTypesAndSizes";
 import LandShareStructure from "../components/LandShareStructure";
 import FloorPlansViewer from "../components/FloorPlansViewer";
@@ -28,7 +32,7 @@ import WalkthroughRenderGallery from "../components/WalkthroughRenderGallery";
 import RealEstateLocationMap from "../components/RealEstateLocationMap";
 import RealEstateEnquiryForm from "../components/RealEstateEnquiryForm";
 import DownloadableBrochureCTA from "../components/DownloadableBrochureCTA";
-import SiteVisitBookingForm from "../components/SiteVisitBookingForm";
+import SampanMetroSquareSiteVisit from "./components/SampanMetroSquareSiteVisit";
 import SurroundingUniversitiesModule from "../components/SurroundingUniversitiesModule";
 
 export const metadata: Metadata = {
@@ -253,283 +257,41 @@ export default function SampanMetroSquarePage() {
       {/* 1. Hero */}
       <SampanMetroSquareHero />
 
-      {/* 2. Project Introduction & Overview */}
-      <SampanMetroSquareOverview />
-
-      {/* 3. Project Specifications (12-Row Blueprint) */}
+      {/* 2. Project Specifications */}
       <SampanMetroSquareSpecs />
 
-      {/* 4. Interactive 3D & 2D Floor Plan Experience */}
+      {/* 3. Interactive 3D & 2D Floor Plan Experience */}
       <SampanMetroSquareFloorPlan3D />
 
-      {/* Unit Types & Layout Configurations */}
-      {/* <UnitTypesAndSizes
-        title="Apartment Unit Configurations"
-        subtitle="Explore expansive residential layouts engineered for modern contemporary living starting at 1,300+ sq ft."
-        units={units}
-        bgTheme="divisions-green"
-      /> */}
+      {/* 4. Building & Lifestyle Amenities - Beyond Your Front Door */}
+      <SampanMetroSquareAmenities />
 
-      {/* 3. Land Share Structure - Equity & Ownership */}
-      <LandShareStructure
+      {/* 5. Location & Connectivity - Closer to Everything That Matters */}
+      <SampanMetroSquareConnectivity />
+
+      {/* Google Maps Navigation & Directions */}
+      <SampanMetroSquareFindUs />
+
+      {/* 6. Land-Share Model - Equity & Ownership */}
+      {/*  <LandShareStructure
         title="Equity & Ownership."
-        subtitle=""
+        subtitle="72 exclusive undivided land shares across 12 Katha with transparent construction cost sharing and direct deed registration."
         totalLandArea="12 Katha"
         totalSharesCount="72 Exclusive Shares"
         registrationStatus="Clear Land Deed Titles"
         tiers={landShareTiers}
         bgTheme="about-ivory"
         accentVariant="green"
-      />
+      />*/}
 
-      {/* 4. Location & Map - Strategic Coordinates */}
-      <RealEstateLocationMap
-        title="Strategic Coordinates."
-        subtitle=""
-        projectName="Sampan Metro Square"
-        address="Ashulia Model Town (Amin Mohammad Group), Block–A, Road–11, 12, Plot–A (33, 34, 35, 36), Ashulia, Dhaka"
-        gpsCoordinates="23.8704° N, 90.3148° E"
-        embedMapUrl="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3648.5407189150123!2d90.31223757402395!3d23.870437478588713!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c3000c8cf04b%3A0x2edcd08f02adb65c!2sSampan%20Metro%20Square!5e0!3m2!1sen!2sbd!4v1788852483456!5m2!1sen!2sbd"
-        googleMapsUrl="https://maps.app.goo.gl/3JKeytsHT6AzjtCt5"
-        landmarks={landmarks}
-        bgTheme="divisions-green"
-      />
+      {/* 7. Frequently Asked Questions */}
+      <SampanMetroSquareFAQ />
 
-      {/* 5. Project Location Benefits - Connected Urban Living */}
-      <section className="py-24 relative overflow-hidden bg-[#F5F5F2] text-neutral-950 border-b border-neutral-300/60">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_8%_4%,rgba(0,161,116,0.09),transparent_26%),radial-gradient(circle_at_94%_92%,rgba(239,99,107,0.07),transparent_23%)]"
-        />
+      {/* 8. Download Brochure */}
+      <SampanMetroSquareBrochure />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-            <div>
-              <div className="inline-flex items-center gap-2 border border-[#ca8a04]/40 bg-[#ca8a04]/10 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#ca8a04] mb-4">
-                <FaCompass className="text-xs" />
-                <span>Regional Connectivity</span>
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-light tracking-tight text-neutral-950">
-                Connected Urban Living.
-              </h2>
-            </div>
-            <p className="max-w-xl text-sm sm:text-base leading-relaxed text-neutral-700 font-normal">
-              Experience a premium lifestyle situated right in the education and transit hub of Dhaka.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {locationBenefits.map((benefit, idx) => {
-              const IconComponent = benefit.icon;
-              return (
-                <div
-                  key={idx}
-                  className="border border-neutral-300/80 bg-white overflow-hidden relative flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 group"
-                >
-                  <div className="relative h-48 w-full overflow-hidden bg-neutral-100">
-                    <img
-                      src={benefit.image}
-                      alt={benefit.title}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none" />
-
-                    <div className="absolute top-3 left-3">
-                      <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-wider text-[#ca8a04] bg-neutral-950/85 backdrop-blur-sm px-2.5 py-1 border border-[#ca8a04]/30 shadow-sm">
-                        {benefit.metric}
-                      </span>
-                    </div>
-
-                    <div className="absolute bottom-3 right-3 h-10 w-10 bg-white/95 backdrop-blur-sm border border-neutral-200 flex items-center justify-center text-[#ca8a04] text-lg shadow-sm group-hover:bg-[#ca8a04] group-hover:text-neutral-950 transition-colors">
-                      <IconComponent />
-                    </div>
-                  </div>
-
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
-                    <div className="space-y-2">
-                      <h3 className="text-lg font-bold text-neutral-950 leading-snug group-hover:text-[#ca8a04] transition-colors">
-                        {benefit.title}
-                      </h3>
-                      <p className="text-xs text-neutral-600 leading-relaxed font-normal">
-                        {benefit.description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Surrounding Universities Enclave - Highlighting 7 Premier Institutions */}
-      {/* <SurroundingUniversitiesModule
-        title="Surrounded by Dhaka's Premier Universities."
-        subtitle="Ashulia Model Town is the intellectual and higher-education capital of metropolitan Dhaka. Positioned directly amidst 7 prestigious universities, Sampan Metro Square guarantees continuous year-round rental occupancy and enduring capital appreciation."
-        bgTheme="divisions-green"
-      /> */}
-
-      {/* 6. Project Benefits - Elevated Amenities */}
-      <section className="py-24 relative overflow-hidden bg-[#F5F5F2] text-neutral-950 border-b border-neutral-300/60">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_8%_4%,rgba(0,161,116,0.09),transparent_26%),radial-gradient(circle_at_94%_92%,rgba(239,99,107,0.07),transparent_23%)]"
-        />
-
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-            <div>
-              <div className="inline-flex items-center gap-2 border border-[#ca8a04]/40 bg-[#ca8a04]/10 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#ca8a04] mb-4">
-                <FaBuilding className="text-xs" />
-                <span>Curated Lifestyle</span>
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-light tracking-tight text-current">
-                Elevated Amenities.
-              </h2>
-            </div>
-            <p className="max-w-xl text-sm sm:text-base leading-relaxed opacity-80 font-normal">
-              Every detail is curated to enhance your daily experience.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {elevatedAmenities.map((amenity, idx) => {
-              const IconComp = amenity.icon;
-              const hasMultipleImages = amenity.images.length > 1;
-
-              return (
-                <div
-                  key={idx}
-                  className="border border-neutral-300/80 bg-white overflow-hidden relative flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 group"
-                >
-                  {hasMultipleImages ? (
-                    <div className="relative h-48 w-full overflow-hidden bg-neutral-100 flex">
-                      {amenity.images.map((img, i) => (
-                        <div
-                          key={i}
-                          className={`relative h-full flex-1 transition-all duration-500 ease-out hover:flex-[2.2] group/photo overflow-hidden ${i === 0 ? "border-r border-white/30" : ""
-                            }`}
-                        >
-                          <img
-                            src={img.src}
-                            alt={img.label || amenity.title}
-                            sizes="(max-width: 768px) 50vw, 25vw"
-                            className="w-full h-full object-cover group-hover/photo:scale-110 transition-transform duration-500 ease-out"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent pointer-events-none" />
-
-                          {/* Mini label for each photo */}
-                          <div className="absolute bottom-2.5 left-2.5 z-10 pointer-events-none">
-                            <span className="inline-block text-[9px] font-mono font-bold uppercase tracking-wider text-white/90 bg-black/60 backdrop-blur-sm px-2 py-0.5 border border-white/20">
-                              {img.label}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-
-                      {/* Tag badge for whole card */}
-                      <div className="absolute top-3 left-3 z-10 pointer-events-none">
-                        <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-wider text-[#ca8a04] bg-neutral-950/85 backdrop-blur-sm px-2.5 py-1 border border-[#ca8a04]/30 shadow-sm">
-                          {amenity.tag}
-                        </span>
-                      </div>
-
-                      {/* Icon */}
-                      <div className="absolute bottom-3 right-3 z-20 h-10 w-10 bg-white/95 backdrop-blur-sm border border-neutral-200 flex items-center justify-center text-[#ca8a04] text-lg shadow-sm group-hover:bg-[#ca8a04] group-hover:text-neutral-950 transition-colors pointer-events-none">
-                        <IconComp />
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="relative h-48 w-full overflow-hidden bg-neutral-100">
-                      <img
-                        src={amenity.images[0].src}
-                        alt={amenity.title}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none" />
-
-                      <div className="absolute top-3 left-3 z-10">
-                        <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-wider text-[#ca8a04] bg-neutral-950/85 backdrop-blur-sm px-2.5 py-1 border border-[#ca8a04]/30 shadow-sm">
-                          {amenity.tag}
-                        </span>
-                      </div>
-
-                      <div className="absolute bottom-3 right-3 z-10 h-10 w-10 bg-white/95 backdrop-blur-sm border border-neutral-200 flex items-center justify-center text-[#ca8a04] text-lg shadow-sm group-hover:bg-[#ca8a04] group-hover:text-neutral-950 transition-colors">
-                        <IconComp />
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
-                    <div className="space-y-2">
-                      <h3 className="text-lg font-bold text-neutral-950 leading-snug group-hover:text-[#ca8a04] transition-colors">
-                        {amenity.title}
-                      </h3>
-                      <p className="text-xs text-neutral-600 leading-relaxed font-normal">
-                        {amenity.description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Floor Plans Viewer */}
-      {/* <FloorPlansViewer
-        title="Floor Plans & Architectural Blueprints"
-        subtitle="Inspect structural blueprints and floor plan arrangements for the B+G 12-floor residential tower."
-        plans={floorPlans}
-        bgTheme="about-ivory"
-      /> */}
-
-      {/* Legal Credentials */}
-      {/* <LegalCredentialsModule
-        title="Legal & Regulatory Clearances"
-        subtitle="100% clear land title deed mutation and municipality approvals."
-        credentials={legalCredentials}
-        bgTheme="divisions-green"
-      /> */}
-
-      {/* 3D Walkthrough Gallery */}
-      {/* <WalkthroughRenderGallery
-        title="3D Render Gallery"
-        subtitle="Photorealistic architectural renders of Sampan Metro Square tower."
-        items={renders}
-        bgTheme="about-ivory"
-      /> */}
-
-      {/* 7. Enquiry Form - Private Consultation */}
-      <RealEstateEnquiryForm
-        title="Book a visit."
-        subtitle="Connect with our property advisors to secure your share and discuss equity models."
-        projectName="Sampan Metro Square"
-        submitButtonText="Request Details"
-        bgTheme="divisions-green"
-      />
-
-      {/* 8. Downloadable Brochure - The Prospectus */}
-      <DownloadableBrochureCTA
-        projectName="Sampan Metro Square"
-        badge="Downloadable Documentation"
-        title="The Prospectus."
-        subtitle="Gain immediate access to the master architectural plan, floor layouts."
-        ctaText="Download PDF Brochure"
-        bgTheme="about-ivory"
-      />
-
-      {/* 9. Site Visit Booking - Experience the Site */}
-      <SiteVisitBookingForm
-        title="Experience the Site."
-        subtitle="Book a VIP site visit to Ashulia. Schedule a guided tour with our senior property consultants. Complimentary AC transport pickup available from Dhaka City."
-        projectName="Sampan Metro Square"
-        submitButtonText="Schedule Site visit"
-        bgTheme="divisions-green"
-      />
+      {/* 9. Book a Site Visit - Experience the Site */}
+      <SampanMetroSquareSiteVisit />
     </main>
   );
 }

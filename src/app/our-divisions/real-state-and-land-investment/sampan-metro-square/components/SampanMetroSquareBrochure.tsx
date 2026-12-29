@@ -1,11 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { FaFileAlt, FaPhoneAlt } from "react-icons/fa";
 import { FiDownload } from "react-icons/fi";
-
-const BROCHURE_PDF_URL = "/pdfs/Sampan_Metro_Square_Brochure.pdf";
+import SampanMetroSquareBrochureModal from "./SampanMetroSquareBrochureModal";
 
 export default function SampanMetroSquareBrochure() {
+  const [isBrochureOpen, setIsBrochureOpen] = useState(false);
+
   return (
     <section
       id="brochure"
@@ -29,16 +31,14 @@ export default function SampanMetroSquareBrochure() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
-          <a
-            href={BROCHURE_PDF_URL}
-            download="Sampan_Metro_Square_Brochure.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => setIsBrochureOpen(true)}
             className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#A5D8BA] hover:bg-[#bfe6cf] text-[#0C281E] px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer"
           >
             <FiDownload className="text-base" aria-hidden="true" />
             <span>Download Project Brochure</span>
-          </a>
+          </button>
 
           <a
             href="tel:+8801906896327"
@@ -49,6 +49,11 @@ export default function SampanMetroSquareBrochure() {
           </a>
         </div>
       </div>
+
+      <SampanMetroSquareBrochureModal
+        isOpen={isBrochureOpen}
+        onClose={() => setIsBrochureOpen(false)}
+      />
     </section>
   );
 }

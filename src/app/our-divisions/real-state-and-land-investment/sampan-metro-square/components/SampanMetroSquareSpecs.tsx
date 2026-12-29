@@ -1,10 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { FiDownload } from "react-icons/fi";
+import SampanMetroSquareBrochureModal from "./SampanMetroSquareBrochureModal";
 
-const BROCHURE_PDF_URL = "/pdfs/Sampan_Metro_Square_Brochure.pdf";
 const AERIAL_IMAGE =
-  "/images/our-divisions/sampan-metro-square/sampanmetrosquare.jpeg";
+  "/images/our-divisions/sampan-metro-square/Sampan_Metro_Square_Birds_Eye.webp";
 
 const keyFigures = [
   { label: "Land area", value: "12 Katha" },
@@ -23,6 +24,8 @@ const projectSpecs = [
 ];
 
 export default function SampanMetroSquareSpecs() {
+  const [isBrochureOpen, setIsBrochureOpen] = useState(false);
+
   return (
     <section
       id="blueprint"
@@ -49,7 +52,7 @@ export default function SampanMetroSquareSpecs() {
             </figcaption>
           </figure>
 
-          {/* Right: 4 Key Figures + Specifications + Brochure Button */}
+          {/* Right: 4 Key Figures + Specifications + Brochure Modal Trigger */}
           <div className="lg:col-span-6 flex flex-col">
             <dl className="grid grid-cols-2 gap-x-8 gap-y-7">
               {keyFigures.map((item) => (
@@ -72,20 +75,23 @@ export default function SampanMetroSquareSpecs() {
             </dl>
 
             <div className="mt-7">
-              <a
-                href={BROCHURE_PDF_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                download="Sampan_Metro_Square_Brochure.pdf"
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#006344] hover:bg-[#004D34] h-[52px] px-7 text-[15px] font-semibold text-white transition-colors"
+              <button
+                type="button"
+                onClick={() => setIsBrochureOpen(true)}
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#006344] hover:bg-[#004D34] h-[52px] px-7 text-[15px] font-semibold text-white transition-colors cursor-pointer"
               >
                 <span>Download Brochure</span>
                 <FiDownload className="text-base" aria-hidden="true" />
-              </a>
+              </button>
             </div>
           </div>
         </div>
       </div>
+
+      <SampanMetroSquareBrochureModal
+        isOpen={isBrochureOpen}
+        onClose={() => setIsBrochureOpen(false)}
+      />
     </section>
   );
 }

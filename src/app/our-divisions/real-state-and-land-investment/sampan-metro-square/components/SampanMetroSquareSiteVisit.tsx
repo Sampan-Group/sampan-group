@@ -71,10 +71,10 @@ export default function SampanMetroSquareSiteVisit() {
                   enquiryType="site-visit"
                   onSuccess={() => setSubmitted(true)}
                   details={{ projectName: "Sampan Metro Square" }}
-                  className="space-y-4 text-xs font-mono"
+                  className="space-y-4 font-sans"
                 >
-                  <div className="border-b border-[#E2E8E3] pb-3">
-                    <h3 className="text-base font-bold text-[#103D32] font-sans">
+                  <div className="border-b border-[#E2E8E3] pb-3.5">
+                    <h3 className="text-[21px] font-semibold text-[#103D32]">
                       Site Visit &amp; Residential Enquiry
                     </h3>
                   </div>
@@ -82,9 +82,9 @@ export default function SampanMetroSquareSiteVisit() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="ms-visit-name"
-                      className="text-[#103D32] font-bold uppercase tracking-wider text-[11px]"
+                      className="block text-sm font-medium text-[#103D32]"
                     >
-                      Full Name *
+                      Full name *
                     </label>
                     <input
                       id="ms-visit-name"
@@ -92,7 +92,7 @@ export default function SampanMetroSquareSiteVisit() {
                       type="text"
                       required
                       placeholder="Your full name"
-                      className="w-full rounded-xl bg-white border border-[#C6D4C9] focus:border-[#006341] px-4 py-3 text-sm font-sans text-[#103D32] outline-none transition-colors"
+                      className="w-full rounded-xl bg-white border border-[#C6D4C9] focus:border-[#006341] px-4 py-3 text-sm text-[#103D32] placeholder:text-[#5C6862]/85 outline-none transition-colors"
                     />
                   </div>
 
@@ -100,9 +100,9 @@ export default function SampanMetroSquareSiteVisit() {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="ms-visit-phone"
-                        className="text-[#103D32] font-bold uppercase tracking-wider text-[11px]"
+                        className="block text-sm font-medium text-[#103D32]"
                       >
-                        Phone Number *
+                        Phone number *
                       </label>
                       <input
                         id="ms-visit-phone"
@@ -110,23 +110,23 @@ export default function SampanMetroSquareSiteVisit() {
                         type="tel"
                         required
                         placeholder="+880 1XXX-XXXXXX"
-                        className="w-full rounded-xl bg-white border border-[#C6D4C9] focus:border-[#006341] px-4 py-3 text-sm font-sans text-[#103D32] outline-none transition-colors"
+                        className="w-full rounded-xl bg-white border border-[#C6D4C9] focus:border-[#006341] px-4 py-3 text-sm text-[#103D32] placeholder:text-[#5C6862]/85 outline-none transition-colors"
                       />
                     </div>
 
                     <div className="space-y-1.5">
                       <label
                         htmlFor="ms-visit-date"
-                        className="text-[#103D32] font-bold uppercase tracking-wider text-[11px]"
+                        className="block text-sm font-medium text-[#103D32]"
                       >
-                        Preferred Visit Date *
+                        Preferred visit date *
                       </label>
                       <input
                         id="ms-visit-date"
                         name="visitDate"
                         type="date"
                         required
-                        className="w-full rounded-xl bg-white border border-[#C6D4C9] focus:border-[#006341] px-4 py-3 text-sm font-sans text-[#103D32] [color-scheme:light] outline-none transition-colors"
+                        className="w-full rounded-xl bg-white border border-[#C6D4C9] focus:border-[#006341] px-4 py-3 text-sm text-[#103D32] [color-scheme:light] outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -134,15 +134,15 @@ export default function SampanMetroSquareSiteVisit() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="ms-visit-interest"
-                      className="text-[#103D32] font-bold uppercase tracking-wider text-[11px]"
+                      className="block text-sm font-medium text-[#103D32]"
                     >
-                      Interested In
+                      Interested in
                     </label>
                     <select
                       id="ms-visit-interest"
                       name="interestedIn"
                       defaultValue="Site Visit"
-                      className="w-full rounded-xl bg-white border border-[#C6D4C9] focus:border-[#006341] px-4 py-3 text-sm font-sans text-[#103D32] outline-none transition-colors"
+                      className="w-full rounded-xl bg-white border border-[#C6D4C9] focus:border-[#006341] px-4 py-3 text-sm text-[#103D32] outline-none transition-colors"
                     >
                       <option value="Site Visit">Site Visit</option>
                       <option value="Residential Apartment (1,300 sq. ft.)">
@@ -155,7 +155,7 @@ export default function SampanMetroSquareSiteVisit() {
                     </select>
                   </div>
 
-                  <label className="flex items-center gap-2.5 pt-1 cursor-pointer select-none font-sans">
+                  <label className="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       name="transportPickup"
@@ -170,24 +170,24 @@ export default function SampanMetroSquareSiteVisit() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="ms-visit-notes"
-                      className="text-[#103D32] font-bold uppercase tracking-wider text-[11px]"
+                      className="block text-sm font-medium text-[#103D32]"
                     >
-                      Additional Information
+                      Additional information
                     </label>
                     <textarea
                       id="ms-visit-notes"
                       name="notes"
                       rows={3}
                       placeholder="Any questions regarding unit layout, land share, or visit timing"
-                      className="w-full rounded-xl bg-white border border-[#C6D4C9] focus:border-[#006341] px-4 py-3 text-sm font-sans text-[#103D32] outline-none transition-colors resize-none"
+                      className="w-full rounded-xl bg-white border border-[#C6D4C9] focus:border-[#006341] px-4 py-3 text-sm text-[#103D32] placeholder:text-[#5C6862]/85 outline-none transition-colors resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-[#006341] hover:bg-[#004D33] text-white font-mono text-xs font-bold uppercase tracking-[0.2em] py-4 transition-colors shadow-sm cursor-pointer"
+                    className="w-full rounded-xl bg-[#006341] hover:bg-[#004D33] text-white text-sm font-semibold tracking-[0.04em] py-4 transition-colors shadow-sm cursor-pointer"
                   >
-                    SUBMIT ENQUIRY
+                    Submit Enquiry
                   </button>
                 </EnquiryForm>
               )}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { FiArrowRight, FiArrowUpRight, FiPause, FiPlay } from "react-icons/fi";
+import SampanMetroSquareBrochureModal from "./SampanMetroSquareBrochureModal";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(useGSAP);
@@ -66,6 +67,7 @@ export default function SampanMetroSquareHero() {
 
   const [isPaused, setIsPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [isBrochureOpen, setIsBrochureOpen] = useState(false);
 
   useEffect(() => {
     const reduced =
@@ -476,7 +478,7 @@ export default function SampanMetroSquareHero() {
 
             <button
               type="button"
-              onClick={() => scrollTo("brochure")}
+              onClick={() => setIsBrochureOpen(true)}
               className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/30 bg-[#061C14]/60 hover:bg-white/10 hover:border-white/60 text-white text-sm font-semibold px-7 py-4 backdrop-blur-md transition-colors cursor-pointer"
             >
               <span>Download Brochure</span>
@@ -518,6 +520,11 @@ export default function SampanMetroSquareHero() {
           Architectural Visualisation
         </p>
       </div>
+
+      <SampanMetroSquareBrochureModal
+        isOpen={isBrochureOpen}
+        onClose={() => setIsBrochureOpen(false)}
+      />
     </section>
   );
 }

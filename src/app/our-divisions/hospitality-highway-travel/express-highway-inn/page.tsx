@@ -22,6 +22,8 @@ import {
   FaFacebookF,
 } from "react-icons/fa";
 import { FiArrowRight } from "react-icons/fi";
+import ExpressHighwayInnHero from "./components/ExpressHighwayInnHero";
+import ExpressHighwayInnSpecs from "./components/ExpressHighwayInnSpecs";
 
 // --- Asset Placeholders & Real Assets ---
 const heroBackground = "/images/projects/express-highway-inn.jpg";
@@ -298,185 +300,13 @@ export default function ExpressHighwayInnPage() {
   };
 
   return (
-    <main className="bg-[#F5F5F2] text-neutral-900 antialiased scroll-smooth selection:bg-[#58b9eb]/30 selection:text-neutral-900 overflow-x-hidden w-full">
+    <main className="bg-[#F7F6F2] text-[#10212C] antialiased scroll-smooth selection:bg-[#007CBA]/25 selection:text-[#10212C] overflow-x-clip w-full">
 
-      {/* ================= 1. OVERVIEW (HERO WITH BACKGROUND IMAGE & DARK CONTRAST) ================= */}
-      <section data-no-reveal className="relative min-h-0 sm:min-h-screen flex flex-col justify-start sm:justify-center overflow-hidden bg-neutral-950 text-white pt-24 pb-12 sm:pt-28 sm:pb-20 border-b border-white/10">
-        {/* Real Background Image with cinematic dark gradient overlay */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={heroBackground}
-            alt="Express Highway Inn"
-            sizes="100vw"
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Dual-layer dark gradient for text readability and navbar contrast */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/88 via-black/72 to-black/45" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/25 to-black/70" />
-        </div>
+      {/* ================= 1. HERO (CINEMATIC DAY-TO-NIGHT SEQUENCE) ================= */}
+      <ExpressHighwayInnHero />
 
-        {/* Ambient Cyan Glow */}
-        <div className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-none bg-[#58b9eb]/15 blur-[140px] z-0" />
-        <div className="pointer-events-none absolute right-10 bottom-10 h-80 w-80 rounded-none bg-[#58b9eb]/10 blur-[120px] z-0" />
-
-        {/* Hero Content Container */}
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16 pt-0 sm:pt-2 pb-8 lg:pb-12">
-          {/* Main Headline & Content */}
-          <div className="max-w-4xl space-y-5 sm:space-y-6">
-
-            {/* Eyebrow Square Badge */}
-            {/* <div className="inline-flex items-center gap-3 border border-[#58b9eb]/50 bg-[#58b9eb]/15 backdrop-blur-md px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-[#58b9eb]">
-              <span className="h-2 w-2 rounded-none bg-[#58b9eb]" />
-              <span>Express Highway Inn • Luxury Commercial Zone</span>
-            </div> */}
-
-            {/* Headline */}
-            <h1 className="text-[clamp(2.4rem,4.8vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.03em] text-white">
-              Express <br />
-              <span className="text-[#58b9eb] block mt-1">
-                Highway Inn
-              </span>
-            </h1>
-
-            {/* Subheadline */}
-            <p className="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-md font-light tracking-wide border-l-2 border-[#58b9eb]/80 pl-4">
-              Premium suites, 24/7 dining, and tailored services for highway travelers.
-            </p>
-
-            {/* Square Action Buttons */}
-            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4">
-              <Link
-                href="#masterplan"
-                className="w-full sm:w-auto inline-flex items-center justify-center rounded-none border border-white/25 bg-white/5 hover:border-white hover:bg-white hover:text-black px-7 py-3.5 sm:px-8 sm:py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-white transition-all duration-300 backdrop-blur-sm text-center"
-              >
-                View Masterplan
-              </Link>
-
-              <Link
-                href="#facilities-gallery"
-                className="w-full sm:w-auto inline-flex items-center justify-center rounded-none border border-[#58b9eb]/40 bg-[#58b9eb]/10 hover:bg-[#58b9eb]/20 px-7 py-3.5 sm:px-8 sm:py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#58b9eb] transition-all duration-300 backdrop-blur-sm text-center"
-              >
-                Explore Facilities
-              </Link>
-              <a
-                href="https://www.facebook.com/expresshighwayinn/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-none bg-[#58b9eb] hover:bg-[#3aa6df] px-7 py-3.5 sm:px-8 sm:py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-950 transition-all duration-300 shadow-lg shadow-[#58b9eb]/20 text-center"
-              >
-                <FaFacebookF className="text-sm" />
-                <span>Facebook</span>
-                <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
-            </div>
-
-            {/* Quick Metrics (Square Cards) */}
-            <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-              <div className="border-l-2 border-[#58b9eb] pl-4 min-w-0">
-                <p className="text-xl sm:text-2xl font-bold text-white">60 Katha</p>
-                <p className="text-white/50 mt-0.5 font-mono text-[10px] uppercase tracking-wider">Total Land Area</p>
-              </div>
-              <div className="border-l-2 border-[#58b9eb] pl-4 min-w-0">
-                <p className="text-xl sm:text-2xl font-bold text-[#58b9eb]">100+ rooms.</p>
-                <p className="text-white/50 mt-0.5 font-mono text-[10px] uppercase tracking-wider">Rooms &amp; Suites</p>
-              </div>
-              <div className="border-l-2 border-[#58b9eb] pl-4 min-w-0">
-                <p className="text-xl sm:text-2xl font-bold text-white">200+ Bays</p>
-                <p className="text-white/50 mt-0.5 font-mono text-[10px] uppercase tracking-wider">EV &amp; Parking.</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ================= 2. MASTERPLAN OVERVIEW ================= */}
-      <section
-        id="masterplan"
-        className="relative bg-[#F5F5F2] px-6 py-24 sm:px-10 lg:px-16 lg:py-32 border-b border-neutral-200"
-      >
-        <div className="mx-auto max-w-[1440px]">
-
-          <div className="mb-6 flex items-center gap-4">
-            <span className="h-px w-10 bg-[#58b9eb]" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.4em] text-neutral-600">
-              Masterplan Overview
-            </span>
-          </div>
-
-          <h2 className="mb-12 text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-neutral-950">
-            Vision for excellence.
-            <br />
-            <span className="text-neutral-400">Built for seamless transit.</span>
-          </h2>
-
-          {/* Masterplan Image - Full View Display */}
-          <div
-            onClick={() => setSelectedImage(masterplanImage)}
-            className="group relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] overflow-hidden rounded-none bg-white shadow-xl border border-neutral-200 cursor-pointer"
-          >
-            <img
-              src={masterplanImage}
-              alt="Express Highway Inn Masterplan"
-              sizes="(max-width: 1440px) 100vw, 1440px"
-              className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
-            />
-            <div className="absolute top-0 left-0 h-[4px] w-0 bg-[#58b9eb] transition-all duration-700 group-hover:w-full z-10" />
-            <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 z-10 bg-white/95 backdrop-blur-md px-4 py-2 rounded-none border border-neutral-200 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-neutral-900 shadow-sm flex items-center gap-2">
-              <span className="h-2 w-2 bg-[#58b9eb]" />
-              <span>Official Masterplan Blueprint</span>
-            </div>
-            <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-10 bg-black/75 hover:bg-black/90 backdrop-blur-md px-3.5 py-2 rounded-none text-white font-mono text-[10px] uppercase tracking-widest flex items-center gap-2 transition-colors shadow-sm">
-              <FaExpand className="text-xs text-[#58b9eb]" />
-              <span>Click to Expand</span>
-            </div>
-          </div>
-
-          {/* Masterplan Spec Cards (3 Columns across the view) */}
-          {/*  <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-
-            <div className="group relative rounded-none border border-neutral-200 bg-white p-6 shadow-sm transition-all duration-300 hover:border-[#58b9eb] hover:-translate-y-1">
-              <div className="absolute top-0 left-0 h-[3px] w-0 bg-[#58b9eb] transition-all duration-500 group-hover:w-full" />
-              <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#3298cb]">
-                Total Area
-              </h3>
-              <p className="mt-1 text-3xl font-bold text-neutral-950">
-                5.2 Acres
-              </p>
-              <p className="mt-1 text-xs text-neutral-500">
-                Comprehensive high-capacity highway hospitality complex with buffer zones
-              </p>
-            </div>
-
-            <div className="group relative rounded-none border border-neutral-200 bg-white p-6 shadow-sm transition-all duration-300 hover:border-[#58b9eb] hover:-translate-y-1">
-              <div className="absolute top-0 left-0 h-[3px] w-0 bg-[#58b9eb] transition-all duration-500 group-hover:w-full" />
-              <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#3298cb]">
-                Total Built-up Area
-              </h3>
-              <p className="mt-1 text-3xl font-bold text-neutral-950">
-                85,000 sq. ft.
-              </p>
-              <p className="mt-1 text-xs text-neutral-500">
-                Multi-level state-of-the-art hospitality and wellness facilities
-              </p>
-            </div>
-
-            <div className="group relative rounded-none border border-neutral-200 bg-white p-6 shadow-sm transition-all duration-300 hover:border-[#58b9eb] hover:-translate-y-1">
-              <div className="absolute top-0 left-0 h-[3px] w-0 bg-[#58b9eb] transition-all duration-500 group-hover:w-full" />
-              <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#3298cb]">
-                Parking &amp; EV Capacity
-              </h3>
-              <p className="mt-1 text-3xl font-bold text-neutral-950">
-                200+ Vehicles
-              </p>
-              <p className="mt-1 text-xs text-neutral-500">
-                Including high-speed DC charging stations, car detailing, and bus bays
-              </p>
-            </div>
-
-          </div>*/}
-        </div>
-      </section>
+      {/* ================= 2. PROJECT SPECIFICATIONS ================= */}
+      <ExpressHighwayInnSpecs />
 
       {/* ================= 3. FACILITIES GALLERY SHOWCASE (SQUARE & SLEEK) ================= */}
       <section
@@ -488,14 +318,14 @@ export default function ExpressHighwayInnPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <div className="flex items-center gap-4 mb-4">
-                <span className="h-px w-10 bg-[#58b9eb]"></span>
+                <span className="h-px w-10 bg-[#007CBA]"></span>
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.4em] text-neutral-600">
                   World-Class Facilities
                 </span>
               </div>
               <h2 className="text-[clamp(2.2rem,4.5vw,4rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-neutral-950">
                 Curated amenities. <br />
-                <span className="text-[#3298cb]">Gallery showcase.</span>
+                <span className="text-[#007CBA]">Gallery showcase.</span>
               </h2>
             </div>
             <p className="max-w-md text-sm text-neutral-500 leading-relaxed">
@@ -510,8 +340,8 @@ export default function ExpressHighwayInnPage() {
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 className={`px-5 py-2.5 rounded-none font-mono text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 cursor-pointer ${activeCategory === cat
-                  ? "bg-neutral-950 text-white shadow-sm"
-                  : "bg-neutral-100 text-neutral-700 hover:bg-[#58b9eb] hover:text-white border border-neutral-200"
+                  ? "bg-[#10212C] text-white shadow-sm"
+                  : "bg-neutral-100 text-neutral-700 hover:bg-[#007CBA] hover:text-white border border-neutral-200"
                   }`}
               >
                 {cat}
@@ -524,10 +354,10 @@ export default function ExpressHighwayInnPage() {
             {filteredFacilities.map((facility, i) => (
               <article
                 key={facility.id}
-                className="group relative flex flex-col rounded-none overflow-hidden bg-[#F5F5F2] border border-neutral-200 hover:border-[#58b9eb] transition-all duration-500 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] hover:-translate-y-1"
+                className="group relative flex flex-col rounded-none overflow-hidden bg-[#F7F6F2] border border-neutral-200 hover:border-[#007CBA] transition-all duration-500 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] hover:-translate-y-1"
               >
                 {/* Top Cyan Line Hover */}
-                <div className="absolute top-0 left-0 h-[3px] w-0 bg-[#58b9eb] transition-all duration-700 group-hover:w-full z-10" />
+                <div className="absolute top-0 left-0 h-[3px] w-0 bg-[#007CBA] transition-all duration-700 group-hover:w-full z-10" />
 
                 {/* Gallery Image */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-neutral-200">
@@ -548,7 +378,7 @@ export default function ExpressHighwayInnPage() {
                   <button
                     onClick={() => setSelectedImage(facility.image)}
                     aria-label="Expand image"
-                    className="absolute top-3.5 right-3.5 w-8 h-8 rounded-none bg-white text-neutral-900 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#58b9eb] hover:text-white cursor-pointer shadow-sm"
+                    className="absolute top-3.5 right-3.5 w-8 h-8 rounded-none bg-white text-neutral-900 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#007CBA] hover:text-white cursor-pointer shadow-sm"
                   >
                     <FaExpand className="text-xs" />
                   </button>
@@ -557,10 +387,10 @@ export default function ExpressHighwayInnPage() {
                 {/* Card Content */}
                 <div className="flex flex-1 flex-col p-6 bg-white">
                   <div className="flex items-center gap-3 mb-2">
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#3298cb]">{facility.category}</span>
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#007CBA]">{facility.category}</span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-neutral-950 group-hover:text-[#3298cb] transition-colors leading-snug">
+                  <h3 className="text-lg font-bold text-neutral-950 group-hover:text-[#007CBA] transition-colors leading-snug">
                     {facility.title}
                   </h3>
 
@@ -578,12 +408,12 @@ export default function ExpressHighwayInnPage() {
       {/* ================= 4. LOCATION + MAP ================= */}
       <section
         id="location"
-        className="bg-[#F5F5F2] px-6 py-24 sm:px-10 lg:px-16 lg:py-32 border-b border-neutral-200"
+        className="bg-[#F7F6F2] px-6 py-24 sm:px-10 lg:px-16 lg:py-32 border-b border-neutral-200"
       >
         <div className="mx-auto max-w-[1440px]">
 
           <div className="mb-6 flex items-center gap-4">
-            <span className="h-px w-10 bg-[#58b9eb]" />
+            <span className="h-px w-10 bg-[#007CBA]" />
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.4em] text-neutral-600">
               Location &amp; Accessibility
             </span>
@@ -612,7 +442,7 @@ export default function ExpressHighwayInnPage() {
                 </div>
 
                 <div className="rounded-none border border-neutral-200 bg-white p-6 shadow-sm">
-                  <h4 className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#3298cb] mb-4">
+                  <h4 className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#007CBA] mb-4">
                     Distance from Key Hubs
                   </h4>
                   <ul className="space-y-3 text-xs sm:text-sm text-neutral-700">
@@ -646,7 +476,7 @@ export default function ExpressHighwayInnPage() {
                   href="https://maps.app.goo.gl/V71DDe9dXmhJezs8A"
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-2 border-b-2 border-[#58b9eb] pb-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-950 transition-all duration-300 hover:text-[#3298cb]"
+                  className="group inline-flex items-center gap-2 border-b-2 border-[#007CBA] pb-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-950 transition-all duration-300 hover:text-[#007CBA]"
                 >
                   <span>Get Live Directions</span>
                   <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -673,7 +503,7 @@ export default function ExpressHighwayInnPage() {
         <div className="mx-auto max-w-[1440px]">
 
           <div className="mb-6 flex items-center gap-4">
-            <span className="h-px w-10 bg-[#58b9eb]" />
+            <span className="h-px w-10 bg-[#007CBA]" />
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.4em] text-neutral-600">
               Architectural Gallery
             </span>
@@ -701,18 +531,18 @@ export default function ExpressHighwayInnPage() {
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute top-0 left-0 h-[3px] w-0 bg-[#58b9eb] transition-all duration-700 group-hover:w-full z-10" />
+                <div className="absolute top-0 left-0 h-[3px] w-0 bg-[#007CBA] transition-all duration-700 group-hover:w-full z-10" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-5 sm:p-6">
                   <div className="flex items-end justify-between gap-3">
                     <div className="min-w-0 flex-1">
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#58b9eb] block mb-1">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#007CBA] block mb-1">
                         {item.tag}
                       </span>
                       <h4 className="text-white text-sm sm:text-base font-bold leading-snug truncate">
                         {item.title}
                       </h4>
                     </div>
-                    <span className="shrink-0 inline-flex items-center gap-1.5 rounded-none bg-white text-neutral-950 font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 font-bold shadow-md group-hover:bg-[#58b9eb] group-hover:text-neutral-950 transition-colors">
+                    <span className="shrink-0 inline-flex items-center gap-1.5 rounded-none bg-white text-neutral-950 font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 font-bold shadow-md group-hover:bg-[#007CBA] group-hover:text-neutral-950 transition-colors">
                       <FaExpand className="text-[10px]" />
                       <span>Explore</span>
                     </span>
@@ -732,7 +562,7 @@ export default function ExpressHighwayInnPage() {
       {/* <section className="bg-[#faf9f6] px-6 py-24 sm:px-10 lg:px-16 lg:py-32"> 
         <div className="mx-auto max-w-[1400px]"> 
           <div className="flex items-center gap-4 mb-6"> 
-            <span className="h-px w-12 bg-[#58b9eb]"></span> 
+            <span className="h-px w-12 bg-[#007CBA]"></span> 
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#1a1a1a]/50"> 
               06 - Development Timeline 
             </p> 
@@ -742,7 +572,7 @@ export default function ExpressHighwayInnPage() {
           </h2> 
 
           <div className="relative"> 
-            <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-[#58b9eb]/30 md:-translate-x-1/2" /> 
+            <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-[#007CBA]/30 md:-translate-x-1/2" /> 
 
             {phasedTimeline.map((phase, i) => ( 
               <div 
@@ -753,7 +583,7 @@ export default function ExpressHighwayInnPage() {
                   className={`flex-1 ${i % 2 === 0 ? "md:text-right" : "md:text-left"} pl-12 md:pl-0`} 
                 > 
                   <div className="bg-white p-8 rounded-none border border-[#1a1a1a]/5 shadow-sm hover:shadow-md transition-shadow"> 
-                    <span className="text-xs font-semibold uppercase tracking-widest text-[#58b9eb]"> 
+                    <span className="text-xs font-semibold uppercase tracking-widest text-[#007CBA]"> 
                       {phase.phase} 
                     </span> 
                     <h3 className="text-2xl font-semibold mt-2 mb-1"> 
@@ -765,7 +595,7 @@ export default function ExpressHighwayInnPage() {
                     <span 
                       className={`inline-block px-3 py-1 rounded-none text-xs font-semibold ${ 
                         phase.status === "In Progress" 
-                          ? "bg-[#58b9eb]/20 text-[#58b9eb]" 
+                          ? "bg-[#007CBA]/20 text-[#007CBA]" 
                           : "bg-[#1a1a1a]/5 text-[#1a1a1a]/60" 
                       }`} 
                     > 
@@ -777,7 +607,7 @@ export default function ExpressHighwayInnPage() {
                           key={idx} 
                           className="text-sm text-[#1a1a1a]/70 flex items-center gap-2 justify-start" 
                         > 
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#58b9eb]" /> 
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#007CBA]" /> 
                           {feature} 
                         </li> 
                       ))} 
@@ -785,7 +615,7 @@ export default function ExpressHighwayInnPage() {
                   </div> 
                 </div> 
 
-                <div className="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-[#58b9eb] border-4 border-[#faf9f6] md:-translate-x-1/2 z-10" /> 
+                <div className="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-[#007CBA] border-4 border-[#faf9f6] md:-translate-x-1/2 z-10" /> 
                 <div className="flex-1 hidden md:block" /> 
               </div> 
             ))} 
@@ -800,7 +630,7 @@ export default function ExpressHighwayInnPage() {
       > 
         <div className="mx-auto max-w-[1400px]"> 
           <div className="flex items-center gap-4 mb-6"> 
-            <span className="h-px w-12 bg-[#58b9eb]"></span> 
+            <span className="h-px w-12 bg-[#007CBA]"></span> 
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#1a1a1a]/50"> 
               07 - Membership Options 
             </p> 
@@ -818,13 +648,13 @@ export default function ExpressHighwayInnPage() {
                 key={i} 
                 className={`relative rounded-none p-8 transition-all duration-300 ${ 
                   plan.highlighted 
-                    ? "bg-[#1a1a1a] text-white shadow-2xl scale-105 lg:-translate-y-4 border-2 border-[#58b9eb]" 
+                    ? "bg-[#1a1a1a] text-white shadow-2xl scale-105 lg:-translate-y-4 border-2 border-[#007CBA]" 
                     : "bg-[#faf9f6] border border-[#1a1a1a]/5 hover:shadow-xl" 
                 }`} 
               > 
                 {plan.highlighted && ( 
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2"> 
-                    <span className="bg-[#58b9eb] text-[#1a1a1a] text-xs font-semibold uppercase tracking-wider px-4 py-1 rounded-none"> 
+                    <span className="bg-[#007CBA] text-[#1a1a1a] text-xs font-semibold uppercase tracking-wider px-4 py-1 rounded-none"> 
                       Best Value 
                     </span> 
                   </div> 
@@ -832,7 +662,7 @@ export default function ExpressHighwayInnPage() {
 
                 <div className="mb-6"> 
                   <h3 
-                    className={`text-xl font-bold mb-2 ${plan.highlighted ? "text-[#58b9eb]" : "text-[#1a1a1a]"}`} 
+                    className={`text-xl font-bold mb-2 ${plan.highlighted ? "text-[#007CBA]" : "text-[#1a1a1a]"}`} 
                   > 
                     {plan.type} 
                   </h3> 
@@ -854,7 +684,7 @@ export default function ExpressHighwayInnPage() {
                   {plan.benefits.map((benefit, idx) => ( 
                     <li key={idx} className="flex items-start gap-3"> 
                       <svg 
-                        className={`w-5 h-5 mt-0.5 flex-shrink-0 ${plan.highlighted ? "text-[#58b9eb]" : "text-[#58b9eb]"}`} 
+                        className={`w-5 h-5 mt-0.5 flex-shrink-0 ${plan.highlighted ? "text-[#007CBA]" : "text-[#007CBA]"}`} 
                         fill="none" 
                         viewBox="0 0 24 24" 
                         stroke="currentColor" 
@@ -879,8 +709,8 @@ export default function ExpressHighwayInnPage() {
                   href="#waitlist" 
                   className={`block text-center px-6 py-3 rounded-none text-sm font-semibold uppercase tracking-[0.15em] transition-all ${ 
                     plan.highlighted 
-                      ? "bg-[#58b9eb] text-[#1a1a1a] hover:bg-[#4aa8dc]" 
-                      : "bg-[#1a1a1a] text-white hover:bg-[#58b9eb] hover:text-[#1a1a1a]" 
+                      ? "bg-[#007CBA] text-[#1a1a1a] hover:bg-[#4aa8dc]" 
+                      : "bg-[#1a1a1a] text-white hover:bg-[#007CBA] hover:text-[#1a1a1a]" 
                   }`} 
                 > 
                   Get Started 
@@ -892,11 +722,11 @@ export default function ExpressHighwayInnPage() {
       </section> */}
 
       {/* ================= 8. NEARBY AT THIS LOCATION ================= */}
-      <section className="bg-[#F5F5F2] px-6 py-24 sm:px-10 lg:px-16 lg:py-32 border-b border-neutral-200">
+      <section className="bg-[#F7F6F2] px-6 py-24 sm:px-10 lg:px-16 lg:py-32 border-b border-neutral-200">
         <div className="mx-auto max-w-[1440px]">
 
           <div className="mb-6 flex items-center gap-4">
-            <span className="h-px w-10 bg-[#58b9eb]" />
+            <span className="h-px w-10 bg-[#007CBA]" />
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.4em] text-neutral-600">
               Nearby at This Location
             </span>
@@ -915,10 +745,10 @@ export default function ExpressHighwayInnPage() {
             {nearbyLocations.map((location, i) => (
               <article
                 key={i}
-                className="group flex flex-col overflow-hidden rounded-none border border-neutral-200 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-[#58b9eb] hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.08)]"
+                className="group flex flex-col overflow-hidden rounded-none border border-neutral-200 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-[#007CBA] hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.08)]"
               >
 
-                <div className="h-[3px] w-0 bg-[#58b9eb] transition-all duration-500 group-hover:w-full" />
+                <div className="h-[3px] w-0 bg-[#007CBA] transition-all duration-500 group-hover:w-full" />
 
                 <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
                   <img
@@ -933,10 +763,10 @@ export default function ExpressHighwayInnPage() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#3298cb]">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#007CBA]">
                     {location.type}
                   </span>
-                  <h3 className="mb-2 mt-1 text-xl font-bold text-neutral-950 transition-colors group-hover:text-[#3298cb]">
+                  <h3 className="mb-2 mt-1 text-xl font-bold text-neutral-950 transition-colors group-hover:text-[#007CBA]">
                     {location.name}
                   </h3>
                   <p className="text-xs text-neutral-500 leading-relaxed">
@@ -953,7 +783,7 @@ export default function ExpressHighwayInnPage() {
       {/* <section className="bg-white px-6 py-24 sm:px-10 lg:px-16 lg:py-32"> 
         <div className="mx-auto max-w-[1400px]"> 
           <div className="flex items-center gap-4 mb-6"> 
-            <span className="h-px w-12 bg-[#58b9eb]"></span> 
+            <span className="h-px w-12 bg-[#007CBA]"></span> 
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#1a1a1a]/50"> 
               09 - Interactive Masterplan 
             </p> 
@@ -965,9 +795,9 @@ export default function ExpressHighwayInnPage() {
           <div className="relative aspect-[16/9] bg-[#f5f5f5] rounded-none overflow-hidden border border-[#1a1a1a]/5"> 
             <div className="absolute inset-0 flex flex-col items-center justify-center"> 
               <div className="text-center"> 
-                <div className="w-20 h-20 mx-auto mb-6 rounded-none bg-[#58b9eb]/20 flex items-center justify-center"> 
+                <div className="w-20 h-20 mx-auto mb-6 rounded-none bg-[#007CBA]/20 flex items-center justify-center"> 
                   <svg 
-                    className="w-8 h-8 text-[#58b9eb]" 
+                    className="w-8 h-8 text-[#007CBA]" 
                     fill="none" 
                     viewBox="0 0 24 24" 
                     stroke="currentColor" 
@@ -1003,7 +833,7 @@ export default function ExpressHighwayInnPage() {
 
             <div>
               <div className="flex items-center gap-4 mb-6">
-                <span className="h-px w-10 bg-[#58b9eb]"></span>
+                <span className="h-px w-10 bg-[#007CBA]"></span>
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.4em] text-neutral-600">
                   07 / Pre-Launch Access
                 </span>
@@ -1026,7 +856,7 @@ export default function ExpressHighwayInnPage() {
                   "Invitation to exclusive grand opening gala event",
                 ].map((benefit, i) => (
                   <li key={i} className="flex items-center gap-3 text-neutral-700">
-                    <div className="w-5 h-5 rounded-none bg-[#58b9eb]/20 text-[#3298cb] flex items-center justify-center text-xs flex-shrink-0">
+                    <div className="w-5 h-5 rounded-none bg-[#007CBA]/20 text-[#007CBA] flex items-center justify-center text-xs flex-shrink-0">
                       <FaCheck className="text-[9px]" />
                     </div>
                     <span>{benefit}</span>
@@ -1036,8 +866,8 @@ export default function ExpressHighwayInnPage() {
             </div>
 
          
-            <div className="bg-[#F5F5F2] p-8 sm:p-10 rounded-none border border-neutral-200 shadow-sm relative">
-              <div className="absolute top-0 left-0 h-[3px] w-full bg-[#58b9eb]" />
+            <div className="bg-[#F7F6F2] p-8 sm:p-10 rounded-none border border-neutral-200 shadow-sm relative">
+              <div className="absolute top-0 left-0 h-[3px] w-full bg-[#007CBA]" />
 
               {!formSubmitted ? (
                 <form onSubmit={handleWaitlistSubmit} className="space-y-5 text-xs">
@@ -1049,7 +879,7 @@ export default function ExpressHighwayInnPage() {
                       type="text"
                       id="name"
                       required
-                      className="w-full px-4 py-3.5 rounded-none bg-white border border-neutral-300 text-neutral-950 placeholder-neutral-400 focus:outline-none focus:border-[#58b9eb] transition-colors"
+                      className="w-full px-4 py-3.5 rounded-none bg-white border border-neutral-300 text-neutral-950 placeholder-neutral-400 focus:outline-none focus:border-[#007CBA] transition-colors"
                       placeholder="Your full name"
                     />
                   </div>
@@ -1062,7 +892,7 @@ export default function ExpressHighwayInnPage() {
                       type="email"
                       id="email"
                       required
-                      className="w-full px-4 py-3.5 rounded-none bg-white border border-neutral-300 text-neutral-950 placeholder-neutral-400 focus:outline-none focus:border-[#58b9eb] transition-colors"
+                      className="w-full px-4 py-3.5 rounded-none bg-white border border-neutral-300 text-neutral-950 placeholder-neutral-400 focus:outline-none focus:border-[#007CBA] transition-colors"
                       placeholder="you@example.com"
                     />
                   </div>
@@ -1075,7 +905,7 @@ export default function ExpressHighwayInnPage() {
                       type="tel"
                       id="phone"
                       required
-                      className="w-full px-4 py-3.5 rounded-none bg-white border border-neutral-300 text-neutral-950 placeholder-neutral-400 focus:outline-none focus:border-[#58b9eb] transition-colors"
+                      className="w-full px-4 py-3.5 rounded-none bg-white border border-neutral-300 text-neutral-950 placeholder-neutral-400 focus:outline-none focus:border-[#007CBA] transition-colors"
                       placeholder="+880 1XXXXXXXXX"
                     />
                   </div>
@@ -1086,7 +916,7 @@ export default function ExpressHighwayInnPage() {
                     </label>
                     <select
                       id="interest"
-                      className="w-full px-4 py-3.5 rounded-none bg-white border border-neutral-300 text-neutral-950 focus:outline-none focus:border-[#58b9eb] transition-colors cursor-pointer"
+                      className="w-full px-4 py-3.5 rounded-none bg-white border border-neutral-300 text-neutral-950 focus:outline-none focus:border-[#007CBA] transition-colors cursor-pointer"
                     >
                       <option value="founding-member">Founding Membership (Lifetime)</option>
                       <option value="annual-member">Annual Membership</option>
@@ -1096,14 +926,14 @@ export default function ExpressHighwayInnPage() {
 
                   <button
                     type="submit"
-                    className="w-full bg-neutral-950 hover:bg-[#58b9eb] text-white px-8 py-4 rounded-none font-mono text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer shadow-sm"
+                    className="w-full bg-[#10212C] hover:bg-[#007CBA] text-white px-8 py-4 rounded-none font-mono text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer shadow-sm"
                   >
                     Join Waitlist Now
                   </button>
                 </form>
               ) : (
                 <div className="text-center py-10 space-y-4">
-                  <div className="w-16 h-16 rounded-none bg-[#58b9eb]/20 text-[#3298cb] text-3xl flex items-center justify-center mx-auto border border-[#58b9eb]/40">
+                  <div className="w-16 h-16 rounded-none bg-[#007CBA]/20 text-[#007CBA] text-3xl flex items-center justify-center mx-auto border border-[#007CBA]/40">
                     <FaCheck />
                   </div>
                   <h3 className="text-2xl font-bold text-neutral-950">You are on the list!</h3>
@@ -1112,7 +942,7 @@ export default function ExpressHighwayInnPage() {
                   </p>
                   <button
                     onClick={() => setFormSubmitted(false)}
-                    className="px-6 py-2.5 rounded-none bg-neutral-950 text-white font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#58b9eb]"
+                    className="px-6 py-2.5 rounded-none bg-[#10212C] text-white font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#007CBA]"
                   >
                     Submit Another
                   </button>
@@ -1130,11 +960,11 @@ export default function ExpressHighwayInnPage() {
       </section> */}
 
       {/* ================= 12. FOUNDING MEMBER PRICING ================= */}
-      {/* <section className="bg-[#58b9eb] px-6 py-24 text-neutral-950 sm:px-10 lg:px-16 lg:py-32 border-b border-neutral-200">
+      {/* <section className="bg-[#007CBA] px-6 py-24 text-neutral-950 sm:px-10 lg:px-16 lg:py-32 border-b border-neutral-200">
         <div className="mx-auto max-w-[1440px]">
 
           <div className="flex items-center gap-4 mb-6">
-            <span className="h-px w-10 bg-neutral-950"></span>
+            <span className="h-px w-10 bg-[#10212C]"></span>
             <span className="font-mono text-[11px] font-bold uppercase tracking-[0.4em] text-neutral-950">
               08 / Limited Pre-Launch Window
             </span>
@@ -1170,7 +1000,7 @@ export default function ExpressHighwayInnPage() {
                   "Access to exclusive executive member lounge",
                 ].map((benefit, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <FaCheck className="text-[#3298cb] text-xs mt-1 flex-shrink-0" />
+                    <FaCheck className="text-[#007CBA] text-xs mt-1 flex-shrink-0" />
                     <span>{benefit}</span>
                   </li>
                 ))}
@@ -1181,14 +1011,14 @@ export default function ExpressHighwayInnPage() {
                   <p className="text-xs text-neutral-500">Regular price after launch:</p>
                   <p className="text-xl font-bold line-through text-neutral-400">৳75,000</p>
                 </div>
-                <span className="bg-neutral-950 text-white font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-none">
+                <span className="bg-[#10212C] text-white font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-none">
                   Save ৳25,000 (33% off)
                 </span>
               </div>
             </div>
 
             <div className="text-center lg:text-left">
-              <div className="inline-block bg-neutral-950 text-white px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] rounded-none mb-6">
+              <div className="inline-block bg-[#10212C] text-white px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] rounded-none mb-6">
                 Only 100 spots available
               </div>
 
@@ -1199,7 +1029,7 @@ export default function ExpressHighwayInnPage() {
 
               <Link
                 href="#waitlist"
-                className="group inline-flex items-center gap-3 bg-neutral-950 hover:bg-white text-white hover:text-neutral-950 px-8 py-4 rounded-none font-mono text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-md"
+                className="group inline-flex items-center gap-3 bg-[#10212C] hover:bg-white text-white hover:text-neutral-950 px-8 py-4 rounded-none font-mono text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-md"
               >
                 <span>Reserve Your Spot</span>
                 <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -1211,7 +1041,7 @@ export default function ExpressHighwayInnPage() {
       </section> */}
 
       {/* ================= FINAL CTA ================= */}
-      {/* <section className="bg-[#F5F5F2] px-6 py-24 sm:px-10 lg:px-16 lg:py-32 text-center border-b border-neutral-200">
+      {/* <section className="bg-[#F7F6F2] px-6 py-24 sm:px-10 lg:px-16 lg:py-32 text-center border-b border-neutral-200">
         <div className="mx-auto max-w-[1440px]">
           <h2 className="text-[clamp(2.2rem,4.5vw,4rem)] font-bold leading-[0.95] tracking-[-0.03em] mb-6 text-neutral-950">
             Ready to elevate your journey?
@@ -1222,13 +1052,13 @@ export default function ExpressHighwayInnPage() {
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               href="#waitlist"
-              className="bg-neutral-950 hover:bg-[#58b9eb] text-white px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] rounded-none transition-all duration-300 shadow-sm"
+              className="bg-[#10212C] hover:bg-[#007CBA] text-white px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] rounded-none transition-all duration-300 shadow-sm"
             >
               Join Waitlist Now
             </Link>
             <Link
               href="#facilities-gallery"
-              className="border border-neutral-300 hover:border-[#58b9eb] hover:text-[#3298cb] bg-white px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-950 rounded-none transition-all duration-300"
+              className="border border-neutral-300 hover:border-[#007CBA] hover:text-[#007CBA] bg-white px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-950 rounded-none transition-all duration-300"
             >
               Explore Facilities
             </Link>
@@ -1276,22 +1106,22 @@ export default function ExpressHighwayInnPage() {
               <h4 className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-950 mb-4">Quick Links</h4>
               <ul className="space-y-2.5 text-xs">
                 <li>
-                  <Link href="#masterplan" className="hover:text-[#3298cb] transition-colors">
+                  <Link href="#masterplan" className="hover:text-[#007CBA] transition-colors">
                     Masterplan
                   </Link>
                 </li>
                 <li>
-                  <Link href="#facilities-gallery" className="hover:text-[#3298cb] transition-colors">
+                  <Link href="#facilities-gallery" className="hover:text-[#007CBA] transition-colors">
                     Facilities Gallery
                   </Link>
                 </li>
                 <li>
-                  <Link href="#waitlist" className="hover:text-[#3298cb] transition-colors">
+                  <Link href="#waitlist" className="hover:text-[#007CBA] transition-colors">
                     Join Waitlist
                   </Link>
                 </li> 
                 <li>
-                  <Link href="#location" className="hover:text-[#3298cb] transition-colors">
+                  <Link href="#location" className="hover:text-[#007CBA] transition-colors">
                     Location
                   </Link>
                 </li>
@@ -1311,10 +1141,10 @@ export default function ExpressHighwayInnPage() {
               © {new Date().getFullYear()} Express Highway Inn. A Sampan Group Venture.
             </p>
             <div className="flex gap-6">
-              <Link href="#" className="hover:text-[#3298cb] transition-colors">
+              <Link href="#" className="hover:text-[#007CBA] transition-colors">
                 Privacy Policy
               </Link>
-              <Link href="#" className="hover:text-[#3298cb] transition-colors">
+              <Link href="#" className="hover:text-[#007CBA] transition-colors">
                 Terms of Service
               </Link>
             </div>

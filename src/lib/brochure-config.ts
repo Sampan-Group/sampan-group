@@ -16,8 +16,8 @@ export const BROCHURE_REGISTRY: Record<string, BrochureEntry> = {
     filename: "Sampan_Metro_Square_Brochure.pdf",
     filePath: path.join(
       process.cwd(),
-      "private",
-      "brochures",
+      "public",
+      "pdfs",
       "Sampan_Metro_Square_Brochure.pdf"
     ),
   },

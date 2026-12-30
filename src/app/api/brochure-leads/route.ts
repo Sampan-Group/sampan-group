@@ -10,7 +10,7 @@ const EMAIL_PATTERN = /^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/;
 const PHONE_PATTERN = /^\+?[\d\s().-]{7,30}$/;
 
 const ipAttempts = new Map<string, { count: number; expires: number }>();
-const recentLeads = new Map<string, number>();
+const recentLeads = new Map<string, { leadId: string; expires: number }>();
 
 function jsonResponse(body: object, status = 200, extraHeaders?: Record<string, string>) {
   return Response.json(body, {
@@ -107,30 +107,17 @@ export async function POST(request: Request) {
         ? data.sourcePage.slice(0, 500)
         : "/";
 
-    // 6. Duplicate submission guard (same phone + brochure within 2 minutes)
-    for (const [k, exp] of recentLeads) {
-      if (exp <= now) recentLeads.delete(k);
+    // 6. Duplicate submission guard (same phone + brochure within 2 minutes after successful delivery)
+    for (const [k, entry] of recentLeads) {
+      if (entry.expires <= now) recentLeads.delete(k);
     }
     const normalizedPhone = phone.replace(/\D/g, "");
     const dedupeKey = `${brochureId}:${normalizedPhone}`;
-    const leadId = crypto.randomUUID();
+    const existingLead = recentLeads.get(dedupeKey);
+    const leadId = existingLead ? existingLead.leadId : crypto.randomUUID();
 
-    if (!recentLeads.has(dedupeKey)) {
-      recentLeads.set(dedupeKey, now + 2 * 60 * 1000);
-
-      // 7. Persist lead record
-      await persistBrochureLead({
-        leadId,
-        brochureId,
-        projectName: brochure.projectName,
-        name,
-        phone,
-        email: email || "",
-        sourcePage,
-        submittedAt: new Date(now).toISOString(),
-      });
-
-      // 8. Send notification email to info@sampangroup.com.bd
+    if (!existingLead) {
+      // 7. Send notification email to info@sampangroup.com.bd before marking lead as delivered
       await sendEnquiryEmail({
         title: `Brochure Download Lead — ${brochure.projectName}`,
         sourcePage,
@@ -142,6 +129,20 @@ export async function POST(request: Request) {
           "Email Address": email || "Not provided",
         },
       });
+
+      // 8. Persist lead record and record deduplication key only after email delivery succeeds
+      await persistBrochureLead({
+        leadId,
+        brochureId,
+        projectName: brochure.projectName,
+        name,
+        phone,
+        email: email || "",
+        sourcePage,
+        submittedAt: new Date(now).toISOString(),
+      });
+
+      recentLeads.set(dedupeKey, { leadId, expires: now + 2 * 60 * 1000 });
     }
 
     // 9. Issue signed time-limited download URL
@@ -164,14 +165,16 @@ export async function POST(request: Request) {
         503
       );
     }
-    console.error(
-      "Brochure lead error:",
-      error && typeof error === "object" && "code" in error
-        ? String(error.code)
-        : "DELIVERY_FAILED"
-    );
+    const errObj = error && typeof error === "object" ? (error as Record<string, unknown>) : {};
+    const code = "code" in errObj ? String(errObj.code) : "DELIVERY_FAILED";
+    console.error("Brochure lead error:", code);
     return jsonResponse(
-      { error: "Unable to process your request right now. Please try again." },
+      {
+        error:
+          code === "EAUTH"
+            ? "Email server authentication failed (535). Please verify SMTP_USER and SMTP_PASS."
+            : "Unable to process your request right now. Please try again.",
+      },
       502
     );
   }

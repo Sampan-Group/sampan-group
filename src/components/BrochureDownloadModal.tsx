@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { FiCheckCircle, FiDownload, FiLock, FiX } from "react-icons/fi";
+import { FiCheckCircle, FiDownload, FiLoader, FiLock, FiX } from "react-icons/fi";
 
 export type BrochureTheme = "metro-square" | "express-inn" | "trade-emporium" | "condominium";
 
@@ -340,25 +340,34 @@ export default function BrochureDownloadModal({
                 </div>
                 <div className="space-y-2">
                   <h4 className="text-2xl font-semibold text-[#103D32]">
-                    Brochure Unlocked
+                    Your Brochure Is Downloading
                   </h4>
                   <p className="text-sm leading-relaxed text-[#5C6862]">
                     Thank you, <span className="font-semibold text-[#103D32]">{name}</span>. Your
-                    download should begin automatically. You can also download the PDF directly
-                    below.
+                    PDF download has started automatically.
                   </p>
                 </div>
 
-                <a
-                  data-brochure-download
-                  href={unlockedDownload.url}
-                  download={unlockedDownload.filename}
-                  onClick={() => trackBrochureEvent("download", projectName, brochureId)}
-                  className={`inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg ${styles.accentBg} ${styles.accentHover} px-6 py-3.5 text-sm font-semibold text-white transition-colors`}
-                >
-                  <FiDownload className="text-base" aria-hidden="true" />
-                  <span>Download PDF Brochure</span>
-                </a>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-1">
+                  <button
+                    type="button"
+                    data-brochure-download
+                    onClick={onClose}
+                    className={`inline-flex w-full sm:w-auto items-center justify-center rounded-lg ${styles.accentBg} ${styles.accentHover} px-7 py-3 text-sm font-semibold text-white transition-colors cursor-pointer`}
+                  >
+                    Done
+                  </button>
+
+                  <a
+                    href={unlockedDownload.url}
+                    download={unlockedDownload.filename}
+                    onClick={() => trackBrochureEvent("download", projectName, brochureId)}
+                    className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-[#006344] hover:text-[#103D32] underline underline-offset-4 transition-colors"
+                  >
+                    <FiDownload className="text-sm" aria-hidden="true" />
+                    <span>Didn&apos;t start? Download PDF again</span>
+                  </a>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4" aria-busy={pending}>
@@ -460,7 +469,11 @@ export default function BrochureDownloadModal({
                   disabled={pending}
                   className={`mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg ${styles.accentBg} ${styles.accentHover} px-6 text-sm font-semibold text-white transition-colors disabled:opacity-60 cursor-pointer`}
                 >
-                  <FiDownload className="text-base" aria-hidden="true" />
+                  {pending ? (
+                    <FiLoader className="text-base animate-spin" aria-hidden="true" />
+                  ) : (
+                    <FiDownload className="text-base" aria-hidden="true" />
+                  )}
                   <span>{pending ? "Unlocking Brochure..." : "Unlock & Download PDF"}</span>
                 </button>
 

@@ -5,7 +5,7 @@ import { FiDownload } from "react-icons/fi";
 import SampanMetroSquareBrochureModal from "./SampanMetroSquareBrochureModal";
 
 const AERIAL_IMAGE =
-  "/images/our-divisions/sampan-metro-square/Sampan_Metro_Square_Birds_Eye.webp";
+  "/images/our-divisions/sampan-metro-square/metro-square.png";
 
 const keyFigures = [
   { label: "Land area", value: "12 Katha" },

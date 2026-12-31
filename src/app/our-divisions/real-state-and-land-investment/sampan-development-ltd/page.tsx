@@ -352,6 +352,7 @@ export default function SampanDevelopmentLtdPage() {
         subtitle="Completed landmark developments across our residential, commercial zone, and investment portfolio."
         units={successfulProjects}
         bgTheme="divisions-green"
+        revealFullImageOnHover
       />
 
       {/* 3. Upcoming & Ongoing Projects */}
@@ -362,6 +363,7 @@ export default function SampanDevelopmentLtdPage() {
         subtitle="Explore upcoming developments, transit hubs, and residential land-share projects currently under development,planning and execution."
         units={upcomingProjects}
         bgTheme="about-ivory"
+        revealFullImageOnHover
       />
 
       {/* 3. Land Share Model - AboutPreview Warm Ivory bg-[#F5F5F2] */}

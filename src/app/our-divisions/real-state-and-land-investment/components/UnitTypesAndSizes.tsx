@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { FaBed, FaBath, FaCompass, FaCheckCircle, FaBuilding } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { FaBed, FaBath, FaCompass, FaCheckCircle, FaBuilding, FaExpand, FaTimes } from "react-icons/fa";
 
 export interface UnitTypeItem {
   id: string;
@@ -27,6 +28,7 @@ export interface UnitTypesAndSizesProps {
   subtitle?: string;
   units: UnitTypeItem[];
   bgTheme?: "divisions-green" | "about-ivory" | "white";
+  revealFullImageOnHover?: boolean;
   onSelectUnit?: (unitId: string) => void;
 }
 
@@ -37,9 +39,127 @@ export default function UnitTypesAndSizes({
   subtitle = "Explore available apartment unit layouts, floor areas, dimensions, and orientation specs.",
   units,
   bgTheme = "divisions-green",
+  revealFullImageOnHover = false,
   onSelectUnit,
 }: UnitTypesAndSizesProps) {
   const [filterCategory, setFilterCategory] = useState<string>("all");
+  const [mobilePreview, setMobilePreview] = useState<{ src: string; name: string } | null>(null);
+  const [floatingPreview, setFloatingPreview] = useState<{
+    src: string;
+    name: string;
+    origin: { left: number; top: number; width: number; height: number };
+    target: { left: number; top: number; width: number; height: number };
+    expanded: boolean;
+  } | null>(null);
+
+  const intentTimerRef = useRef<number | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+  const unmountTimerRef = useRef<number | null>(null);
+
+  const clearTimers = () => {
+    if (intentTimerRef.current) window.clearTimeout(intentTimerRef.current);
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    if (unmountTimerRef.current) window.clearTimeout(unmountTimerRef.current);
+  };
+
+  useEffect(() => {
+    return () => clearTimers();
+  }, []);
+
+  useEffect(() => {
+    if (!mobilePreview) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobilePreview(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobilePreview]);
+
+  const startHoverExpand = (
+    containerEl: HTMLDivElement,
+    src: string,
+    name: string
+  ) => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(max-width: 767px)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    clearTimers();
+
+    intentTimerRef.current = window.setTimeout(() => {
+      const rect = containerEl.getBoundingClientRect();
+      const imgEl = containerEl.querySelector<HTMLImageElement>("img");
+      const natW = imgEl?.naturalWidth || rect.width;
+      const natH = imgEl?.naturalHeight || rect.height;
+      const ratio = natW / natH;
+
+      const pad = 24;
+      const maxH = Math.min(window.innerHeight * 0.75, 760);
+      const maxW = Math.min(window.innerWidth - pad * 2, 860);
+
+      let targetW = Math.max(rect.width * 1.45, maxH * ratio);
+      let targetH = targetW / ratio;
+
+      if (targetH > maxH) {
+        targetH = maxH;
+        targetW = targetH * ratio;
+      }
+      if (targetW > maxW) {
+        targetW = maxW;
+        targetH = targetW / ratio;
+      }
+
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const left = Math.max(
+        pad,
+        Math.min(window.innerWidth - targetW - pad, centerX - targetW / 2)
+      );
+      const top = Math.max(
+        pad,
+        Math.min(window.innerHeight - targetH - pad, centerY - targetH / 2)
+      );
+
+      const origin = {
+        left: rect.left,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height,
+      };
+
+      setFloatingPreview({
+        src,
+        name,
+        origin,
+        target: { left, top, width: targetW, height: targetH },
+        expanded: false,
+      });
+
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          setFloatingPreview((prev) => (prev ? { ...prev, expanded: true } : null));
+        });
+      });
+    }, 250);
+  };
+
+  const scheduleHoverShrink = () => {
+    if (intentTimerRef.current) window.clearTimeout(intentTimerRef.current);
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+
+    closeTimerRef.current = window.setTimeout(() => {
+      setFloatingPreview((prev) => (prev ? { ...prev, expanded: false } : null));
+      unmountTimerRef.current = window.setTimeout(() => {
+        setFloatingPreview(null);
+      }, 650);
+    }, 70);
+  };
+
+  const cancelHoverShrink = () => {
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    if (unmountTimerRef.current) window.clearTimeout(unmountTimerRef.current);
+    setFloatingPreview((prev) => (prev ? { ...prev, expanded: true } : null));
+  };
 
   const categories = ["all", ...Array.from(new Set(units.map((u) => u.category)))];
 
@@ -108,16 +228,43 @@ export default function UnitTypesAndSizes({
             return (
               <div
                 key={unit.id}
-                className="border border-current/15 bg-white flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1 relative group"
+                className={`border border-current/15 bg-white flex flex-col justify-between overflow-hidden shadow-sm transition-shadow duration-500 relative group ${
+                  revealFullImageOnHover ? "hover:shadow-md" : "hover:shadow-xl hover:-translate-y-1 transition-all"
+                }`}
               >
                 {/* Photo Space with Coming Soon Fallback */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900 border-b border-current/10">
+                <div
+                  onMouseEnter={
+                    revealFullImageOnHover
+                      ? (e) => startHoverExpand(e.currentTarget, displayImage, unit.name)
+                      : undefined
+                  }
+                  onMouseLeave={revealFullImageOnHover ? scheduleHoverShrink : undefined}
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900 border-b border-current/10"
+                >
                   <img
                     src={displayImage}
                     alt={unit.name}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    className={`w-full h-full object-cover object-center ${
+                      revealFullImageOnHover
+                        ? ""
+                        : "transition-transform duration-700 ease-out group-hover:scale-105"
+                    }`}
                   />
+                  {revealFullImageOnHover && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setMobilePreview({ src: displayImage, name: unit.name });
+                      }}
+                      aria-label={`View complete photograph of ${unit.name}`}
+                      className="md:hidden absolute bottom-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-md bg-neutral-950/75 text-white backdrop-blur-sm transition-colors hover:bg-neutral-950 cursor-pointer"
+                    >
+                      <FaExpand className="text-xs" aria-hidden="true" />
+                    </button>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
 
                   {/* Category Badge */}
@@ -214,6 +361,80 @@ export default function UnitTypesAndSizes({
         </div>
 
       </div>
+
+      {/* Desktop Floating Architectural Image Reveal (no backdrop, no close button) */}
+      {floatingPreview &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            onMouseEnter={cancelHoverShrink}
+            onMouseLeave={scheduleHoverShrink}
+            aria-hidden={!floatingPreview.expanded}
+            style={{
+              left: floatingPreview.expanded
+                ? floatingPreview.target.left
+                : floatingPreview.origin.left,
+              top: floatingPreview.expanded
+                ? floatingPreview.target.top
+                : floatingPreview.origin.top,
+              width: floatingPreview.expanded
+                ? floatingPreview.target.width
+                : floatingPreview.origin.width,
+              height: floatingPreview.expanded
+                ? floatingPreview.target.height
+                : floatingPreview.origin.height,
+              borderRadius: floatingPreview.expanded ? "12px" : "0px",
+              boxShadow: floatingPreview.expanded
+                ? "0 28px 60px -12px rgba(16, 33, 44, 0.36), 0 12px 24px -8px rgba(16, 33, 44, 0.2)"
+                : "0 0 0 0 rgba(0, 0, 0, 0)",
+              transition:
+                "left 650ms cubic-bezier(0.22, 1, 0.36, 1), top 650ms cubic-bezier(0.22, 1, 0.36, 1), width 650ms cubic-bezier(0.22, 1, 0.36, 1), height 650ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 650ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 650ms cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+            className="fixed z-[90] overflow-hidden bg-neutral-900 pointer-events-auto"
+          >
+            <img
+              src={floatingPreview.src}
+              alt={floatingPreview.name}
+              className="h-full w-full object-cover object-center select-none"
+            />
+          </div>,
+          document.body
+        )}
+
+      {mobilePreview &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            onClick={() => setMobilePreview(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={mobilePreview.name}
+            className="fixed inset-0 z-[120] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-2xl w-full flex flex-col items-center rounded-xl bg-neutral-950 border border-white/15 p-3 shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setMobilePreview(null)}
+                aria-label="Close image preview"
+                className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-white cursor-pointer"
+              >
+                <FaTimes className="text-sm" aria-hidden="true" />
+              </button>
+              <img
+                src={mobilePreview.src}
+                alt={mobilePreview.name}
+                className="max-h-[80vh] w-full object-contain rounded-lg"
+              />
+              <p className="mt-2.5 text-sm font-medium text-white/90 text-center">
+                {mobilePreview.name}
+              </p>
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

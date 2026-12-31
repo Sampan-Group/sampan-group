@@ -83,9 +83,9 @@ const GRID_AMENITIES: AmenityItem[] = [
     id: "security-system",
     title: "Advanced Security System",
     dayImage:
-      "/images/our-divisions/sampan-metro-square/amenities/Metro_Square_Security_System_Day.webp",
+      "/images/our-divisions/sampan-metro-square/amenities/Elegant_apartment_keycard_entry.webp",
     nightImage:
-      "/images/our-divisions/sampan-metro-square/amenities/Metro_Square_Security_System_Night.webp",
+      "/images/our-divisions/sampan-metro-square/amenities/Nighttime_apartment_RFID_entry.webp",
   },
 ];
 
@@ -127,9 +127,8 @@ function AmenityGalleryCard({
           alt={`${item.title} — Night view`}
           loading="lazy"
           aria-hidden={!isNight}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[800ms] ease-in-out motion-reduce:transition-none ${
-            isNight ? "opacity-100" : "opacity-0"
-          }`}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[800ms] ease-in-out motion-reduce:transition-none ${isNight ? "opacity-100" : "opacity-0"
+            }`}
         />
 
         {/* Subtle bottom gradient preserving upper image brightness */}
@@ -148,11 +147,10 @@ function AmenityGalleryCard({
           onClick={() => onToggleNight(item.id)}
           aria-pressed={isNight}
           aria-label={`Toggle ${isNight ? "day" : "night"} view for ${item.title}`}
-          className={`absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-sm transition-colors duration-300 ${
-            isNight
-              ? "border-white/25 bg-[#103D32]/80 text-amber-200"
-              : "border-white/25 bg-black/25 text-white hover:bg-black/40"
-          }`}
+          className={`absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-sm transition-colors duration-300 ${isNight
+            ? "border-white/25 bg-[#103D32]/80 text-amber-200"
+            : "border-white/25 bg-black/25 text-white hover:bg-black/40"
+            }`}
         >
           {isNight ? (
             <FiMoon className="text-sm" aria-hidden="true" />
@@ -163,9 +161,8 @@ function AmenityGalleryCard({
 
         {/* Overlaid Amenity Title */}
         <h3
-          className={`pointer-events-none absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 z-10 font-medium leading-snug tracking-tight text-white ${
-            isFeatured ? "text-[22px] sm:text-[24px]" : "text-[18px] sm:text-[20px]"
-          }`}
+          className={`pointer-events-none absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 z-10 font-medium leading-snug tracking-tight text-white ${isFeatured ? "text-[22px] sm:text-[24px]" : "text-[18px] sm:text-[20px]"
+            }`}
         >
           {item.title}
         </h3>
